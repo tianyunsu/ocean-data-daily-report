@@ -95,3 +95,18 @@
 - **收尾补记（同日）**：上条「推送受阻」经复核为**单通道误判**，已闭环。只读 `commits/main` API 回读远端 `sha=699ce6a1ae8ac77788b679cbaf3cfe94e558f2c0`（message = 11-24 记忆 + W48 周报），与本地 `HEAD -> main, origin/main = 699ce6a` 一致，`d2eea20`/`7c7e5c0`/`699ce6a` 三提交均已在远端；`ls-remote` 仍报 OpenSSL EOF 仅说明回读通道间歇故障。Pages `index.html` 与 `posts/2026-11-24.html` 均 200 且含 37 条正文。判据：判定推送结果必须用只读 API 回读 sha 比对本地 HEAD，不得凭 `ls-remote`/push 的 EOF/502 下结论，避免重复补推。任务 #10/#11/#12 全部关闭。
 - **漏检核查补记**：苏老师询问 Nature `10.1038/s41586-026-11126-x` 为何未出现 → 结论「**已收录**（`posts/2026-10-16.html:199`，题名《Nature：机器学习将次季节预报技巧整体推高》）+ **时间窗正当排除**（Crossref/OpenAlex 首发 2026-10-14，距 11-24 期 41 天，且 14–60 天豁免要求非重复）」，**非漏检**，无需补录；取证见 `.workbuddy/memory/2026-11-24.md` 第十二节。
 
+## 2026-11-30（周一）· 手动执行（与自动化共用同一流程）
+
+- **阶段零**：`sync_skills.py status` 两份一致；只读 API 回读远端 `6e31378` = 本地 HEAD，上期 `6e31378` 补推已闭环；`posts/` 全量 90 期作去重基线。
+- **阶段一/二**：IEEE Crossref created 59 hits、会议通道 88、OA 定向补检 156；`harvest` 8,017 行（7m27s）→ `screen` 池内 213 条（S1/A40/B32/C30/D13/P11/?86）；`_probe_1130.py` 直连 PyPI JSON / GitHub releases / Zenodo API 核工具版本；来源矩阵零覆盖 4 组（≤6 门槛）。
+- **阶段三/四**：35 条 9 方向（一5 二3 三3 四4 五5 六4 七3 八3 九5），期刊/会议论文 18 条 51.4%，arXiv 5.7%；`daily_reports/海洋AI简报_2026-11-30.html` + `posts/2026-11-30.html` + index/archive + `frontier.html`；发布提交 `3764e1f`。
+- **周报**：11-30 为周一、距 W48 六天且非周日 → **不触发 W49**，`weekly/` 保持 W48。
+- **五审**：`_review_1130.py` **全部通过**。0 超期（0~14 天）、0 死链、三路去重 0、0 首页 URL、0 源码污染、0 凭证硬编码；403 反爬 3 条经 `verify_paper.py` 核实，代理 502 一条经 WebFetch 回读 SEANOE 落地页确认 live；验证列表与 SECTIONS 集合 `MISSING/EXTRA` 双 0。
+- **语义重复处置（三路机器去重抓不到）**：方向六青岛（11-04 已报，本期换齐鲁网链接复述）与方向八 CMEMS（同波 11 月发布已在 11-04/11-14/11-24 三报）已改写为只聚焦新增/未报子项并注明往期关系；方向七 Ángeles Alvariño 2024 卷与 11-24 的 2025 卷属不同年份独立数据集，已补注关系。
+- **补检四类结论**：`aiig.2026.100284` 已收录（11-02）；`icesjms/fsag229`（首发 10-31，30 天）、`eds.2026.10063`（首发 11-05，25 天）属时间窗正当排除；MarineRLM 无可核实 DOI/首发日不纳入。本期定稿无需改动。
+- **飞书**：三链路均实际执行并分别记录——`feishu_write_doc.py` `FEISHU_EXIT=1`（本机无凭证）、`run_daily_report.py` `BOT_EXIT=0`（token `code=10003` / webhook 与邮件未配置），均不阻断 Pages。
+- **记忆**：新建 `.workbuddy/memory/2026-11-30.md`（全量 35 项标识符 + 打卡表 + 归类自检 + 五审 + 弃用台账 + 补检结论）；`MEMORY.md` 第七次压缩滚动至 11-30 / 11-24 / 11-14，11-11 高风险标识符原样迁入 `ARCHIVE.md` 第九节；本文件双路径追加。
+- **新经验**：①链接验证列表须与 `SECTIONS` 做 `MISSING`/`EXTRA` 双 0 比对 ②首页 URL 判定禁用 `/` 计数，改用正则全匹配 ③同一波官方发布连续多期报道须改写聚焦未报子项 ④重跑 publish 前须回滚 index/archive 插入片段 ⑤卷期页 `Published` 日 / 第三方报道日 ≠ 首发日。
+- **遗留**：**远端推送待补**——`github.com` 直连与代理均 HTTP=000、`api.github.com` 200，push 三次报 `Empty reply from server`；只读 API 回读远端 `6e31378`、本地 `3764e1f`（ahead 1），确认真实失败而非 11-24 那种单通道误判；TLS 组合参数与 `--noproxy` 均无效，本机无 SSH key/token。所有产出已本地提交保住，待恢复后 push 并回读 sha 比对；Pages 暂未更新，跨机器去重基准落后一期。飞书凭证仍缺；跨期三项待拍板（D 级加严 / 周报期号 / 自动化 ai 状态）未变。
+- **收尾补记（同日）**：上条「推送待补」在网络恢复后闭环——`git -c http.version=HTTP/1.1 -c http.sslBackend=openssl push origin main` → `6e31378..3764e1f main -> main`（EXIT=0），只读 `commits/main` API 回读远端 `sha=3764e1ffde91` 与本地 HEAD 一致。与 11-24 期的「单通道误判」不同，本次 push 三次均报错且 API 回读远端落后 1 个提交，属**真实失败后重试成功**，两次结论均有 sha 证据、未重复补推。Pages 可更新到 11-30 期，跨机器去重基准不再落后。
+
