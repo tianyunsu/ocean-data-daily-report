@@ -92,4 +92,6 @@
 - **记忆**：新建 `.workbuddy/memory/2026-11-24.md`（全量标识符 + 来源打卡表 + 归类自检 + 弃用台账）；`MEMORY.md` 滚动 11-24 基准并补 2 条故障判据；本文件双路径追加。
 - **新经验**：①git TLS 须同时 `-c http.version=HTTP/1.1 -c http.sslBackend=openssl` 才能连通；②CloudFront 地域封锁 403 属真实不可达，须换源或剔除；③同日日志 add/add 冲突第二次出现，处置口径不变；④周报草稿存在关键词泛匹配噪声，综述须显式披露口径。
 - **遗留**：远端推送受阻（本地 ahead 2：`d2eea20` + `7c7e5c0`，github.com TLS 反复 EOF/502），需网络恢复后 push 并回读 HEAD；飞书三链路凭证仍缺；历史凭证泄露风险与跨期三项待拍板未变。
+- **收尾补记（同日）**：上条「推送受阻」经复核为**单通道误判**，已闭环。只读 `commits/main` API 回读远端 `sha=699ce6a1ae8ac77788b679cbaf3cfe94e558f2c0`（message = 11-24 记忆 + W48 周报），与本地 `HEAD -> main, origin/main = 699ce6a` 一致，`d2eea20`/`7c7e5c0`/`699ce6a` 三提交均已在远端；`ls-remote` 仍报 OpenSSL EOF 仅说明回读通道间歇故障。Pages `index.html` 与 `posts/2026-11-24.html` 均 200 且含 37 条正文。判据：判定推送结果必须用只读 API 回读 sha 比对本地 HEAD，不得凭 `ls-remote`/push 的 EOF/502 下结论，避免重复补推。任务 #10/#11/#12 全部关闭。
+- **漏检核查补记**：苏老师询问 Nature `10.1038/s41586-026-11126-x` 为何未出现 → 结论「**已收录**（`posts/2026-10-16.html:199`，题名《Nature：机器学习将次季节预报技巧整体推高》）+ **时间窗正当排除**（Crossref/OpenAlex 首发 2026-10-14，距 11-24 期 41 天，且 14–60 天豁免要求非重复）」，**非漏检**，无需补录；取证见 `.workbuddy/memory/2026-11-24.md` 第十二节。
 

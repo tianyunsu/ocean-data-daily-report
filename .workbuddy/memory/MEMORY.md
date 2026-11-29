@@ -53,6 +53,7 @@
 | `git push` 报 `CONNECT tunnel failed, response 502` | 本地代理对 `github.com` 的 502，非权限/冲突（`api.github.com` 仍 200）；先保住日报发布提交，记忆提交待网络恢复后补推，并**同日 `ls-remote` 回读 HEAD**，否则跨机器去重基准落后一期 |
 | git 报 Schannel `server closed abruptly` / OpenSSL `unexpected eof` | Windows TLS 后端与本地代理不兼容；**必须同时**加 `-c http.version=HTTP/1.1 -c http.sslBackend=openssl`（单独任一均失败）；11-24 fetch 实证成功，push 仍可能间歇 EOF/502 |
 | WebFetch 返回 CloudFront 403「block access from your country」 | 地域封锁属真实不可达，与反爬 403 不同；须换权威可访问源或剔除，不得当作「可复核后收录」（KNKX 11-24） |
+| `ls-remote` 报 TLS EOF/502 就判「推送未完成 / ahead N」 | **单通道误判**：push 可能已成功、仅回读被代理阻断；须改走只读 `GET api.github.com/repos/tianyunsu/ocean-data-daily-report/commits/main` 回读 sha+message 与本地 HEAD 比对，一致即已同步，**禁止重复补推**（11-24 实证：API `699ce6a` = 本地 HEAD，而 `ls-remote` 仍 EOF；Pages 200） |
 
 ## 去重基准
 > `posts/` 是**全量存档**，去重脚本必扫全量；本节只留当期指针。最近 3 期＝**11-24（本期）/ 11-14 / 11-11**；11-09 及更早的完整清单与高风险标识符已迁入 `ARCHIVE.md` 第一节 / 8.2；勿再收完整名单见第二节。
