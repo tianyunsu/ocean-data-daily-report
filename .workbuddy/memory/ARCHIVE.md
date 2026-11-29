@@ -248,3 +248,27 @@ VesselBench-800K `3749162`、SonarT165 `3747251`、GLHR `3744688`、NeuralPOM `2
 - **改内容必须重跑 build_daily 再跑 gen_html**；GitHub Pages 重建约 100 s，复核加 `?v=n` 破 CDN；周报 ISO 期号会跳号（W43→W45）。
 - **历史事故铁律**：①HTTP 200 ≠ 业务成功（校验响应体 `code` + 回读落库；飞书曾 200 全通而 27 条链接全丢）②公开仓库禁硬编码凭证（统一 `_feishu_auth`；五审含该项）③远程文档写入须幂等复用 + 回读块数（曾堆积 137 文档 / 89 同日重复）④主题盲区＝国内院所新闻、极地/海冰；会议通道曾长期归零（10-18 修复）⑤用户指定条目与去重冲突：先核实历史收录，给结论 + 三选项交苏老师拍板。
 
+---
+
+## 九、2026-11-30 第七次压缩自 MEMORY 迁入（原文照录）
+
+> 触发：11-30 期滚动去重基准至「11-30 / 11-24 / 11-14」，11-11 滚出 3 期窗口。
+> 下列 11-11 高风险标识符此前仅留在 MEMORY.md 的 3 期窗口指针中，第八节未收录（`grep s41467-026-78009-7 ARCHIVE.md` 命中 0 已复核），故本次**只搬不改**迁入本节，信息零丢失。
+
+### 2026-11-11 高风险标识符（原 MEMORY.md「去重基准」第 3 条，原文照录）
+- **11-11（40 条，期刊/会议论文 22 条 55.0%）· 全量见当日日志**。高风险：`arXiv.2611.14136` HaiRuo、`s41467-026-78009-7`、`apor.2026.105325`、`10.1121/10.0047249`、`3767308.3835401`、`3849740.3856205`、`jstars.3750434`、`tgrs.3750154`、`essd-2026-872`、`s10044-026-01803-y`、`essd-18-8149-2026`、`gji/ggag484`、`arXiv.2611.04893`、`2754172`、`lno.70539`、`10.17882/121223`、`essd-18-7817-2026`、`sciencedb.space.00351`、`zenodo.23899404`、`zenodo.23769249`、`os-22-3595-2026`、`jappgeo.2026.106569`、`oceans7060092`、`eyxm-2007`、`2755548`、CMEMS 2026 Hackathon、`zenodo.23873530`、`p14hjmm9`、`essd-2026-860`、`zenodo.24086682`、`2026jc024517`、`2026ms005804`、`arXiv.2610.41596`、`s41598-026-79099-5`、`2026jc024460`、hvplot 0.13.0 / xclim 1.0.0 / rioxarray 0.24.0、`tc-20-6283-2026`、`zenodo.23992331`。
+
+### 11-30 期新增判据的完整取证（详见 `.workbuddy/memory/2026-11-30.md` 第十节）
+1. 链接验证列表与最终 `SECTIONS` 必须做 `MISSING`/`EXTRA` 双 0 集合比对（11-30 实证：FIO 已删条目仍在测、ICES WGFAST 新增条目漏测）。
+2. 首页 URL 判定禁用 `/` 计数，改用 `re.fullmatch(r'https?://[^/]+/?')`（11-30 实证：GCOOS 公告页误报）。
+3. 同一波官方发布连续多期报道时，新条目须改写为只聚焦未报子项并注明往期关系（CMEMS 11 月发布四报）。
+4. 改内容后重跑 `publish_*.py` 前必须先回滚 index/archive 插入片段（脚本有防重复插入保护，直接重跑会 SystemExit）。
+5. 卷期页 `Published` 日与第三方报道日均不得当作首发日（skill 陷阱 19 + MEMORY 铁律 10；11-30 补检 `fsag229` / `eds.2026.10063` 实证）。
+
+### 11-24 / 11-14 完整高风险标识符（2026-11-30 第七次压缩双存，原文照录）
+> 这两期仍在 3 期窗口内，MEMORY.md 保留「高频命中子集」以便速查；完整行原样双存于此，供精确去重检索，信息零丢失。
+
+- **11-24（37 条，期刊/会议论文 17 条 45.9%）· 全量见当日日志**。高风险：文鳐新一代、海境·涡流 2.0 / AReP、`tip.2026.3753657` UIEMono、`tgrs.2026.3756018` AOG-Net、`arXiv.2611.24864` NereidVLA、`zenodo.24305811` EMO BON、`zenodo.24395655` OCEANITY、`essoar.15012546` 算子推断、`sciadv.aeh9058` WenHai-E2E、`zenodo.24228190` Seafloor Atlas、`jstars.3753633` SeaIceGS、OceanVal v0.7.2、`tgrs.3752130` CryoSat-2、`10.17882/121534`、`s41597-026-08671-5` ZOOGoN-40Y、`zenodo.24421596` ObsSea4Clim、`jstars.3755137` IHA、`j.jag.2026.105676` ObsGate-SST、`tgrs.3754725` GNSS-R、`zenodo.24153999` TropFlux v2.0、`lgrs.3753722` WaveletMAE、`s41597-026-08549-6` 物种分布、`mf26073` IMOS AODN、`s44183-026-00254-6` GFW、`figshare.34004517` MRIO、`zenodo.24225571` YH-CoralGeo、`essd-18-8275-2026` BOWTIE、`9g24-5784` Ryofu Maru、`h2f6-9302` Arafura、CMEMS November 2026 release / CIGAR、汕头环评 `post_2585395`、海上智能数据集成中心、OmniEarth v1.5.1、`zenodo.24450179`、`zenodo.24386544/24386515`、`lgrs.3753460` HRRP-ShipSAR。
+
+- **11-14（37 条，期刊/会议论文 15 条 40.5%）· 全量见当日日志**。高风险：`isprsjprs.2026.10.039` RSCR、`zenodo.24118316/24118317` WindWaveNet、`r675ggkjxv.1`、`tsxgjvfztb`、`tverdf`、`egusphere-2026-6750`、`bams-d-25-0144.1` CyclObs、`figshare.34981021` SAGE、`zenodo.24084120` DINEOF-HPC、`02783649261500488` MariSense、`t20261110_2942266` 人工智能+自然资源、`2026-11-3-copernicus-sentinel-1-sar`、`2026-11-3-temporary-geolocation-issue`、`ex2701`、`t20261104_8303183` 科学轮坞修、parcels 4.0.3 / h5netcdf 1.8.3、`joe.2026.3731092`、`joe.2026.3723735`、`tgrs.2026.3752947`、`pone.0360659`、`joes.2026.100791`、`zenodo.24113153`、`zenodo.24019558`、`236183-ms`、`jstars.2026.3751751`、`rs18213810`、`s11802-026-6597-9`、`2026jb034067`、`zenodo.23947602`、COP31 Open Ocean Data Initiative、Ocean DNA Explorer、CMEMS 11-24 samples、SEANAV、深蓝脉动。
+
