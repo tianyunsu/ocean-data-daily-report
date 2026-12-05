@@ -700,3 +700,10 @@
 - **提交**：走 `tools/daily.py finish --message`，sha 见当日日志补记。
 - **补记（同日）**：提交 `f32f4ba`（133 文件 / +4696 −824）。推送首轮报 TLS EOF / 502，判真实失败并保住本地提交；第二轮 `247dc8b..f32f4ba main -> main` 成功、**首次 API 回读却短暂滞后**，循环回读后与本地 HEAD 一致，形成第三种推送形态（已写入 `RUNBOOK.md`）。CI 白名单生效：`gh-pages` **1588 → 152** 文件，`.workbuddy/memory/*` / `.py` / `.jsonl` 归零，`posts` 90 与 `supplement` 24 保留。远端终检 `push_verify.py --no-push` → 双端均 `f32f4ba040ed`。
 
+## 2026-12-06（周日）· 上云部署准备（非出刊期）
+- **触发**：苏老师确认云电脑已开通，随时可部署。
+- **机制核准**：定时任务三来源（本地/云端/项目）；云端沙箱**不能访问本机文件、不支持企微推送**；项目来源用云端项目环境+连接器+资料、可推企微 → 日报走「项目」来源。
+- **产出**：`CLOUD_PROMPT.md`（云端自足 prompt：零本地路径/GitHub 为状态源/凭证三段式降级）、`CLOUD_DEPLOY_GUIDE.md`（界面操作手册）、`ocean-daily-report_deploy.zip`（99.4KB 精选部署包，不入库）。
+- **提交**：`18a579d` 推送成功，远端 HEAD 回读一致。
+- **下一步**：苏老师按手册建项目→传 zip→配 GitHub/飞书连接器→建项目内定时任务→试跑 + 6 项待实测（云端 Python/git/持久化/连接器授权/外网/library.db 重建）。
+
