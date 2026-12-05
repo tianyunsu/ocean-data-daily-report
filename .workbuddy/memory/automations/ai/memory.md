@@ -127,3 +127,10 @@
 - **提交**：`18a579d` 推送成功，远端 HEAD 回读一致。
 - **下一步**：苏老师按手册建项目→传 zip→配 GitHub/飞书连接器→建项目内定时任务→试跑 + 6 项待实测（云端 Python/git/持久化/连接器授权/外网/library.db 重建）。
 
+## 2026-12-06（周日）· 改造云端任务（续）
+- **动作**：经苏老师同意，把废弃云端任务 `cloud:11801839`（超星选课，10-12 once 已过期）改造为「海洋AI日报（云端）」。
+- **配置**：`recurring` + `FREQ=DAILY;BYHOUR=9;BYMINUTE=0`，`status=PAUSED`（先试跑），`cwds=[]`；prompt=GitHub 为状态源（clone/pull→出报→push）+ 零本地路径 + 凭证三段式降级。
+- **与本地 `ai` 的关系**：本地 `ai` 仍 PAUSED 保留，作回退；云端 `cloud:11801839` 为候选主通道。
+- **待试跑验证（关键未知）**：云端沙箱 git clone/push、外网（OpenAlex/Crossref/GitHub API/飞书）、凭证（无本地 `_openalex_key.txt`/`_feishu_credentials.env`，OpenAlex 回退 page=、飞书 DISABLED、GitHub push 凭证未知）、skill 加载。
+- **下一步**：苏老师在卡片点「立即运行」试跑一期，据结果判断过关（双轨过渡）/ 不过关（回退项目来源）。
+
