@@ -124,6 +124,14 @@ py -3 tools/push_verify.py --date YYYY-MM-DD
 py -3 tools/push_verify.py --no-push          # 仅比对，不推送
 ```
 
+**第三种形态（2026-12-05 实证）**：首轮 3 次 push 均报 `OpenSSL unexpected eof` /
+`CONNECT tunnel 502`，API 回读远端落后 → 判真实失败，保住本地提交、不重复补推。
+第二轮第 1 次 push `exit=0`（`247dc8b..f32f4ba main -> main`），**但紧接着的 API 回读
+仍显示旧 sha**（缓存 / 限流滞后）；第 2 次 push 又报 502，随后回读与本地 HEAD 一致
+→ 结论「推送成功」。教训：**push 的 exit code 与单次回读结果都不能单独作结论**，
+必须循环回读直到 sha 一致或耗尽重试；`push_verify.py` 已内置该循环，并在 API 限流时
+自动回退 `git ls-remote` 只读通道。
+
 **每次执行完成由 `daily.py finish` 自动调用**，无需手工记忆判据。
 
 ---

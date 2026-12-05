@@ -698,4 +698,5 @@
 - **验证**：9 tests OK；五审「全部通过」；`render/publish` 重建 11-30 与已发布产物零 diff；白名单 125 文件 0 敏感；`notify.py` 三通道 DISABLED exit 0；`sync_skills.py status` 两个 `[一致]`。
 - **记忆**：`.workbuddy/memory/2026-12-05.md`、`MEMORY.md`（数据流/执行流程/铁律 15）、本文件双路径追加。
 - **提交**：走 `tools/daily.py finish --message`，sha 见当日日志补记。
+- **补记（同日）**：提交 `f32f4ba`（133 文件 / +4696 −824）。推送首轮报 TLS EOF / 502，判真实失败并保住本地提交；第二轮 `247dc8b..f32f4ba main -> main` 成功、**首次 API 回读却短暂滞后**，循环回读后与本地 HEAD 一致，形成第三种推送形态（已写入 `RUNBOOK.md`）。CI 白名单生效：`gh-pages` **1588 → 152** 文件，`.workbuddy/memory/*` / `.py` / `.jsonl` 归零，`posts` 90 与 `supplement` 24 保留。远端终检 `push_verify.py --no-push` → 双端均 `f32f4ba040ed`。
 
