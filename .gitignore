@@ -1,45 +1,61 @@
-# 池数据：正式采集文件 data/pool/YYYY-MM-DD.jsonl 入库，
-# 以保证跨机器复用同一份池（苏老师 2026-10-05 要求）。
-# 备份与临时文件（_bak_*.jsonl / _pool_ok.jsonl / _rerun_*.jsonl）不入库。
+# 海洋AI日报 · 本地忽略规则（UTF-8）
+# 原则：正式产物入库（posts/、daily_reports/、weekly/、data/pool/YYYY-MM-DD.jsonl、
+#       data/sections/、data/items.jsonl、data/metrics.jsonl、记忆、skill 快照），
+#       临时产物 / 凭证 / CI 构建目录一律忽略。
+
+# --- CI 白名单构建目录（tools/build_site.py 产出，不入库） ---
+_site/
+_ghp/
+
+# --- 本地临时产物（2026-12-05 起统一放 tmp/，根目录不再散落） ---
+tmp/
+.tmpcheck/
+
+# --- 池数据：正式采集文件 data/pool/YYYY-MM-DD.jsonl 入库（跨机器复用同一份池），
+#     下划线前缀的备份 / 临时池不入库 ---
 data/pool/_*.jsonl
 
-# SQLite 全量池（本地累积，可由池 jsonl 重建，不入库）
+# --- SQLite 全量池（本地累积，可由池 jsonl 重建，不入库） ---
 data/library.db
 data/library.db-journal
 
-# 运行日志与临时探测文件
-*_log.txt
+# --- 密钥与凭证（公开仓库，绝不入库） ---
+_openalex_key.txt
+_feishu_credentials.env
+_feishu_auth_local.py
+.env
+*.pem
+*.key
+
+# --- 运行日志 / 探测 / 中间产物（"/" 前缀只限定根目录，不影响 legacy/ 归档） ---
+*.log
 metrics_full.log
 probe.txt
 verify_out.txt
-
-# 阶段一 IEEE 通道（Crossref）临时输出
+/_*.log
+/_*.txt
+/_*.py
+/_*.json
+/_*.tmp
+*.tmp
+_abs_*.json
+_oa_*.json
+_oa_*.py
+_arxiv_*.json
+_conf_*.json
 _stage1_ieee*.json
 _stage1_*.json
-
-# 密钥类：OpenAlex 免费 API key（本地文件，绝不入库；公开仓库）
-_openalex_key.txt
-.env
-
-# 飞书应用凭证（本地专用，绝不入库；公开仓库）
-_feishu_credentials.env
-_feishu_auth_local.py
-__pycache__/
-*.pyc
-
-# 临时中间产物（下划线前缀，勿入库）
-_*.log
-_*.txt
-_abs_*.json
-_fetch_abs_*.py
-_oa_*.py
-_stage1_ieee*.py.tmp
-_urlcheck_*.json
-*.tmp
-
-_arxiv_*.json
-_oa_*.json
 _stage1_*.log
 _screen_*.log
+_urlcheck_*.json
+_fetch_abs_*.py
+_fetch_abs_*.txt
+_stage1_ieee*.py.tmp
 
-.tmpcheck/
+# --- Python 缓存 ---
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# --- 本地大体积/一次性文本（根目录历史残留，勿入库） ---
+automation_query_result.txt

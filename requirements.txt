@@ -1,0 +1,10 @@
+# 海洋AI日报运行依赖（Python 3.9+；全流程使用 py -3）
+# 核心采集 / 筛选 / 发布：仅标准库 + requests
+requests>=2.28
+
+# 部分历史脚本（legacy/ 内，只读归档）曾用到以下包；新流程 tools/ 不依赖
+beautifulsoup4>=4.11
+lxml>=4.9
+
+# 说明：tools/daily.py、tools/quality.py、tools/push_verify.py、tools/_template_gen_html.py
+# 与 tests/test_core.py 全部只使用 Python 标准库，可在无第三方包的机器上直接运行。

@@ -13,6 +13,7 @@ import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from datetime import datetime, timedelta
+from pathlib import Path
 
 import _feishu_auth
 
@@ -22,7 +23,10 @@ date_str = datetime.now().strftime('%Y-%m-%d')
 print(f"=== 海洋AI日报推送脚本 ===")
 print(f"目标日期: {yesterday} ({date_str})")
 
-html_file = f"C:/Users/Administrator/WorkBuddy/Claw/daily_reports/海洋AI简报_{date_str}.html"
+# 2026-12-05 改造：路径按脚本所在仓库根解析，去掉主力机硬编码绝对路径，
+# 保证 clone 到任意电脑后都能定位到当期的日报 HTML。
+REPO_ROOT = Path(__file__).resolve().parent
+html_file = str(REPO_ROOT / 'daily_reports' / f'海洋AI简报_{date_str}.html')
 doc_url = None
 
 # ============================================================

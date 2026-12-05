@@ -1,9 +1,10 @@
-name: Deploy main → gh-pages/
+name: Deploy main to gh-pages (whitelist)
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,42 +13,37 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main branch
+      - name: Checkout main
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 1
 
-      - name: Inject "补充日报" link into index.html
-        run: |
-          sed -i 's|<a href="archive.html">全部归档</a>|<a href="archive.html">全部归档</a>\n      <a href="supplement/" style="margin-left:16px;color:#ff9800;font-weight:bold;border:1px solid #ff9800;padding:2px 10px;border-radius:4px;" title="查看补充日报">⇄ 补充日报</a>|' index.html
+      # 补充日报子站只存在于 gh-pages 分支，稀疏检出其页面以便白名单保留。
+      # 不取源码 / 记忆 / node_modules —— 这些正是要清掉的历史污染。
+      - name: Checkout supplement pages from gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: _ghp
+          sparse-checkout: |
+            supplement/*.html
+            supplement/posts/*.html
+            supplement/style.css
+          sparse-checkout-cone-mode: false
+        continue-on-error: true
 
-      - name: Inject "补充日报" link into archive.html
-        run: |
-          sed -i 's|<a href="archive.html" class="active">全部归档</a>|<a href="archive.html" class="active">全部归档</a>\n      <a href="supplement/" style="margin-left:16px;color:#ff9800;font-weight:bold;border:1px solid #ff9800;padding:2px 10px;border-radius:4px;" title="查看补充日报">⇄ 补充日报</a>|' archive.html
+      - name: Build whitelisted _site/
+        run: python3 tools/build_site.py --out _site --preserve _ghp
 
-      - name: Deploy main files to gh-pages root
+      - name: Deploy _site to gh-pages (full replace)
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: .
+          publish_dir: ./_site
           destination_dir: .
-          exclude_assets: >
-            .github,
-            .codebuddy,
-            .workbuddy,
-            node_modules,
-            __pycache__,
-            daily_reports,
-            *.py,
-            *.js,
-            *.json,
-            *.bat,
-            *.ps1,
-            *.vbs,
-            *.md,
-            *.txt,
-            *.pptx,
-            *.ppt
-          keep_files: true
-          commit_message: "deploy main: ${{ github.event.head_commit.message }}"
+          # 关键：全量替换而非 keep_files。首次运行即清掉 gh-pages 上
+          # 历史公开的 .workbuddy/memory/*、*.py、*.jsonl、node_modules 等。
+          keep_files: false
+          commit_message: "deploy main (whitelist): ${{ github.event.head_commit.message }}"

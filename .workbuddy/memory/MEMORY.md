@@ -7,7 +7,7 @@
 ## 系统配置
 - **用户** 苏老师 · **自动化ID** `ai`（`FREQ=DAILY;BYHOUR=9;BYMINUTE=0`）· **2026-10-18 起 PAUSED**，任务定义留云端，手动触发；改回 ACTIVE 即恢复
 - **仓库** https://github.com/tianyunsu/ocean-data-daily-report ｜ **站点** https://tianyunsu.github.io/ocean-data-daily-report/
-- **数据流**：`build_daily_YYYYMMDD.py` 用 repr 正则把 `SECTIONS` 注入 `feishu_write_doc.py` → `gen_html_YYYYMMDD.py` 用 `ast.literal_eval` 读回出 HTML（**改内容只改 build_daily，必须重跑 build_daily 再跑 gen_html**）→ `posts/YYYY-MM-DD.html` + `index.html` + `archive.html` → push → 飞书/机器人
+- **数据流（2026-12-05 起）**：`data/sections/YYYY-MM-DD.json`（唯一数据源）→ `tools/daily.py build`（AST 注入 `feishu_write_doc.py`）→ `render` → `publish`（幂等）→ `review`/`index` → `finish`（提交 + API 回读 sha）。**改内容必须重跑 build→render→publish**；详见 `RUNBOOK.md`；103 个历史按期脚本冻结在 `legacy/`（只读，禁止执行）
 - **Python** `py -3`（全流程）；链接实测用系统 `Python313\python.exe`
 - **OpenAlex key** 本地 `_openalex_key.txt`（gitignore）；读取序「环境变量 `OPENALEX_API_KEY` > 本地文件」，有 key 走 cursor 翻页，无 key 回退 `page=`
 - **飞书凭证** 唯一入口 `_feishu_auth.get_app_credentials()`（环境变量 > `_feishu_credentials.env`，gitignore）
@@ -27,7 +27,7 @@
 - **铁律** 零覆盖来源组 ≤6；arXiv 占比 ≤50%；**期刊占比 ≥40%**；综述链接必须回查 `library.db.url`
 
 ## 执行流程与一致性
-`阶段0 git pull+sync_skills.py install` → `阶段1 顶会/IEEE（≥5 条初筛）` → `阶段2 harvest+screen+来源矩阵` → `阶段3 build_daily+gen_html` → `阶段4 发布+飞书/机器人+周报/看板` → `阶段5 五审` → `阶段6 记忆写入`
+`阶段0 git pull+sync_skills.py install` → `阶段1 顶会/IEEE（≥5 条初筛）` → `阶段2 harvest+screen+来源矩阵` → `阶段3 daily.py build+render` → `阶段4 daily.py publish+notify.py+周报/看板` → `阶段5 quality.py review` → `阶段6 记忆写入+daily.py finish（提交+回读 sha，必做）`
 - `ocean-daily-report` skill 是**唯一权威源**，prompt 纯委托；流程调整先改 skill
 - 每期产出：`daily_reports/海洋AI简报_YYYY-MM-DD.html` + `posts/YYYY-MM-DD.html` + `.workbuddy/memory/YYYY-MM-DD.md` + 滚动本文件 + 双路径追加 `automations/ai/memory.md`
 - 规模：每方向 3–5 条、合计 27–45；某方向确无新内容可为 0，**宁缺不凑数**；≤14 天，近 7 天优先；禁同日并行执行
@@ -87,6 +87,7 @@
 12. **公开仓库禁硬编码凭证**（统一 `_feishu_auth`，五审含该项）；远程文档写入须幂等复用 + 回读；用户指定条目与去重冲突时先核实历史收录并交苏老师拍板。
 13. **首页 URL 判定**一律 `re.fullmatch(r'https?://[^/]+/?')`，禁用 `/` 计数（会把 `gcoos.org/announcing-oceansmap/` 误报为首页）；**改内容重跑 publish 前**先 `git checkout HEAD -- index.html archive.html`（脚本有防重复插入保护，直接重跑会 SystemExit）。
 14. **同一波官方发布连续多期报道**须改写聚焦未报子项并注明往期关系，不得换链接复述；**卷期页 `Published` 日 / 第三方报道日 ≠ 首发日**（11-30 CMEMS 四报、`fsag229`/`eds.10063` 实证）。
+15. **工程入口（12-05）**：一律 `tools/daily.py`（禁复制按期脚本；`publish` 幂等、`finish` 完成即提交）；站点 `build_site.py` 白名单 + CI 全量重建；推送认 `push_verify.py` 的 sha 回读；通知缺凭证判 `DISABLED`。详见 `RUNBOOK.md`。
 
 ## 归档索引
 | 需要什么 | 去哪里 |

@@ -690,3 +690,12 @@
 - **遗留**：**远端推送待补**——`github.com` 直连与代理均 HTTP=000、`api.github.com` 200，push 三次报 `Empty reply from server`；只读 API 回读远端 `6e31378`、本地 `3764e1f`（ahead 1），确认真实失败而非 11-24 那种单通道误判；TLS 组合参数与 `--noproxy` 均无效，本机无 SSH key/token。所有产出已本地提交保住，待恢复后 push 并回读 sha 比对；Pages 暂未更新，跨机器去重基准落后一期。飞书凭证仍缺；跨期三项待拍板（D 级加严 / 周报期号 / 自动化 ai 状态）未变。
 - **收尾补记（同日）**：上条「推送待补」在网络恢复后闭环——`git -c http.version=HTTP/1.1 -c http.sslBackend=openssl push origin main` → `6e31378..3764e1f main -> main`（EXIT=0），只读 `commits/main` API 回读远端 `sha=3764e1ffde91` 与本地 HEAD 一致。与 11-24 期的「单通道误判」不同，本次 push 三次均报错且 API 回读远端落后 1 个提交，属**真实失败后重试成功**，两次结论均有 sha 证据、未重复补推。Pages 可更新到 11-30 期，跨机器去重基准不再落后。
 
+## 2026-12-05（周六）· 工程化改造（非出刊期，手动执行）
+- **来源**：苏老师三条指令——按建议修改 / 出刊节奏与 ≤14 天窗口**暂不改**（不是每天用电脑）/ 代码经验记忆提交 GitHub 且**每次执行完成提交更新**，便于其他电脑先查看仓库再执行。
+- **冻结**：6 阶段、9 方向、内容质量规则、≤14 天窗口、期刊占比 ≥40%、周报触发、待拍板事项全部不变；自动化 `ai` 仍 `PAUSED`。
+- **落地**：`legacy/` 冻结 103 个按期脚本；`tmp/` 归置临时产物；`data/sections/2026-11-30.json` 外置数据源；`tools/daily.py` 统一 CLI（幂等 publish + `finish` 提交更新）；`tools/quality.py` 五审/索引/看板；`tools/push_verify.py` API sha 回读；`tools/build_site.py` + CI 白名单 `keep_files:false`；`tools/notify.py` 缺凭证 `DISABLED`；`run_daily_report.py` 去掉旧机器硬编码路径；`RUNBOOK.md` / `README.md` / `SETUP_NEW_MACHINE.md` 更新；skill 两侧 `[一致]`。
+- **取证**：gh-pages 曾公开 1588 个文件（含 88 个 `.workbuddy/memory/*.md`、309 `.py`、22 `.jsonl`、`node_modules` 353），旧 `exclude_assets` 黑名单无效 → 改白名单全量替换；supplement 子站 35 个 HTML 稀疏检出保留，导航链接幂等注入。
+- **验证**：9 tests OK；五审「全部通过」；`render/publish` 重建 11-30 与已发布产物零 diff；白名单 125 文件 0 敏感；`notify.py` 三通道 DISABLED exit 0；`sync_skills.py status` 两个 `[一致]`。
+- **记忆**：`.workbuddy/memory/2026-12-05.md`、`MEMORY.md`（数据流/执行流程/铁律 15）、本文件双路径追加。
+- **提交**：走 `tools/daily.py finish --message`，sha 见当日日志补记。
+

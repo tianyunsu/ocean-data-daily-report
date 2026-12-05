@@ -81,6 +81,40 @@ agent_created: true
 
 完整的日报生成分为 **6 个阶段**，按顺序执行，不得跳过：
 
+### 工程化执行入口（2026-12-05 起生效，命令以此节为准）
+
+> 本节由苏老师 2026-12-05「按照你的建议修改」落地。**6 个阶段、9 方向、内容质量规则、
+> ≤14 天时效窗口、出刊节奏一律不变**（出刊节奏与时效窗口冲突按苏老师决定暂不修改），
+> 只把「每期复制脚本 + 人工守规则」固化为统一 CLI 与幂等流程。下文各阶段中
+> `build_daily_MMDD.py` / `gen_html_MMDD.py` / `publish_MMDD.py` 的描述保留作语义参考，
+> **实际命令以本节映射表为准**。完整工程细节见仓库根目录 `RUNBOOK.md`。
+
+| 阶段 | 统一入口 | 说明 |
+|---|---|---|
+| 阶段零 | `git pull origin main` + `py -3 sync_skills.py install` | 拉最新记忆与 skill；未拉取即检索 = 去重基准过期 |
+| 阶段一/二 | `py -3 harvest.py --date YYYY-MM-DD --days 14`、`py -3 screen.py`、`py -3 stage1_ieee_crossref.py --start … --end …` | 检索与池采集逻辑不变，IEEE 必走 Crossref created 通道 |
+| 阶段三 | `py -3 tools/daily.py build --date …` → `render --date …` | 数据源统一为 `data/sections/YYYY-MM-DD.json`；`build` 用 AST 定位 `SECTIONS` 赋值区间注入 `feishu_write_doc.py`，禁用跨节正则 |
+| 阶段四 | `py -3 tools/daily.py publish --date …`、`py -3 tools/notify.py --date …` | `publish` 幂等（重跑不重复插卡，无需 `git checkout` 回滚）；通知链路缺凭证时显式 `DISABLED`，不再每期失败空转 |
+| 阶段五 | `py -3 tools/quality.py --date … review`、`py -3 tools/quality.py --date … index` | 五审独立复算 + 结构化去重索引 `data/items.jsonl` + 跨期看板 `metrics.html` |
+| 阶段六 | 记忆写完并执行核对后 `py -3 tools/daily.py finish --date …` | **执行完成即提交更新**：`git add -A` + commit + `tools/push_verify.py` 回读远端 sha（苏老师 2026-12-05 要求，便于其他电脑先查看仓库再执行） |
+
+一键串联：`py -3 tools/daily.py run --date YYYY-MM-DD`
+（build → render → publish → review → index → finish）；`--no-push` 只提交不推送。
+
+**新增铁律**：
+
+1. 历史按期脚本已冻结在 `legacy/`，**只读归档，禁止执行**，禁止再复制新的 `build_daily_MMDD.py`。
+2. `tools/push_verify.py` 是推送判据唯一实现：`ls-remote` / push 报 TLS EOF / 502 既不等于失败也不等于成功，
+   必须用只读 `GET api.github.com/repos/tianyunsu/ocean-data-daily-report/commits/main`
+   回读远端 sha 与本地 HEAD 比对，一致即已同步，**禁止重复补推**（11-24 / 11-30 实证）。
+3. 公开站点发布走 `.github/workflows/deploy-main.yml` 的**白名单重建**（`tools/build_site.py`）：
+   只有根级 `*.html/*.css/*.xml`、`posts/`、`weekly/`、`supplement/` 的 HTML 会被发布；
+   `.workbuddy/memory/`、`data/pool/*.jsonl`、`*.py`、`legacy/`、`tmp/` 一律不得出现在 gh-pages。
+4. 出刊节奏与 ≤14 天窗口**保持原样**；期刊占比 ≥40%、待拍板事项不擅自改动。
+5. 换机器执行前先 `git pull` + `sync_skills.py install`，执行后 `finish` 自动提交更新；
+   新机器完整配置见 `SETUP_NEW_MACHINE.md`。
+
+
 ### 阶段一：顶会论文与 IEEE 期刊检索（强制，不可跳过）
 
 ⚠️ **此阶段是 2026-07-31 质检后发现的最大盲区，必须在所有常规检索之前执行。**
@@ -559,11 +593,16 @@ CNKI 学科排名）——学科前 25% → B，其余 → C 并标注。已确�
      - MEMORY 超 16 KB 时，把滚出 3 期的去重标识符与已结案叙述迁入 ARCHIVE 对应章节，**只搬不删改**，并在 MEMORY 留指针。
 3. **经验沉淀**
    - 如发现本 skill、quality_standards 或 MEMORY.md 中有遗漏的规则/新经验，立即更新
-4. **（可选但推荐）自动化执行摘要** `$WORKSPACE/.workbuddy/automations/ai/memory.md`
-   - 手动执行时若希望与自动运行共用一条执行历史，可在该文件追加本期高层面执行摘要（条目数、是否部署、异常）
-   - 目的：使"手动 vs 自动"在回顾时有统一视图，杜绝记忆断层
+4. **（可选但推荐）自动化执行摘要** 双路径同步
+   - `$WORKSPACE/.workbuddy/automations/ai/memory.md` 与 `$WORKSPACE/.workbuddy/memory/automations/ai/memory.md`
+   - 手动执行同样追加本期高层面执行摘要（条目数、是否部署、异常），使"手动 vs 自动"回顾时有统一视图
+5. **执行完成即提交更新（苏老师 2026-12-05 明确要求，不可跳过）**
+   - 以上 1–4 全部写完并核对后，执行 `py -3 tools/daily.py finish --date YYYY-MM-DD`
+   - 一次性提交本期日报产物、记忆、去重索引与看板，并由 `tools/push_verify.py` 回读远端 sha 校验
+   - **其他电脑下次执行前先 `git pull`，看到的仓库即为最新完整状态**（代码 + 经验 + 记忆）
+   - 网络中断时用 `--no-push` 保住本地提交，恢复后重跑 `py -3 tools/push_verify.py` 补推并回读
 
-⚠️ 手工执行**不得**省略以上任一步骤。阶段六与阶段三是保证"记忆一致"的两道关卡：阶段三确保 `daily_reports/海洋AI简报_YYYY-MM-DD.html` 源文件落盘，阶段六确保记忆落盘。
+⚠️ 手工执行**不得**省略以上任一步骤。阶段六与阶段三是保证"记忆一致"的两道关卡：阶段三确保 `daily_reports/海洋AI简报_YYYY-MM-DD.html` 源文件落盘，阶段六确保记忆落盘并提交到远端。
 
 ## 9大方向与搜索策略
 
