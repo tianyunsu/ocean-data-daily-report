@@ -955,3 +955,66 @@ IEEE 旗下期刊是海洋AI/遥感方向的重要来源，与顶会论文同等
     - **空壳文档识别**：块数 = 1（只有页面根块）即为空壳。本次实测 **2026-04-15 ~ 2026-10-16 的飞书日报全是空壳**
       （docx 写入端点失效期只建文档写不进内容），仅 3 月及更早与修复后的 10-18 有真实内容。
       **教训：文档「创建成功」≠ 内容写进去了，必须回读块数。**
+
+34. **Zenodo 概念 DOI 必查 Tombstone（含 410 Gone）（2026-11-14 实测）**：仅凭 OpenAlex 摘要入库会产生死链——
+    两条 CS-MACH1 记录 `10.5281/zenodo.23963496`、`10.5281/zenodo.23962620` 实测返回 **HTTP 410 + Tombstone**
+    「Test upload of a record / Removed by Owner / 2026-11-04」，均为测试上传后被删；概念 DOI（`/records/` 父记录）
+    与版本 DOI 尾号常**差 1**（Tombstone 页引用 DOI 为 `23963497` / `23962621`，即「尾号 +1 规则」第四次复验）。
+    - **铁律**：每条 Zenodo 概念 DOI 一律 WebFetch 查 Tombstone（**410 Gone 也须查**，不是只有 404 才算死），
+      不能只信 OpenAlex 摘要就入库；去重时按 DOI 尾段数字 grep（概念与版本尾号差 1，不可只比对整串）。
+    - 同标题可能存在多条不同 DOI 的测试记录，须逐一 WebFetch 确认，不能看到一条 live 就放行整组。
+
+35. **链接复核须多通道交叉，不可单凭一次结果判死（2026-11-14 实测）**：三类假死/误配会混入或误杀条目：
+    - **搜索引擎把旧文日期误配为今年**：观海新闻 `m.guanhai.com.cn/p/31170.html`「海洋所大数据中心新上线 5 套数据集」
+      被呈现为 11 月 14 日「日讯」，WebFetch 落地页证实实为 **2020-11-14** 旧文 → 按「事件日 ≠ 报道日」剔除。
+      **新闻页必须 WebFetch 读落地页发布时间**，不能采信搜索摘要里的日期。
+    - **GitHub 网页 502 ≠ 死链**：沙箱代理对 github.com 网页间歇 `Tunnel connection failed: 502`，
+      但 GitHub Releases API 与 WebFetch 均可取到完整 release notes → 改用 Releases API 或 WebFetch 复核，勿判死链。
+    - **工具仓库名要核对**：Parcels 官方仓库是 `Parcels-code/Parcels`，不是 `OceanParcels/parcels`（后者会重定向）；
+      工具链接以 WebFetch 落地仓库为准。
+
+36. **publish 一律 AST 抽条目，禁用正则（2026-11-05 实测）**：11-04 的 publish 脚本用**正则**从
+    `build_daily_1104.py` 抽条目，正则要求 `'source'…'url'…'date'` 连续匹配；而「补录」板块的 `[备注]` 条目
+    **没有 `url` 字段**，非贪婪 `.*?` 于是跨过该条目、一路吃到下一组字段，把两段源码之间的原文当成标题/来源，
+    直接拼进 `index.html`/`archive.html`（各夹入 5 行 Python 源码明文，`<p>` 未闭合、线上乱码）。
+    - **铁律**：publish 脚本**一律 AST 解析**取 `SECTIONS`，显式跳过 `badge == '[备注]'` 或 `url` 为空的条目；
+      按行号区间替换污染段前，**先断言区间内确含 `'badge':`**（避免误删）；任何「从构建脚本抽条目」的脚本
+      都不得假设每条都有 `url`（修复模板 `repair_publish_1105.py`）。
+
+37. **中文片段去重只取纯中文连续段 `[一-龥]{8,}`（2026-11-11 修正）**：首轮去重用 `[^一-龥A-Za-z0-9]`
+    保留英文字母，把 `mmunications`、`CopernicusMa`、`rnicusMarine` 等出版商/机构名英文尾段误判为跨期重复
+    （3 次假阳性）。**铁律**：中文去重片段必须只取 `[一-龥]{8,}` 纯中文连续段，含英文尾段会把出版商名误判为重复。
+
+38. **双源无摘要即弃用，但非永久黑名单（2026-11-11 实证）**：OpenAlex `abstract_inverted_index` 与
+    Crossref `abstract` **皆空**时弃用该条目、绝不据标题推断；但**弃用不是终局**——Crossref 会后补摘要。
+    案例：11-06 因双源无摘要弃用的 `JSTARS.3750434`、`TGRS.3750154`，11-11 期 Crossref 已补全摘要，故重新收录。
+    - **铁律**：后续期次对往期弃用条目应**重查 Crossref 是否已补摘要**再定弃用与否；仍严禁据标题推断。
+
+39. **OpenAlex 滤镜与索引滞后细节（累计）**：检索与核验时必须遵守——
+    - 滤镜字段：`primary_location.source.issn:`（**不是** `issn:`）、真实空格（**不是** `%20`）、
+      `type:conference-paper`（不是 `proceedings-article`，见陷阱 30）。
+    - 每次检索要**阳性对照 + 核对 `meta.count`**；`host_organization` 字段**不可靠**，勿据此判定归属。
+    - 索引滞后 **T+2/T+3**：当日/次日检索会漏掉最新论文，窗口设计须留余量。
+    - 池 jsonl 的 DOI URL **统一小写存储**，去重比对前先归一大小写。
+
+40. **WebSearch 不可用时的四路直连（2026-11-11 实测）**：WebSearch 接口连续 `fetch failed` 时，
+    用以下四路直连可完全覆盖阶段二「工具版本 + 机构动态」检索，不必依赖 WebSearch：
+    - **PyPI JSON API**（版本号 + `upload_time`）批量查包；
+    - **GitHub releases WebFetch**（变更明细，如 hvplot 0.13.0 / xclim 1.0.0 / rioxarray 0.24.0）；
+    - **机构新闻页 WebFetch**（CMEMS / GOOS / NCEI 等）；
+    - **OpenAlex + Crossref 双源**（摘要与首发日）。
+    - 工具条目必须全部由官方 release notes 核实，不写搜来的过期版本。
+
+41. **`harvest.py` 长时间空日志 ≠ 失败（2026-11-14 实证）**：harvest.py 长时间无输出、池文件迟迟未生成，
+    易被误判为卡死而中途 kill 或重跑。根因是**输出缓冲 + 池文件在循环末尾一次性写入**。
+    - 实证：11-14 期 8,153 行约 17 分钟；11-11 期 8,501 行约 18m51s。
+    - **铁律**：不要中途 kill 或重跑；等自然结束后再核验 `data/pool/YYYY-MM-DD.jsonl` 行数是否达标。
+
+42. **补录板块规范（十、补录）（累计）**：漏检有价值时，在日报末尾单列「十、补录」板块，
+    置 `count_as_direction=False`，条目 `badge='[备注]'`（**不计入 effective 条数**）；`date` 填**首发日**
+    并写明补录原因；页脚来源按 `sections` 动态生成。publish 时须跳过 `[备注]`/无 url 项（见陷阱 36）。
+
+43. **新机器 `git commit` 报 Author identity unknown（2026-11-14 实测）**：新机器首次 commit 会因缺 git 身份报
+    `Author identity unknown`。**铁律**：用**仓库级**（不是 `--global`）配置
+    `git config user.email sutiany@163.com` / `git config user.name tianyunsu` 后即可通过，
+    避免污染全局 git 身份。

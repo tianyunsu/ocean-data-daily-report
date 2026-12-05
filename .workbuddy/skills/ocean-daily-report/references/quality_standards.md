@@ -40,6 +40,10 @@
 - 检查路径：`$GH_REPO/posts/` 下最近 **12 个** `.html` 文件，提取全部 `href` 做集合差
 - **多路 grep**：除 URL 外，同时用 **标题关键词 + 期刊卷期号 + 作者 + DOI 尾号** 检索历史期
   （集合比对挡不住"同一期不同文章此前已各自收录"，见 SKILL.md 常见陷阱 11）
+- **中文片段去重**：中文标题片段必须**只取 `[一-龥]{8,}` 纯中文连续段**；保留英文字母会把
+  `CopernicusMa`、`mmunications` 等出版商/机构名英文尾段误判为跨期重复（见 SKILL.md 常见陷阱 37）
+- **DOI 归一化**：同一成果可能用 DOI / 出版商直链 / 机构新闻稿，去重前须 DOI 归一化，新条目优先 `https://doi.org/...`；
+  Zenodo 概念 DOI 与版本 DOI 尾号常差 1，按尾段数字 grep，不可只比对整串
 - 权威基准：`$GH_REPO/.workbuddy/memory/MEMORY.md` 的"去重基准（滚动更新）"小节
 - 重复判定：同一事件/论文/产品不可出现在两份日报中
 - 续报例外：若同一事件有重大更新（如论文 preprint→正式发表、数据集版本升级），可再次报道，但需标注"更新"
@@ -90,6 +94,8 @@
 - UNESCO/FAO/IOC 等国际机构文档库（如 `unesdoc.unesco.org`）
 - 学术数据库的详情页
 - 政府机构网站
+- **新闻/媒体落地页**：搜索引擎会把旧文日期误配为今年（案例：观海新闻 2020-11-14 被呈现为 11 月 14 日"日讯"），
+  须 WebFetch 读落地页实际发布时间，按"事件日 ≠ 报道日"剔除旧文（见 SKILL.md 常见陷阱 35）
 
 ### 顶会论文日期规则
 会议论文存在多个日期节点，容易混淆。请按以下优先级确定条目 `date`：
@@ -132,6 +138,8 @@ python verify_paper.py <doi> --json                    # JSON 输出，供脚本
 - **两源日期不一致** → 以出版方/首次公开日为准，并用 WebFetch 打开原文复核（如 Elsevier 常见 Crossref 记正式发表日、OpenAlex 记 available-online 日）
 - **Crossref 只精确到月/年** → 工具按当月 1 号估算并提示，须 WebFetch 补准确日
 - **API 无摘要** → 用 WebFetch 补（多为 OA closed 的订阅制期刊）
+- **双源无摘要即弃用，但非永久黑名单**：OpenAlex `abstract_inverted_index` 与 Crossref `abstract` 皆空时弃用、
+  绝不据标题推断；但 Crossref 会后补摘要，后续期次须**重查再定**，不能把弃用当终局（见 SKILL.md 常见陷阱 38）
 
 **备选方案：WebFetch 二次确认**
 API 取不到（如尚无 DOI 的新闻稿）时，用 WebFetch 打开原文，确认标题、作者、期刊、发布日期与条目一致即可判定链接有效。
@@ -157,6 +165,11 @@ API 取不到（如尚无 DOI 的新闻稿）时，用 WebFetch 打开原文，�
 - 使用 `WebFetch` 逐个验证，每链接超时 10 秒；反爬站点改用 `verify_paper.py`
 - **严禁凭 URL 模式推断或拼装链接**（见 SKILL.md 常见陷阱 10）
 - 条目 `url` **不得指向机构/平台首页**，必须给到承载该内容的页面（陷阱 13）
+- **多通道交叉，不可单凭一次结果判死**：
+  - Zenodo 概念 DOI 一律 WebFetch 查 Tombstone（**410 Gone 也须查**，测试上传被删会返回 410 而非 404）
+  - GitHub 网页 502 多为沙箱代理波动，改用 GitHub Releases API 或 WebFetch 复核，勿判死链
+  - 工具仓库名要核对（如 Parcels 是 `Parcels-code/Parcels` 而非 `OceanParcels/parcels`）
+  （详见 SKILL.md 常见陷阱 34、35）
 
 ### 验证后处理
 - 失效链接：搜索替代来源或可信镜像
