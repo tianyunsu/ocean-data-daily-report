@@ -30,12 +30,13 @@
 - 规模：每方向 3–5 条、合计 27–45；确无新内容可为 0，**宁缺不凑数**；≤14 天，近 7 天优先；禁同日并行执行
 - **内容质量规则（完整版见 SKILL）**：①时效 ≤14 天，14–60 天须豁免说明，>60 天删除（arXiv 看 v1）②每条 URL 实测可访问（403/000 用 `verify_paper.py` 复核）、工具版本查官方 release notes、**摘要自原文提取不据标题推断** ③跨期去重三路（URL 集合差 + 中文片段 + DOI/卷期），同 URL 只在一个方向，主页新闻须给具体链接 ④来源矩阵逐组打卡（零覆盖 >6 组须补检），阶段一采纳条目须在阶段三构建时即纳入
 
-## 常见故障（高频 6 行；全表 14 行见 ARCHIVE 8.1 / 第十节）
+## 常见故障（高频 7 行；全表 14 行见 ARCHIVE 8.1 / 第十节）
 | 问题 | 解决方案 |
 |------|---------|
 | 403（MDPI/ScienceDirect/Wiley/AGU/T&F） | 反爬≠死链，`verify_paper.py` 核实；CloudFront 地域封锁 403 属真实不可达，须换源或剔除 |
 | Windows git Schannel / OpenSSL EOF、CONNECT 502 | **同时**加 `-c http.version=HTTP/1.1 -c http.sslBackend=openssl`；先保住本地提交 |
 | `ls-remote` EOF/502 就判「推送未完成」 | **单通道误判**：改走只读 `GET api.github.com/repos/tianyunsu/ocean-data-daily-report/commits/main` 回读 sha 比对，一致即已同步，**禁止重复补推**（11-24） |
+| 未认证 `api.github.com` 返回 **403 rate limit** | **≠ 远端不可达**；`ls-remote` 可用时以其为主通道，配合 Pages 直连 + Actions 网页交叉取证，勿误判推送失败（12-06） |
 | `github.com` HTTP=000 但 `api.github.com` 200 | **真实推送失败**：API 回读远端 sha 落后即坐实，须待恢复后 push 并回读（11-30） |
 | IEEE 论文「超期 3xx 天」/ 按日期窗拉 IEEE 恒返 0 | 日期塌缩：`stage1_ieee_crossref.py` 用 Crossref `created` 定首发日，阶段一 IEEE 组**必须跑** |
 | 链接验证列表与最终条目不同步 | 剔除后须同步 `_check_links_*.py`；五审先做 `MISSING`/`EXTRA` 集合比对，双 0 才采信（11-30） |

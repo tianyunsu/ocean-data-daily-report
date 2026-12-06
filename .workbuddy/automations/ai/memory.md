@@ -729,3 +729,9 @@
 - P2（根级 HTML 通配 / CI concurrency / 云端日更节奏冲突）本轮未改，待拍板；出刊节奏与 ≤14 天窗口不变。
 - **推送阻断（12-06 收尾）**：提交 `7ee8cce` 已落地本地，但 `git push` 报 CONNECT 502（代理对 github.com 的 CONNECT 通道阻断）；默认 / TLS 组合 / 直连 / HTTP2 四路均失败，`api.github.com` 只读取证远端仍 `066ab60`、本地 ahead 1，无 token / SSH key 替代通道。保住本地提交，待网络恢复重跑 `push_verify.py` 补推；**其他电脑执行前必须先 git pull**。
 
+## 2026-12-06 · 补推闭环（同摘要再追加）
+- 苏老师「网络已经联通」后重跑 `push_verify.py`：`066ab60..719422a` 一次成功，回读 `synced`；`git ls-remote` = 本地 HEAD `719422a`。
+- CI #232 Success / 18 s（含 `Credential gate` 步骤）；Pages index/archive/posts 200，`.workbuddy/memory/MEMORY.md` / `tools/daily.py` / `data/pool/*.jsonl` / `automation_query_result.txt` 全 404，白名单生效。gh-pages 仍 `55383e2`（`_site` 内容未变、无新提交，属预期）。
+- 新经验：未认证 `api.github.com` 有速率上限，返回 403 不等于「远端不可达」；`ls-remote` 可用时以其为主通道，配合 Pages 直连 + Actions 网页交叉取证。
+- 12-06 整改全部上远端；遗留：飞书 App Secret 轮换（苏老师后台）、P2 三项待拍板；出刊节奏与 ≤14 天窗口不变。
+
