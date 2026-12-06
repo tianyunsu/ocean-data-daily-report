@@ -9,6 +9,14 @@ on:
 permissions:
   contents: write
 
+# P2-2（2026-12-06）：gh-pages 是单一共享目标，且本 workflow 用 keep_files: false
+# 全量替换。两个并发 run 会互相覆盖，后结束者胜出，可能把新 _site 覆盖成旧内容。
+# 固定 group（不按 ref 分组）让 push 与 workflow_dispatch 也互斥；
+# cancel-in-progress: false —— 取消正在跑的全量替换可能留下中间态，宁可排队。
+concurrency:
+  group: deploy-gh-pages
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest

@@ -13,6 +13,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -106,6 +107,32 @@ class TestBuildSite(unittest.TestCase):
         self.assertGreaterEqual(counts['weekly'], 9)
         self.assertTrue((out / 'index.html').exists())
         self.assertFalse((out / 'tools' / 'daily.py').exists())
+
+    def test_root_html_is_explicit_allowlist(self):
+        """P2-1：根级只发布 5 个功能/验证页，历史抓取页不得上线。"""
+        import build_site
+        out, counts = build_site.build(ROOT / 'tmp' / '_site_allow')
+        self.assertEqual(counts['root'], 9)  # 5 页面 + 4 资产（robots/css/2 xml）
+        self.assertEqual(sorted(p.name for p in out.glob('*.html')),
+                         sorted(build_site.ROOT_HTML_ALLOW))
+        for name in ('arxiv_ocean_ml.html', 'wx_article_1.html',
+                     'wx_article_2.html', 'cmems_news.html', 'argo_news.html'):
+            self.assertFalse((out / name).exists(), '%s 不应发布' % name)
+        # Google 站点验证文件必须保留，否则失去 Search Console 所有权
+        self.assertTrue((out / 'google1b151a8d902ffe73.html').exists())
+        self.assertEqual(build_site.verify(out), [])
+
+    def test_root_size_guard(self):
+        """P2-1：超过 1 MB 的根级白名单文件必须被护栏拦下。"""
+        import build_site
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / 'src'
+            src.mkdir()
+            (src / 'index.html').write_bytes(b'x' * (build_site.MAX_ROOT_BYTES + 1))
+            with mock.patch.object(build_site, 'ROOT', src):
+                with self.assertRaises(SystemExit):
+                    build_site.build(Path(td) / 'out')
 
     def test_supplement_link_is_idempotent(self):
         import build_site

@@ -9,11 +9,18 @@
     黑名单永远追不上新增文件类型，改为「白名单重建」。
 
 白名单（只有这些会被发布到公开站点）：
-    * 根级：*.html / *.css / *.xml / robots.txt / .nojekyll
+    * 根级 HTML：**显式白名单 ROOT_HTML_ALLOW**（5 个页面，P2-1 收紧）
+    * 根级资产：*.css / *.xml / robots.txt / .nojekyll
     * posts/   下全部 *.html（91 期日报）
     * weekly/  下全部 *.html（周报页面；.json / .md 不发布）
     * supplement/ 下全部 *.html（从当前 gh-pages 稀疏检出后保留，排除隐藏目录）
     * 幂等注入「补充日报」导航链接（仅在 supplement/index.html 存在时）
+
+P2-1（2026-12-06）：旧 `*.html` 通配把 21 个历史抓取页 / 中间产物一并公开
+（共 6.63 MB，其中 wx_article_1/2.html 占 82.7%）。sitemap.xml 与 index.html
+对这 16 个页面均 0 处引用，停发不产生站内死链。改为显式白名单 + 1 MB 单文件护栏，
+并保留 Google 站点验证文件（删掉会失去 Search Console 所有权）。
+仓库文件**不删除**，只停止发布，便于一行回退与历史取证。
 
 用法：
     py -3 tools/build_site.py --out _site --preserve _ghp
@@ -28,7 +35,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 ROOT_EXACT = {'.nojekyll', 'robots.txt', 'sitemap.xml', 'BingSiteAuth.xml'}
-ROOT_SUFFIX = ('.html', '.css', '.xml')
+# 根级 HTML 显式白名单：站点功能页 + 搜索引擎所有权验证文件。
+# 新增页面必须在此登记，否则不会发布 —— 防止历史抓取页再次被通配带上线。
+ROOT_HTML_ALLOW = {
+    'index.html', 'archive.html', 'frontier.html', 'metrics.html',
+    'google1b151a8d902ffe73.html',
+}
+ROOT_SUFFIX = ('.css', '.xml')
+MAX_ROOT_BYTES = 1_048_576  # 1 MB：根级单文件护栏，拦截误放的大体积抓取页
 SITE_DIRS = ('posts', 'weekly')
 SENSITIVE_SUFFIX = ('.py', '.js', '.ts', '.json', '.jsonl', '.md', '.log',
                     '.env', '.bat', '.ps1', '.vbs', '.ppt', '.pptx', '.db', '.cfg', '.ini')
@@ -70,9 +84,16 @@ def build(out, preserve=None):
     for p in sorted(ROOT.iterdir()):
         if not p.is_file():
             continue
-        if p.name in ROOT_EXACT or p.name.endswith(ROOT_SUFFIX):
-            shutil.copy2(p, out / p.name)
-            n += 1
+        allowed = (p.name in ROOT_EXACT or p.name in ROOT_HTML_ALLOW
+                   or p.name.endswith(ROOT_SUFFIX))
+        if not allowed:
+            continue
+        size = p.stat().st_size
+        if size > MAX_ROOT_BYTES:
+            raise SystemExit('根级白名单文件超过 1 MB 护栏：%s (%d B)，'
+                             '疑似历史抓取页误入根目录' % (p.name, size))
+        shutil.copy2(p, out / p.name)
+        n += 1
     (out / '.nojekyll').write_text('', encoding='utf-8')
     counts['root'] = n
 
