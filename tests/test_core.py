@@ -257,5 +257,65 @@ class TestNotify(unittest.TestCase):
                 self.assertIn('未委派任何外部调用', r.stdout)
 
 
+class TestDTierQuota(unittest.TestCase):
+    """D 级 ≤2 条/日配额（苏老师 2026-12-06 拍板，2026-12-07 起生效）。"""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(ROOT))
+        import screen  # noqa: E402
+        import tier_engine  # noqa: E402
+        cls.screen = screen
+        cls.tier_engine = tier_engine
+
+    def test_screen_cap_keeps_top_scored_d(self):
+        rows = [
+            {'tier': 'D', 'score': 59.0, 'title': 'd1'},
+            {'tier': 'A', 'score': 58.0, 'title': 'a1'},
+            {'tier': 'D', 'score': 57.0, 'title': 'd2'},
+            {'tier': 'D', 'score': 56.0, 'title': 'd3'},
+        ]
+        kept, truncated = self.screen.cap_d_tier(rows, cap=2)
+        self.assertEqual([r['title'] for r in kept], ['d1', 'a1', 'd2'])
+        self.assertEqual(truncated, 1)
+        self.assertEqual(self.screen.D_TIER_DAILY_CAP, daily.D_TIER_DAILY_CAP)
+
+    @staticmethod
+    def _sections(d_count):
+        """构造满足条数/占比闸门的 9 方向 sections，含 d_count 条 D 级（MDPI）。"""
+        sections = []
+        d_left = d_count
+        for si in range(9):
+            items = []
+            for ii in range(4):
+                if d_left > 0:
+                    items.append({'title': 'D 条目', 'badge': '[论文]',
+                                  'source': 'Remote Sensing',
+                                  'url': 'https://doi.org/10.3390/rs18010001'})
+                    d_left -= 1
+                else:
+                    items.append({'title': '普通条目', 'badge': '[论文]',
+                                  'source': 'Nature',
+                                  'url': 'https://doi.org/10.1038/s41586-026-00001-1'})
+            sections.append({'title': '方向%d' % si, 'items': items})
+        return sections
+
+    def test_summary_gate_blocks_third_d(self):
+        with self.assertRaises(AssertionError):
+            daily.summary(self._sections(3), '2026-12-07')
+
+    def test_summary_gate_allows_two_d(self):
+        n, _ = daily.summary(self._sections(2), '2026-12-07')
+        self.assertEqual(n, 36)
+
+    def test_summary_gate_exempts_history(self):
+        n, _ = daily.summary(self._sections(3), DATE)  # 2026-11-30 历史期豁免
+        self.assertEqual(n, 36)
+
+    def test_inzynieria_mineralna_registered_b(self):
+        for name in ('Inżynieria Mineralna', 'Inzynieria Mineralna'):
+            self.assertEqual(self.tier_engine.classify(name)['tier'], 'B', name)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

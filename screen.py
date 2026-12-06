@@ -169,6 +169,26 @@ def parse_journal_ref(ref):
     return s
 
 
+D_TIER_DAILY_CAP = 2  # D 级（预警/受限）每日入选上限，苏老师 2026-12-06 拍板 ≤2 条/日
+
+
+def cap_d_tier(rows, cap=D_TIER_DAILY_CAP):
+    """D 级配额截断：rows 须已按 score 降序，保留打分最高的前 cap 条 D 级。
+
+    返回 (截断后 rows, 被截断的 D 级条数)。仅作用于入选（看板）环节；
+    SQLite 全量池仍保留全部 D 级条目供审计，置底封顶与标注行为不变。
+    """
+    kept, d_seen, truncated = [], 0, 0
+    for r in rows:
+        if r.get("tier") == "D":
+            d_seen += 1
+            if d_seen > cap:
+                truncated += 1
+                continue
+        kept.append(r)
+    return kept, truncated
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default="")
@@ -314,10 +334,11 @@ def main():
          "；".join(r["flags"]), 1 if r["is_new"] else 0) for r in rows])
     con.commit()
 
-    # 看板数据：每方向 top N + 总量上限
+    # 看板数据：每方向 top N + 总量上限；D 级先按每日配额截断（全量池不受影响）
+    board_rows, d_truncated = cap_d_tier(rows)
     per_dir = defaultdict(int)
     board = []
-    for r in rows:
+    for r in board_rows:
         did = r["direction_id"]
         if per_dir[did] >= a.top:
             continue
@@ -355,6 +376,7 @@ def main():
         tier_cnt[r["tier"]] += 1
     print(f"池文件 {pool.name} · 原始 {sum(1 for _ in pool.open(encoding='utf-8'))} 条"
           f" → 池内 {len(rows)} 条（看板 {len(board)} 条）")
+    print(f"D 级配额：上限 {D_TIER_DAILY_CAP} 条/日，看板截断 {d_truncated} 条（全量池保留）")
     print("分级分布：", dict(sorted(tier_cnt.items())))
     print("方向分布：", {DIR_TITLE[k]: v for k, v in sorted(per_dir.items())})
     print(f"待确认期刊 {len(unknown)} 本 → {PENDING_TXT if unknown else '（无）'}")

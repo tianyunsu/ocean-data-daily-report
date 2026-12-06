@@ -60,20 +60,59 @@ def date_parts(date):
     return dt, '%d年%d月%d日' % (dt.year, dt.month, dt.day), WEEKDAYS[dt.weekday()]
 
 
-def summary(sections):
+D_TIER_DAILY_CAP = 2            # D 级（预警/受限）每日入选上限，与 screen.py 同名常量保持一致
+D_QUOTA_EFFECTIVE = '2026-12-07'  # 苏老师 2026-12-06 拍板次日生效，历史期豁免
+
+
+def _publisher_hint(url):
+    """由 URL/DOI 推导出版集团提示，供 tier_engine 集团规则判定。"""
+    u = (url or '').lower()
+    if '10.3390/' in u or 'mdpi.com' in u:
+        return 'MDPI'
+    if 'hindawi.com' in u:
+        return 'Hindawi'
+    if 'frontiersin.org' in u:
+        return 'Frontiers'
+    return None
+
+
+def count_d_items(sections):
+    """统计本期入选条目（有 URL 者）中 D 级条数。
+
+    判定走 tier_engine.classify(source, publisher_hint)：登记表命中优先，
+    未命中时按出版集团规则（MDPI/Hindawi=D）兜底。
+    """
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    import tier_engine
+    n = 0
+    for s in sections:
+        for i in s['items']:
+            if not i.get('url'):
+                continue
+            r = tier_engine.classify(i.get('source') or '', _publisher_hint(i.get('url')))
+            if r['tier'] == 'D':
+                n += 1
+    return n
+
+
+def summary(sections, date=None):
     items = [i for s in sections for i in s['items']]
     n = len(items)
     papers = sum(1 for i in items if i.get('badge') in ('[论文]', '[会议]') and i.get('url'))
     assert 27 <= n <= 45, '条目数 %d 不在 27-45' % n
     assert all(3 <= len(s['items']) <= 5 for s in sections), '方向条数不在 3-5'
     assert papers / n >= 0.40, '期刊占比不足 40%%（%.1f%%）' % (100.0 * papers / n)
+    if date is None or date >= D_QUOTA_EFFECTIVE:
+        d = count_d_items(sections)
+        assert d <= D_TIER_DAILY_CAP, 'D 级条数 %d 超过每日上限 %d' % (d, D_TIER_DAILY_CAP)
     return n, papers
 
 
 # ---------------------------------------------------------------- build
 def cmd_build(date, sections):
     """把 SECTIONS 注入 feishu_write_doc.py（AST 定位赋值区间）。"""
-    n, papers = summary(sections)
+    n, papers = summary(sections, date)
     path = ROOT / 'feishu_write_doc.py'
     content = path.read_text(encoding='utf-8')
     tree = ast.parse(content)
@@ -171,7 +210,7 @@ def _dedup_blocks(text, needle, marker):
 
 def cmd_publish(date, sections):
     """幂等发布：复制 posts + index/archive 每期恰好一次。"""
-    n, papers = summary(sections)
+    n, papers = summary(sections, date)
     src = ROOT / 'daily_reports' / ('海洋AI简报_%s.html' % date)
     if not src.exists():
         raise SystemExit('缺少 %s，请先 render' % src)
@@ -259,7 +298,7 @@ def cmd_finish(date, sections, do_push=True, message=None):
       * 工程改造提交（给 --message）→ 允许无当期 sections，用于 skill / 工具 / 记忆类改动，
         不应被「27-45 条 / 期刊 ≥40%」的日报闸门误拦（12-06 补）。
     """
-    n, papers = (0, 0) if message else summary(sections)
+    n, papers = (0, 0) if message else summary(sections, date)
     subprocess.run(['git', 'add', '-A'], cwd=str(ROOT), check=True)
     diff = subprocess.run(['git', 'diff', '--cached', '--name-only'],
                           cwd=str(ROOT), capture_output=True, text=True).stdout.strip()
