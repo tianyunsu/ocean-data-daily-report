@@ -191,6 +191,13 @@
       ],
       "publisher": "IEEE"
     },
+    "inżynieria mineralna": {
+      "tier": "B",
+      "aliases": [
+        "inzynieria mineralna"
+      ],
+      "note": "苏老师 2026-12-06 确认：B 级（命中 26 篇）"
+    },
     "ocean modelling": {
       "tier": "A",
       "publisher": "Elsevier"
