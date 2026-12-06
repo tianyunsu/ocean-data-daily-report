@@ -6,7 +6,8 @@
   * push 报 EOF / 502 / Empty reply 不等于失败，也不等于成功；只看 sha 比对。
   * 远端可能领先（另一台机器已提交）——此时 push 会被 non-fast-forward 拒绝，
     必须明确提示 `git pull --rebase`，不得重试到底再误报「真实推送失败」。
-  * API 回读有缓存滞后（12-05 实证），故以 `git ls-remote` 为主通道。
+  * API 回读有缓存滞后（12-05 / 12-06 实证），故以 `git ls-remote` 为主通道；
+    推送尝试耗尽后必须再走 `confirm_sync()` 带延迟独立复核，才允许判「推送失败」。
 
 五态（相对远端 main）：
   synced    远端 == 本地 HEAD        → 已同步，禁止重复补推
@@ -107,6 +108,26 @@ def push_once():
     return r.returncode
 
 
+def confirm_sync(head, tries=3, delay=5):
+    """推送后的独立复核：回读通道可能有缓存 / 代理滞后。
+
+    2026-12-06 实证：`push exit=0 5744c39..4dd1dc4` 已成功，但紧随其后的
+    API 回读仍返回旧 sha，导致误判「真实推送失败」。下结论前必须再等几秒、
+    独立回读若干次；直接以第一次回读为准会给出假阴性。
+    """
+    last = 'unknown'
+    for i in range(tries):
+        time.sleep(delay)
+        remote, src = remote_head()
+        last = classify(head, remote)
+        print('  最终复核 %d/%d  %s → %s (%s)' % (
+            i + 1, tries, remote[:12] if remote else '不可达', last,
+            src or '无通道'))
+        if last in ('synced', 'behind', 'diverged'):
+            return last
+    return last
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--date', default='')
@@ -148,7 +169,15 @@ def main():
             print('结论：推送期间远端被其他机器更新，请先 git pull --rebase，禁止强推')
             return 2
 
-    print('结论：真实推送失败（非单通道误判）。本地提交已保住，待 github.com 恢复后重跑本脚本。')
+    final = confirm_sync(head)
+    if final == 'synced':
+        print('结论：推送成功（首次回读通道滞后，最终复核 sha 与本地 HEAD 一致）')
+        return 0
+    if final in ('behind', 'diverged'):
+        print('结论：推送期间远端被其他机器更新，请先 git pull --rebase，禁止强推')
+        return 2
+    print('结论：真实推送失败（非单通道误判，最终复核仍未同步）。'
+          '本地提交已保住，待 github.com 恢复后重跑本脚本。')
     print('      另一台机器执行前必须先 git pull，否则跨机器去重基准会落后一期。')
     return 1
 

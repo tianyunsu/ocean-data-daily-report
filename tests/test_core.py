@@ -206,6 +206,21 @@ class TestPushVerify(unittest.TestCase):
                     self.assertEqual(push_verify.classify(h, r), expected)
                     self.assertEqual(anc.call_count, calls)
 
+    def test_confirm_sync_tolerates_stale_readback(self):
+        """12-06：push 已成功但首次 API 回读滞后，最终复核应判 synced。"""
+        import push_verify
+        from unittest import mock
+        head, old = 'a' * 40, 'b' * 40
+        with mock.patch.object(push_verify, 'time') as t, \
+             mock.patch.object(push_verify, 'remote_head',
+                               side_effect=[(old, 'api'), (head, 'ls-remote')]), \
+             mock.patch.object(push_verify, 'classify',
+                               side_effect=['ahead', 'synced']):
+            t.sleep.return_value = None
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(push_verify.confirm_sync(head, tries=2, delay=0),
+                                 'synced')
+
     def test_token_is_never_in_remote_url(self):
         """GITHUB_TOKEN 只能走 http.extraheader，不得写入 remote URL。"""
         src = (ROOT / 'tools' / 'push_verify.py').read_text(encoding='utf-8')
