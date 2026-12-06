@@ -9,7 +9,7 @@ echo.
 echo 请输入您的飞书应用凭证信息：
 echo.
 
-set /p APP_ID="请输入 App ID (格式: cli_xxxxxxxxxxxxx): "
+set /p APP_ID="请输入 App ID (格式: cli_...): "
 set /p APP_SECRET="请输入 App Secret: "
 set /p FOLDER_TOKEN="请输入文件夹 Token (可选，直接回车跳过): "
 
@@ -31,7 +31,7 @@ echo =====================================================
 echo.
 echo 已配置的信息：
 echo   App ID: %FEISHU_APP_ID%
-echo   App Secret: %FEISHU_APP_SECRET:~0,10%...
+echo   App Secret: 已设置（不回显）
 if not "%FOLDER_TOKEN%"=="" (
     echo   Folder Token: %FEISHU_FOLDER_TOKEN%
 )

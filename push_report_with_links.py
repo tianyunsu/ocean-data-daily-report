@@ -8,7 +8,9 @@ import json
 import os
 from datetime import datetime, timedelta
 
-webhook_url = 'https://open.feishu.cn/open-apis/bot/v2/hook/84da8bbf-9ccf-4179-b8da-1f0e9739f9ae'
+webhook_url = os.environ.get("FEISHU_WEBHOOK_URL", "")
+if not webhook_url:
+    raise SystemExit("缺少环境变量 FEISHU_WEBHOOK_URL：请先设置飞书群机器人 webhook 地址（凭证只放本机环境变量，不要写入仓库）")
 
 yesterday_cn = (datetime.now() - timedelta(days=1)).strftime('%Y年%m月%d日')
 date_str = (datetime.now() - timedelta(days=1)).strftime('%Y-%m-%d')

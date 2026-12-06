@@ -65,7 +65,7 @@ goto END
 echo.
 echo 当前配置：
 echo   App ID: %FEISHU_APP_ID%
-echo   App Secret: %FEISHU_APP_SECRET:~0,10%...
+echo   App Secret: 已设置（不回显）
 if "%FEISHU_FOLDER_TOKEN%"=="" (
     echo   Folder Token: (未设置，文档将保存到应用根目录)
 ) else (
