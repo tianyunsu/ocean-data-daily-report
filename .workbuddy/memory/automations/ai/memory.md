@@ -147,4 +147,5 @@
 - 验证：py_compile 12 文件 OK / credential gate OK / unittest **13 项 OK** / notify 三模式 DISABLED / render+publish 幂等（35 条、期刊 51.4%）/ quality review 全部通过 / build_site VERIFY OK。
 - 第八次记忆压缩：MEMORY 16,359 → 12,643 B，压缩前全文逐字迁入 ARCHIVE 第十节，信息零丢失。
 - P2（根级 HTML 通配 / CI concurrency / 云端日更节奏冲突）本轮未改，待拍板；出刊节奏与 ≤14 天窗口不变。
+- **推送阻断（12-06 收尾）**：提交 `7ee8cce` 已落地本地，但 `git push` 报 CONNECT 502（代理对 github.com 的 CONNECT 通道阻断）；默认 / TLS 组合 / 直连 / HTTP2 四路均失败，`api.github.com` 只读取证远端仍 `066ab60`、本地 ahead 1，无 token / SSH key 替代通道。保住本地提交，待网络恢复重跑 `push_verify.py` 补推；**其他电脑执行前必须先 git pull**。
 
