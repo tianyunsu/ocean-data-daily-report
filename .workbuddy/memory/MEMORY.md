@@ -11,7 +11,7 @@
 - **数据流（12-05 起）**：`data/sections/YYYY-MM-DD.json`（唯一数据源）→ `tools/daily.py build`（AST 注入 `feishu_write_doc.py` 的 SECTIONS）→ `render` → `publish`（幂等）→ `review`/`index` → `finish`（提交 + sha 回读）。**改内容必重跑 build→render→publish**；103 个历史按期脚本冻结 `legacy/`（只读禁执行）；详见 `RUNBOOK.md`
 - **Python** Windows `py -3`；Linux/macOS/云端 `python3`（`tools/` 内部用 `sys.executable`）；链接实测用系统 `Python313\python.exe`
 - **推送/安全（12-06）**：`push_verify.py` 五态 `synced/ahead/behind/diverged/unknown`，`ls-remote` 主通道 + 只读 API 回退，`GITHUB_TOKEN` 走 `http.extraheader`，`confirm_sync()` 容忍回读滞后；`credential_gate.py` 全仓凭证门禁已接 CI 与 `tests/test_core.py`；`build_site.py` 白名单 + CI `keep_files: false`（gh-pages 1588→152 文件）
-- **P2 收紧（12-06，苏老师批准）**：根级 HTML 改显式 `ROOT_HTML_ALLOW`（5 页：index/archive/frontier/metrics/Google 验证）+ 1 MB 护栏 → `_site` 根级 **9 文件 / 285 KB**（原 21 页 / 6.63 MB），16 个历史抓取页 Pages 已 404，**仓库文件保留不动可一行回退**；CI 加 `concurrency: group=deploy-gh-pages, cancel-in-progress: false`（全量替换须串行、不取消）；出刊节奏与 ≤14 天窗口**不变**
+- **P2 收紧（12-06，苏老师批准）**：根级 HTML 改显式 `ROOT_HTML_ALLOW`（5 页：index/archive/frontier/metrics/Google 验证）+ 1 MB 护栏 → `_site` 根级 **9 文件 / 285 KB**（原 21 页 / 6.63 MB），16 个历史抓取页 Pages 已 404，并已 `git mv` 到 `legacy/root-pages/`（git rename 内容零改动、可回退；根目录只剩 5 页，说明见 `legacy/README.md`）；CI 加 `concurrency: group=deploy-gh-pages, cancel-in-progress: false`（全量替换须串行、不取消）；出刊节奏与 ≤14 天窗口**不变**
 - **OpenAlex key** 本地 `_openalex_key.txt`（gitignore）；读取序「环境变量 `OPENALEX_API_KEY` > 本地文件」，有 key 走 cursor 翻页，无 key 回退 `page=`
 - **飞书发布 12-06 起全局暂停**（苏老师决定）：Pages 照常发布；禁执行 `feishu_write_doc.py` / `run_daily_report.py` / 邮件脚本，`notify.py` 默认 `off` 判 `DISABLED`（正常状态，不阻断流程）；恢复须显式 `OCEAN_CHANNELS=on` + 配凭证 + **先轮换飞书 App Secret**。凭证统一 `_feishu_auth`（gitignore）；**git 历史中的明文 secret 仍需用户到飞书开放平台轮换**。详见 `RUNBOOK.md`
 

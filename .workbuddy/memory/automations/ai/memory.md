@@ -160,5 +160,10 @@
 - **A（4dd1dc4，CI #234 Success）**：P2-1 根级 HTML 改显式 `ROOT_HTML_ALLOW`（5 页）+ 1 MB 护栏，`_site` 根级 9 文件 / 285 KB（原 21 页 / 6.63 MB）；16 个抓取页 Pages 转 404，仓库文件保留可回退。P2-2 CI 加 `concurrency: group=deploy-gh-pages, cancel-in-progress:false`。17 项单测 OK。
 - **配套修复（f9a6541，CI #235 Success）**：`push exit=0` 但回读旧 sha 属 API 缓存滞后，非推送失败；`push_verify.py` 新增 `confirm_sync()` 带延迟独立复核，18 项单测 OK。
 - **B（本提交）**：P2-3 云端 `cloud:11801839` 改 `FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0` **周一只读巡检**、保持 **PAUSED**，prompt 换巡检版（不出日报/不写记忆/不 commit push）；`CLOUD_PROMPT.md` 拆为「巡检主 prompt + 日报备用（不得粘贴）」，两份云文档 v1.2 同步。**出报仍手动触发，节奏与 ≤14 天窗口不变**。
-- 待拍板：周巡检是否设 ACTIVE（建议先试跑）；P2-1 第二步是否把 16 个抓取页迁入 `legacy/root-pages/`。仍需苏老师后台轮换飞书 App Secret。
+- 待拍板：周巡检是否设 ACTIVE（建议先试跑）；P2-1 第二步是否把 16 个抓取页迁入 `legacy/root-pages/`。仍需苏老师后台轮换飞书 App Secret。（已处理，见下节）
+
+## 2026-12-06 · P2 收尾三问（同摘要再追加）
+- **周巡检 ACTIVE**：结论**暂不设**，任务状态未改。理由：巡检 prompt 未在云端实测、6 项未知仍待实测，且不出报不写状态，ACTIVE 收益低；PAUSED 下点「立即运行」即可完成同等实测。启用只需 `status=ACTIVE` 一步。
+- **P2-1 第二步**：16 个抓取页（6.37 MB）已 `git mv` 到 `legacy/root-pages/`，全部 R（rename、内容零改动、可回退）；前置核查全仓 0 处引用；`legacy/README.md` 补归档说明。根目录 HTML 只剩 5 页。验证：18 单测 OK / 门禁 OK / build_site root=9 且 `_site` 未混入 / 五审通过。
+- **飞书 App Secret 轮换 SOP**（须苏老师后台操作）：open.feishu.cn → 开发者后台 → 应用 →「凭证与基础信息」→「重置 App Secret」→ 新值只显示一次立即存密码管理器；旧值即时失效，正是本次目的；查审计日志、排查其他机器残留旧值；若永不恢复发布可直接停用应用更彻底。恢复发布前置＝显式指令 + `OCEAN_CHANNELS=on` + 新凭证 + 已完成轮换。轮换不消除 git 历史中的明文记录。
 
