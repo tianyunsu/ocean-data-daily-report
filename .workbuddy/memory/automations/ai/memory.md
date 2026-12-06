@@ -153,5 +153,12 @@
 - 苏老师「网络已经联通」后重跑 `push_verify.py`：`066ab60..719422a` 一次成功，回读 `synced`；`git ls-remote` = 本地 HEAD `719422a`。
 - CI #232 Success / 18 s（含 `Credential gate` 步骤）；Pages index/archive/posts 200，`.workbuddy/memory/MEMORY.md` / `tools/daily.py` / `data/pool/*.jsonl` / `automation_query_result.txt` 全 404，白名单生效。gh-pages 仍 `55383e2`（`_site` 内容未变、无新提交，属预期）。
 - 新经验：未认证 `api.github.com` 有速率上限，返回 403 不等于「远端不可达」；`ls-remote` 可用时以其为主通道，配合 Pages 直连 + Actions 网页交叉取证。
-- 12-06 整改全部上远端；遗留：飞书 App Secret 轮换（苏老师后台）、P2 三项待拍板；出刊节奏与 ≤14 天窗口不变。
+- 12-06 整改全部上远端；遗留：飞书 App Secret 轮换（苏老师后台）、P2 三项待拍板；出刊节奏与 ≤14 天窗口不变。（P2 已执行，见下节）
+
+## 2026-12-06 · P2 三项落地（同摘要再追加）
+- 苏老师「P2 三项你帮我定，先出个方案」→ 方案获批「按 A 和 B 顺序执行」。
+- **A（4dd1dc4，CI #234 Success）**：P2-1 根级 HTML 改显式 `ROOT_HTML_ALLOW`（5 页）+ 1 MB 护栏，`_site` 根级 9 文件 / 285 KB（原 21 页 / 6.63 MB）；16 个抓取页 Pages 转 404，仓库文件保留可回退。P2-2 CI 加 `concurrency: group=deploy-gh-pages, cancel-in-progress:false`。17 项单测 OK。
+- **配套修复（f9a6541，CI #235 Success）**：`push exit=0` 但回读旧 sha 属 API 缓存滞后，非推送失败；`push_verify.py` 新增 `confirm_sync()` 带延迟独立复核，18 项单测 OK。
+- **B（本提交）**：P2-3 云端 `cloud:11801839` 改 `FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0` **周一只读巡检**、保持 **PAUSED**，prompt 换巡检版（不出日报/不写记忆/不 commit push）；`CLOUD_PROMPT.md` 拆为「巡检主 prompt + 日报备用（不得粘贴）」，两份云文档 v1.2 同步。**出报仍手动触发，节奏与 ≤14 天窗口不变**。
+- 待拍板：周巡检是否设 ACTIVE（建议先试跑）；P2-1 第二步是否把 16 个抓取页迁入 `legacy/root-pages/`。仍需苏老师后台轮换飞书 App Secret。
 

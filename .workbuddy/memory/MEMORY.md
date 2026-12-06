@@ -4,12 +4,14 @@
 > **压缩纪律**：本文件 >16 KiB 会触发注入截断；注入被截断即归档，明细「只搬不改」迁入 ARCHIVE 后本节只留指针，信息零丢失。已完成 8 次压缩：11-04 / 11-05 / 11-06 / 11-09 / 11-11×2 / 11-30 / **12-06（第八次，16,359 B → 12,643 B；压缩前全文逐字迁入 ARCHIVE 第十节）**。**追加前先核大小，超限即归档**。
 
 ## 系统配置
-- **用户** 苏老师 · **自动化ID** `ai`（`FREQ=DAILY;BYHOUR=9;BYMINUTE=0`）· **2026-10-18 起 PAUSED**，任务定义留云端，手动触发；改回 ACTIVE 即恢复
+- **用户** 苏老师 · **本地自动化ID** `ai`（`FREQ=DAILY;BYHOUR=9;BYMINUTE=0`）· **2026-10-18 起 PAUSED**，手动触发；改回 ACTIVE 即恢复
+- **云端 `cloud:11801839`（12-06 P2-3 改）**：`FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0` **周一只读巡检**、**PAUSED**；prompt 用 `CLOUD_PROMPT.md` 第一节（不出日报 / 不写记忆 / 不 commit push），第二节日报备用 prompt **不得粘贴**；是否启用待苏老师单独拍板。日报始终手动触发
 - **出刊节奏与 ≤14 天时效窗口冻结不改**（苏老师 12-05 决定：非每天使用电脑）；期刊占比 ≥40%、arXiv ≤50%、待拍板事项不擅自改动
 - **仓库** https://github.com/tianyunsu/ocean-data-daily-report ｜ **站点** https://tianyunsu.github.io/ocean-data-daily-report/
 - **数据流（12-05 起）**：`data/sections/YYYY-MM-DD.json`（唯一数据源）→ `tools/daily.py build`（AST 注入 `feishu_write_doc.py` 的 SECTIONS）→ `render` → `publish`（幂等）→ `review`/`index` → `finish`（提交 + sha 回读）。**改内容必重跑 build→render→publish**；103 个历史按期脚本冻结 `legacy/`（只读禁执行）；详见 `RUNBOOK.md`
 - **Python** Windows `py -3`；Linux/macOS/云端 `python3`（`tools/` 内部用 `sys.executable`）；链接实测用系统 `Python313\python.exe`
-- **推送/安全（12-06）**：`push_verify.py` 五态 `synced/ahead/behind/diverged/unknown`，`ls-remote` 主通道 + 只读 API 回退，`GITHUB_TOKEN` 走 `http.extraheader`；`credential_gate.py` 全仓凭证门禁已接 CI 与 `tests/test_core.py`；`build_site.py` 白名单 + CI `keep_files: false`（gh-pages 1588→152 文件）
+- **推送/安全（12-06）**：`push_verify.py` 五态 `synced/ahead/behind/diverged/unknown`，`ls-remote` 主通道 + 只读 API 回退，`GITHUB_TOKEN` 走 `http.extraheader`，`confirm_sync()` 容忍回读滞后；`credential_gate.py` 全仓凭证门禁已接 CI 与 `tests/test_core.py`；`build_site.py` 白名单 + CI `keep_files: false`（gh-pages 1588→152 文件）
+- **P2 收紧（12-06，苏老师批准）**：根级 HTML 改显式 `ROOT_HTML_ALLOW`（5 页：index/archive/frontier/metrics/Google 验证）+ 1 MB 护栏 → `_site` 根级 **9 文件 / 285 KB**（原 21 页 / 6.63 MB），16 个历史抓取页 Pages 已 404，**仓库文件保留不动可一行回退**；CI 加 `concurrency: group=deploy-gh-pages, cancel-in-progress: false`（全量替换须串行、不取消）；出刊节奏与 ≤14 天窗口**不变**
 - **OpenAlex key** 本地 `_openalex_key.txt`（gitignore）；读取序「环境变量 `OPENALEX_API_KEY` > 本地文件」，有 key 走 cursor 翻页，无 key 回退 `page=`
 - **飞书发布 12-06 起全局暂停**（苏老师决定）：Pages 照常发布；禁执行 `feishu_write_doc.py` / `run_daily_report.py` / 邮件脚本，`notify.py` 默认 `off` 判 `DISABLED`（正常状态，不阻断流程）；恢复须显式 `OCEAN_CHANNELS=on` + 配凭证 + **先轮换飞书 App Secret**。凭证统一 `_feishu_auth`（gitignore）；**git 历史中的明文 secret 仍需用户到飞书开放平台轮换**。详见 `RUNBOOK.md`
 
@@ -30,13 +32,14 @@
 - 规模：每方向 3–5 条、合计 27–45；确无新内容可为 0，**宁缺不凑数**；≤14 天，近 7 天优先；禁同日并行执行
 - **内容质量规则（完整版见 SKILL）**：①时效 ≤14 天，14–60 天须豁免说明，>60 天删除（arXiv 看 v1）②每条 URL 实测可访问（403/000 用 `verify_paper.py` 复核）、工具版本查官方 release notes、**摘要自原文提取不据标题推断** ③跨期去重三路（URL 集合差 + 中文片段 + DOI/卷期），同 URL 只在一个方向，主页新闻须给具体链接 ④来源矩阵逐组打卡（零覆盖 >6 组须补检），阶段一采纳条目须在阶段三构建时即纳入
 
-## 常见故障（高频 7 行；全表 14 行见 ARCHIVE 8.1 / 第十节）
+## 常见故障（高频 8 行；全表 14 行见 ARCHIVE 8.1 / 第十节）
 | 问题 | 解决方案 |
 |------|---------|
 | 403（MDPI/ScienceDirect/Wiley/AGU/T&F） | 反爬≠死链，`verify_paper.py` 核实；CloudFront 地域封锁 403 属真实不可达，须换源或剔除 |
 | Windows git Schannel / OpenSSL EOF、CONNECT 502 | **同时**加 `-c http.version=HTTP/1.1 -c http.sslBackend=openssl`；先保住本地提交 |
 | `ls-remote` EOF/502 就判「推送未完成」 | **单通道误判**：改走只读 `GET api.github.com/repos/tianyunsu/ocean-data-daily-report/commits/main` 回读 sha 比对，一致即已同步，**禁止重复补推**（11-24） |
 | 未认证 `api.github.com` 返回 **403 rate limit** | **≠ 远端不可达**；`ls-remote` 可用时以其为主通道，配合 Pages 直连 + Actions 网页交叉取证，勿误判推送失败（12-06） |
+| `push exit=0` 但紧随回读仍是旧 sha | **回读通道滞后**（API 缓存 / 代理），非推送失败；`push_verify.py` 的 `confirm_sync()` 带延迟独立复核后再下结论，**禁止据此重复补推**（12-06） |
 | `github.com` HTTP=000 但 `api.github.com` 200 | **真实推送失败**：API 回读远端 sha 落后即坐实，须待恢复后 push 并回读（11-30） |
 | IEEE 论文「超期 3xx 天」/ 按日期窗拉 IEEE 恒返 0 | 日期塌缩：`stage1_ieee_crossref.py` 用 Crossref `created` 定首发日，阶段一 IEEE 组**必须跑** |
 | 链接验证列表与最终条目不同步 | 剔除后须同步 `_check_links_*.py`；五审先做 `MISSING`/`EXTRA` 集合比对，双 0 才采信（11-30） |
@@ -68,7 +71,7 @@
 11. **公开仓库禁硬编码凭证**（统一 `_feishu_auth`，五审含该项 + `credential_gate.py`）；远程文档写入须幂等复用 + 回读；用户指定条目与去重冲突时先核实历史收录并交苏老师拍板
 12. **首页 URL 判定**一律 `re.fullmatch(r'https?://[^/]+/?')`，禁用 `/` 计数
 13. **同一波官方发布连续多期报道**须改写聚焦未报子项并注明往期关系，不得换链接复述；**卷期页 `Published` 日 / 第三方报道日 ≠ 首发日**
-14. **工程入口（12-05）**：一律 `tools/daily.py`（禁复制按期脚本；`publish` 幂等、`finish` 完成即提交）；站点 `build_site.py` 白名单 + CI 全量重建；推送认 `push_verify.py` sha 回读；通知缺凭证判 `DISABLED`。详见 `RUNBOOK.md`
+14. **工程入口（12-05）**：一律 `tools/daily.py`（禁复制按期脚本；`publish` 幂等、`finish` 完成即提交）；站点 `build_site.py` 白名单 + CI 全量重建（根级新增页面须登记 `ROOT_HTML_ALLOW`，CI 部署串行）；推送认 `push_verify.py` sha 回读 + `confirm_sync()`；通知缺凭证判 `DISABLED`。详见 `RUNBOOK.md`
 15. **12-06 新增**：飞书发布全局暂停（禁执行飞书/邮件脚本，恢复须显式 `=on` + 先轮换 Secret）；命令前缀跨平台，云端一律 `python3`
 
 ## 归档索引
