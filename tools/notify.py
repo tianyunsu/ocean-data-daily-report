@@ -7,10 +7,15 @@
 的失败日志，既不送达也污染当日日志。本脚本把「未配置」显式建模为
 DISABLED（正常状态，exit 0，不阻断 Pages 发布），只有凭证齐备才委派执行。
 
-判定：
-  OCEAN_CHANNELS=off   → 全部 DISABLED（强制关闭，用于纯本地出刊）
-  OCEAN_CHANNELS=on    → 强制启用，缺凭证时明确报 MISSING（exit 2）
-  OCEAN_CHANNELS=auto  → 默认；按凭证自动判定
+**2026-12-06 苏老师决定：飞书发布（云文档 / 机器人 / 邮件）全局暂停。**
+因此默认模式由 auto 改为 off——不再因为「某台机器恰好配了凭证」而自动恢复推送。
+GitHub Pages 发布完全不受影响。
+
+判定（**只有 on 才可能委派**，其余一律静默暂停）：
+  OCEAN_CHANNELS=off / 未设置 → 全部 DISABLED（默认，飞书发布暂停）
+  OCEAN_CHANNELS=auto          → 同样 DISABLED；「恰好配了凭证」不得自动复活推送
+  OCEAN_CHANNELS=on            → 强制启用，缺凭证时明确报 MISSING（exit 2）
+                                 需苏老师显式指令 + 配齐凭证 + 先轮换 App Secret 方可使用
 
 通道与凭证：
   飞书云文档  FEISHU_APP_ID / FEISHU_APP_SECRET 或 _feishu_credentials.env
@@ -50,14 +55,15 @@ def main():
     a = ap.parse_args()
     datetime.date.fromisoformat(a.date)
 
-    mode = os.environ.get('OCEAN_CHANNELS', 'auto').lower()
+    mode = os.environ.get('OCEAN_CHANNELS', 'off').lower()
     st = probe()
     lines = ['=== %s 阶段四通知链路（tools/notify.py） ===' % a.date,
              '模式 OCEAN_CHANNELS=%s' % mode]
-    if mode == 'off':
+    if mode != 'on':
+        # 全局持久暂停：off / auto / 未设置 都不委派，防止「恰好有凭证」自动复活。
         st = {k: False for k in st}
-        for k, v in st.items():
-            lines.append('  %-12s DISABLED（OCEAN_CHANNELS=off）' % k)
+        for k in st:
+            lines.append('  %-12s DISABLED（飞书发布已暂停，2026-12-06 决定）' % k)
         status = 'DISABLED'
     else:
         for k, v in st.items():
@@ -78,7 +84,7 @@ def main():
         lines.append('  exit=%d' % r.returncode)
         lines.append('  ' + ' | '.join((r.stdout or '').strip().splitlines()[-6:]))
     else:
-        lines.append('未委派任何外部调用（正常状态，不阻断 GitHub Pages 发布）')
+        lines.append('未委派任何外部调用（飞书发布暂停属正常状态，不阻断 GitHub Pages 发布）')
 
     lines.append('结论：%s' % status)
     txt = '\n'.join(lines) + '\n'

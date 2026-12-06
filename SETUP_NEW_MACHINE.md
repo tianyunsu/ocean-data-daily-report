@@ -1,6 +1,9 @@
 # 在另一台电脑执行海洋AI研究日报
 
 目标：在任意一台电脑上手动生成日报，效果与主力机（含定时自动化）完全一致——同一套流程、同一套记忆、同一份去重基准。
+
+> **命令前缀**：本文 `py -3` 为 Windows 写法；Linux / macOS / 云端沙箱换成 `python3`。
+> **2026-12-06 起**：飞书发布（云文档 / 机器人 / 邮件）全局暂停，Pages 发布照常。
 **2026-12-05 更新**：工程化改造后执行入口统一为 `tools/daily.py`，执行完成自动提交更新，
 其他电脑只要先 `git pull` 查看仓库，即可接着执行下一期。
 
@@ -72,8 +75,10 @@ git config user.name tianyunsu
 | `REPORT_EMAIL_SENDER` / `REPORT_EMAIL_PASSWORD` | 邮件通知 | **否** |
 
 均为本地文件 / 环境变量，`.gitignore` 已覆盖。
-**未配置不会阻断出刊**：`tools/notify.py` 会明确输出 `DISABLED` 并留痕，Pages 照常发布。
-飞书凭证统一由 `_feishu_auth.get_app_credentials()` 读取，禁止硬编码。
+**2026-12-06 起飞书发布（云文档 / 机器人 / 邮件）全局暂停**：`tools/notify.py` 默认
+`OCEAN_CHANNELS=off`，输出 `DISABLED` 即正常，Pages 照常发布。**不要执行** `feishu_write_doc.py`、
+`run_daily_report.py` 或邮件脚本；恢复须苏老师显式指令并先轮换飞书 App Secret。
+凭证一律走 `_feishu_auth.get_app_credentials()` / 环境变量，禁止硬编码。
 
 ### 6. 跑一次回归测试（可选但推荐）
 
@@ -123,13 +128,13 @@ py -3 tools/push_verify.py --date YYYY-MM-DD
 > 不需要旧流程的 `git checkout HEAD -- index.html archive.html`。
 > 但**改内容仍须重跑 build → render → publish**，不要直接改已发布 HTML。
 
-第 5 步：通知链路（可选）
+第 5 步：通知链路留痕（**飞书发布已暂停，此步只输出 `DISABLED`，不发送任何内容**）
 
 ```bash
 py -3 tools/notify.py --date YYYY-MM-DD
 ```
 
-缺凭证时输出 `DISABLED`，属正常状态，不视为失败。
+缺凭证或暂停时输出 `DISABLED` 属正常状态，不视为失败；恢复须苏老师显式指令。
 
 ---
 
@@ -222,7 +227,7 @@ git push origin main
 | 该机 Python 编码报错 | 先设 `PYTHONUTF8=1` 再运行脚本 |
 | `git commit` 报 Author identity unknown | `git config user.email sutiany@163.com` / `git config user.name tianyunsu`（仓库级） |
 | 缺 `_openalex_key.txt` | 不影响运行，harvest 自动回退 `page=` 分页 |
-| 飞书 / 邮件发不出去 | 属 `DISABLED` 正常状态；如需启用，按第二节配置凭证后重跑 `tools/notify.py` |
+| 飞书 / 邮件没有推送 | **2026-12-06 起全局暂停**，`DISABLED` 属正常状态；恢复须苏老师显式指令，且先轮换飞书 App Secret |
 | 定时任务定义与线上不一致 | 以 WorkBuddy 自动化服务为准；重新导出 `definition.json` 并 push，不要改本地 `automations.db` |
 
 工程侧命令、故障判据与回归测试见 [RUNBOOK.md](RUNBOOK.md)。

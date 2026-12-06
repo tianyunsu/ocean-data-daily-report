@@ -714,3 +714,17 @@
 - **待试跑验证（关键未知）**：云端沙箱 git clone/push、外网（OpenAlex/Crossref/GitHub API/飞书）、凭证（无本地 `_openalex_key.txt`/`_feishu_credentials.env`，OpenAlex 回退 page=、飞书 DISABLED、GitHub push 凭证未知）、skill 加载。
 - **下一步**：苏老师在卡片点「立即运行」试跑一期，据结果判断过关（双轨过渡）/ 不过关（回退项目来源）。
 
+## 2026-12-06 · 决策：飞书发布全局暂停（同摘要追加）
+- 苏老师指令「飞书发布暂停」并确认「P0 与 P1 一起改」。日报仍发布 GitHub Pages；飞书云文档 / 机器人 / 邮件全部暂停。
+- 持久开关：`tools/notify.py` 默认 `auto → off`，恢复须显式 `=on` + 凭证 + 指令；SKILL.md / CLOUD_PROMPT / RUNBOOK / SETUP / MEMORY / 当日日志 / 本文件双路径同步。
+- 暂停属正常状态（`DISABLED`），不得记为失败；`feishu_write_doc.py` 仅作 build 数据载体。
+- 同批修 P0（全仓凭证扫描 + CI 门禁、push_verify 三态判定、MEMORY 铁律 2/6）与 P1（云端 prompt 去内联、GITHUB_TOKEN 适配、python3 兼容）。**飞书 App Secret 轮换仍需苏老师在开放平台后台操作**（历史明文泄露无法靠删文件撤销）。
+
+## 2026-12-06 · 收口：飞书暂停整改已验证并提交（同摘要再追加）
+- 飞书暂停落为持久开关：`notify.py` 仅 `on` 可委派，`off` / `auto` / 未设置一律 `DISABLED`；SKILL / references / CLOUD_* / RUNBOOK / SETUP / README / MEMORY 全部对齐，`sync_skills.py status` 双副本一致。
+- 全仓凭证门禁 `tools/credential_gate.py`：移除 `.workbuddy` 跳过项、已泄露 Secret 改 SHA-256 指纹比对（脚本自身不再含明文）；当前工作树命中 0，已接 CI + 单测。**飞书 App Secret 轮换仍需苏老师在开放平台后台操作**。
+- `push_verify.py` 五态 `synced/ahead/behind/diverged/unknown`（原记「三态」为笔误）；本机 `066ab60` 判 `synced`。
+- 验证：py_compile 12 文件 OK / credential gate OK / unittest **13 项 OK** / notify 三模式 DISABLED / render+publish 幂等（35 条、期刊 51.4%）/ quality review 全部通过 / build_site VERIFY OK。
+- 第八次记忆压缩：MEMORY 16,359 → 12,643 B，压缩前全文逐字迁入 ARCHIVE 第十节，信息零丢失。
+- P2（根级 HTML 通配 / CI concurrency / 云端日更节奏冲突）本轮未改，待拍板；出刊节奏与 ≤14 天窗口不变。
+

@@ -19,6 +19,9 @@ jobs:
           ref: main
           fetch-depth: 1
 
+      - name: Credential gate (no plaintext secrets in tree)
+        run: python3 tools/credential_gate.py
+
       # 补充日报子站只存在于 gh-pages 分支，稀疏检出其页面以便白名单保留。
       # 不取源码 / 记忆 / node_modules —— 这些正是要清掉的历史污染。
       - name: Checkout supplement pages from gh-pages

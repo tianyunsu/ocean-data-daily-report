@@ -252,8 +252,14 @@ def cmd_init(date):
 
 
 def cmd_finish(date, sections, do_push=True, message=None):
-    """执行完成即提交更新：git add/commit + push + 远端 sha 回读。"""
-    n, papers = summary(sections)
+    """执行完成即提交更新：git add/commit + push + 远端 sha 回读。
+
+    两类提交：
+      * 日报提交（默认）→ 必须有当期 sections，且通过 summary() 条数 / 期刊占比硬断言；
+      * 工程改造提交（给 --message）→ 允许无当期 sections，用于 skill / 工具 / 记忆类改动，
+        不应被「27-45 条 / 期刊 ≥40%」的日报闸门误拦（12-06 补）。
+    """
+    n, papers = (0, 0) if message else summary(sections)
     subprocess.run(['git', 'add', '-A'], cwd=str(ROOT), check=True)
     diff = subprocess.run(['git', 'diff', '--cached', '--name-only'],
                           cwd=str(ROOT), capture_output=True, text=True).stdout.strip()
@@ -282,7 +288,9 @@ def main():
         cmd_init(a.date)
         return
     if a.command == 'finish':
-        cmd_finish(a.date, load_sections(a.date), not a.no_push, a.message or None)
+        # 工程改造提交（--message）无需当期 sections；日报提交仍强制加载并校验。
+        sections = None if a.message else load_sections(a.date)
+        cmd_finish(a.date, sections, not a.no_push, a.message or None)
         return
 
     sections = load_sections(a.date)

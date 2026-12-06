@@ -22,6 +22,12 @@ py -3 sync_skills.py install          # 仓库 -> 用户级 ~/.workbuddy/skills/
 py -3 sync_skills.py status           # 应输出两个 [一致]
 ```
 
+> **命令前缀**：`py -3` 是 Windows 写法；Linux / macOS / 云端沙箱一律换成 `python3`。
+> `tools/` 内部用 `sys.executable`，无需改动。
+
+> **2026-12-06 起**：飞书发布（云文档 / 机器人 / 邮件）已全局暂停，
+> 日报仍照常发布到 GitHub Pages；恢复须显式指令。详见 [RUNBOOK.md](RUNBOOK.md)。
+
 在 WorkBuddy 中把工作目录设为仓库根目录，然后说 **「执行今天的海洋AI简报」**。
 新会话会命中 `ocean-daily-report` skill，按 6 阶段执行。
 

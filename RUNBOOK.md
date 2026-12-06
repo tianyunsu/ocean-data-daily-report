@@ -11,7 +11,7 @@
 
 | 项 | 值 |
 |---|---|
-| Python | 3.9+，Windows 一律用 `py -3` |
+| Python | 3.9+；Windows 用 `py -3`，Linux / macOS / 云端沙箱用 `python3`（等价，`tools/` 内部用 `sys.executable`） |
 | 第三方依赖 | `requests>=2.28`（采集/筛选/通知）；`tools/` 与 `tests/` **只用标准库** |
 | 安装 | `py -3 -m pip install -r requirements.txt` |
 | 凭证 | `_openalex_key.txt`、`_feishu_credentials.env` 均为**本地文件、gitignore、绝不入库**；飞书凭证统一走 `_feishu_auth.get_app_credentials()` |
@@ -39,8 +39,11 @@ HTML 模板是唯一的 `tools/_template_gen_html.py`。**不要再复制 `build
 | `finish --date …` | **执行完成即提交更新**：`git add -A` + commit + `push_verify.py` 回读 sha |
 | `run --date …` | 串联 build → render → publish → review → index → finish |
 | `--no-push` | `finish` 只提交不推送（网络中断时保住本地提交） |
+| `--message "…"` | **工程改造提交**（skill / 工具 / 记忆 / 文档类改动）：自定义 commit message，**无需当期 `data/sections/YYYY-MM-DD.json`**，跳过日报质量闸门 |
 
 规模与质量闸门在 `summary()` 里硬断言：27–45 条、每方向 3–5 条、期刊/会议占比 ≥40%。
+**日报提交**（`finish` 不带 `--message`）强制校验；**工程改造提交**（带 `--message`）不走该闸门——
+12-06 修复了此前「改一个工具脚本也必须伪造当期 sections 才能提交」的问题，单测 `TestFinish` 覆盖两种路径。
 
 ### 幂等发布说明
 
@@ -69,18 +72,26 @@ HTML 模板是唯一的 `tools/_template_gen_html.py`。**不要再复制 `build
 
 ## 四、通知链路（`tools/notify.py`）
 
-阶段四不再每期实际调用缺凭证的飞书/邮件脚本产生失败日志。
+> **2026-12-06 苏老师决定：飞书发布（云文档 / 机器人 / 邮件）全局暂停。**
+> 日报仍照常发布到 GitHub Pages；本节记录的是「暂停后仍保留、需显式开启才恢复」的通道，
+> **不是每期必做步骤**。暂停属正常状态，不得在当日日志记为「飞书推送失败」。
 
-| 通道 | 凭证 |
-|---|---|
-| 飞书云文档 | `FEISHU_APP_ID` + `FEISHU_APP_SECRET`，或本地 `_feishu_credentials.env` |
-| 飞书机器人 | `FEISHU_WEBHOOK_URL` |
-| 邮件 | `REPORT_EMAIL_SENDER` + `REPORT_EMAIL_PASSWORD` |
+阶段四只需运行 `py -3 tools/notify.py --date …` 输出 `DISABLED` 留痕，
+**不得执行** `feishu_write_doc.py`、`run_daily_report.py` 或任何邮件发送脚本。
+`feishu_write_doc.py` 仅作为 `tools/daily.py build` 注入 `SECTIONS` 的数据载体保留。
 
-- `OCEAN_CHANNELS=auto`（默认）：缺凭证 → `DISABLED`，exit 0，**不阻断 Pages 发布**，写 `tmp/channels_DATE.txt` 留痕。
-- `OCEAN_CHANNELS=off`：强制全关。
-- `OCEAN_CHANNELS=on`：强制启用，缺凭证报 `MISSING`（exit 2）。
-- 有凭证才委派 `run_daily_report.py`（该脚本已改为按仓库根解析 HTML 路径，去掉旧机器硬编码）。
+| 通道 | 凭证（仅恢复时相关） | 当前状态 |
+|---|---|---|
+| 飞书云文档 | `FEISHU_APP_ID` + `FEISHU_APP_SECRET`，或本地 `_feishu_credentials.env` | 暂停 |
+| 飞书机器人 | `FEISHU_WEBHOOK_URL` | 暂停 |
+| 邮件 | `REPORT_EMAIL_SENDER` + `REPORT_EMAIL_PASSWORD` | 暂停 |
+
+- `OCEAN_CHANNELS=off`（**默认**）：全部 `DISABLED`，exit 0，写 `tmp/channels_DATE.txt` 留痕，**不阻断 Pages 发布**。
+- `OCEAN_CHANNELS=auto`：按凭证自动判定，仅作恢复前过渡。
+- `OCEAN_CHANNELS=on`：强制启用，缺凭证报 `MISSING`（exit 2）；**须苏老师显式指令 + 配齐凭证**。
+- 恢复时才有凭证才委派 `run_daily_report.py`（已改为按仓库根解析 HTML 路径，去掉旧机器硬编码）。
+- ⚠️ 飞书 App Secret 曾在公开仓库历史中以明文出现（12-06 `066ab60` 已删当前文件），
+  **恢复推送前必须先在飞书开放平台轮换该 Secret**；历史无法抹除，删文件不等于撤销泄露。
 
 ---
 
@@ -131,6 +142,15 @@ py -3 tools/push_verify.py --no-push          # 仅比对，不推送
 → 结论「推送成功」。教训：**push 的 exit code 与单次回读结果都不能单独作结论**，
 必须循环回读直到 sha 一致或耗尽重试；`push_verify.py` 已内置该循环，并在 API 限流时
 自动回退 `git ls-remote` 只读通道。
+
+**2026-12-06 升级：三态判定 + token 适配**。原先只分「相等 / 不等」，会把
+「远端领先（另一台机器已提交）」误判成「待补推」，随后 `git push` 被
+non-fast-forward 拒绝、重试到底又误报「真实推送失败」。现在用
+`git merge-base --is-ancestor` 判 `synced / ahead / behind / diverged / unknown`：
+`behind` 或 `diverged` **直接拒绝 push** 并提示 `git pull --rebase`；
+主通道改为实时的 `git ls-remote`（API 回退，因 12-05 实证 API 有缓存滞后）。
+云端可设 `GITHUB_TOKEN`，脚本以 `http.extraheader` 传递，
+不写入 remote URL、不落盘、输出自动脱敏。
 
 **每次执行完成由 `daily.py finish` 自动调用**，无需手工记忆判据。
 

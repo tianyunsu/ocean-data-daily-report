@@ -17,7 +17,10 @@ agent_created: true
 
 本技能为"海洋AI研究日报"任务提供完整的可重复工作流：从内容搜集到质量审查。日报覆盖 9 大方向，
 **每方向 3-5 条**精选动态，**全日报 27-45 条**（某方向确无新内容时可为 0，见「常见陷阱 1」宁缺不凑数）。
-产出物为 HTML 简报，发布到 GitHub Pages + 飞书文档。
+产出物为 HTML 简报，发布到 GitHub Pages。
+
+> **2026-12-06 苏老师决定：飞书发布（云文档 / 机器人 / 邮件）全局暂停**，Pages 发布不受影响。
+> 阶段四不得执行 `feishu_write_doc.py` / `run_daily_report.py` / 邮件脚本；恢复须显式开启，见「工程化执行入口」。
 
 ## 前置条件
 
@@ -67,7 +70,7 @@ agent_created: true
 - 执行完成后**严格按阶段六写入以下全部记忆文件**（手动与自动完全一致，不可因触发方式不同而产生差异）
 - 如发现有新经验/新规则，同步更新本 skill 和 MEMORY.md
 
-⚠️ **一致性铁律**：手动执行 ≠ 简化执行。手动触发的日报必须产出与自动化定时运行**完全相同**的工件与记忆文件，包括 `daily_reports/海洋AI简报_YYYY-MM-DD.html`、`posts/YYYY-MM-DD.html`、飞书文档、`.workbuddy/memory/YYYY-MM-DD.md`、以及 `MEMORY.md` 去重基准更新。任何"跳过某步"的做法都会造成记忆断层，必须避免。
+⚠️ **一致性铁律**：手动执行 ≠ 简化执行。手动触发的日报必须产出与自动化定时运行**完全相同**的工件与记忆文件，包括 `daily_reports/海洋AI简报_YYYY-MM-DD.html`、`posts/YYYY-MM-DD.html`、`.workbuddy/memory/YYYY-MM-DD.md`、以及 `MEMORY.md` 去重基准更新。任何"跳过某步"的做法都会造成记忆断层，必须避免。**飞书文档自 2026-12-06 起暂停，不属必需产出物**。
 
 ⚠️ **跨机器铁律**（多台电脑执行时必须遵守）：记忆随 git 仓库同步，skill 随 `sync_skills.py` 同步。
 
@@ -94,7 +97,7 @@ agent_created: true
 | 阶段零 | `git pull origin main` + `py -3 sync_skills.py install` | 拉最新记忆与 skill；未拉取即检索 = 去重基准过期 |
 | 阶段一/二 | `py -3 harvest.py --date YYYY-MM-DD --days 14`、`py -3 screen.py`、`py -3 stage1_ieee_crossref.py --start … --end …` | 检索与池采集逻辑不变，IEEE 必走 Crossref created 通道 |
 | 阶段三 | `py -3 tools/daily.py build --date …` → `render --date …` | 数据源统一为 `data/sections/YYYY-MM-DD.json`；`build` 用 AST 定位 `SECTIONS` 赋值区间注入 `feishu_write_doc.py`，禁用跨节正则 |
-| 阶段四 | `py -3 tools/daily.py publish --date …`、`py -3 tools/notify.py --date …` | `publish` 幂等（重跑不重复插卡，无需 `git checkout` 回滚）；通知链路缺凭证时显式 `DISABLED`，不再每期失败空转 |
+| 阶段四 | `py -3 tools/daily.py publish --date …`、`py -3 tools/notify.py --date …`（仅留痕） | `publish` 幂等（重跑不重复插卡，无需 `git checkout` 回滚）；**飞书发布 2026-12-06 起暂停**，`notify.py` 默认 off 输出 `DISABLED`，不得执行飞书/邮件脚本 |
 | 阶段五 | `py -3 tools/quality.py --date … review`、`py -3 tools/quality.py --date … index` | 五审独立复算 + 结构化去重索引 `data/items.jsonl` + 跨期看板 `metrics.html` |
 | 阶段六 | 记忆写完并执行核对后 `py -3 tools/daily.py finish --date …` | **执行完成即提交更新**：`git add -A` + commit + `tools/push_verify.py` 回读远端 sha（苏老师 2026-12-05 要求，便于其他电脑先查看仓库再执行） |
 
@@ -113,6 +116,12 @@ agent_created: true
 4. 出刊节奏与 ≤14 天窗口**保持原样**；期刊占比 ≥40%、待拍板事项不擅自改动。
 5. 换机器执行前先 `git pull` + `sync_skills.py install`，执行后 `finish` 自动提交更新；
    新机器完整配置见 `SETUP_NEW_MACHINE.md`。
+6. **飞书发布 2026-12-06 起全局暂停**：阶段四只做 `publish`，`notify.py` 默认 off 判 `DISABLED`；
+   不得执行 `feishu_write_doc.py` / `run_daily_report.py` / 邮件脚本；恢复须苏老师显式指令 +
+   `OCEAN_CHANNELS=on` + 配齐凭证 + **先轮换飞书 App Secret**（历史明文泄露无法靠删文件撤销）。
+   暂停不得记为失败。详见 `RUNBOOK.md` 第四节。
+7. **命令前缀跨平台**：`py -3` 为 Windows 写法，Linux/macOS/云端一律用 `python3`；
+   下文与 RUNBOOK 中的 `py -3` 按平台等价替换，`tools/` 内部已用 `sys.executable` 无需改。
 
 
 ### 阶段一：顶会论文与 IEEE 期刊检索（强制，不可跳过）
@@ -534,10 +543,13 @@ CNKI 学科排名）——学科前 25% → B，其余 → C 并标注。已确�
    - **git push 必须在 Bash 中执行且 `dangerouslyDisableSandbox: true`**（Windows 下 PowerShell 编码问题会导致失败）。
    - rebase 冲突时：`GIT_EDITOR=true git rebase --continue`
    - ⚠️ **先 commit+push，再做任何本地 HTML 预览**（预览会注入 `data-page-node-id` 属性污染文件，见「常见陷阱」）。
-5. **推送飞书文档**：执行 `$PYTHON $DATA_SOURCE`（即 `feishu_write_doc.py`），把 SECTIONS 内容推送到飞书文档。
-   - 若飞书 API 超时/404，**不阻断发布**：如实记入当日日志（含错误码），GitHub Pages 侧照常产出。
-6. **发送飞书机器人通知**：执行 `$PYTHON $RUN_DAILY_REPORT`（`run_daily_report.py`）。
-   - 未配置 `FEISHU_WEBHOOK_URL` 时脚本会跳过，记入日志即可，不视为失败。
+5. **飞书发布（2026-12-06 苏老师决定暂停，不得执行）**：不执行 `feishu_write_doc.py`、
+   `run_daily_report.py` 或任何邮件发送脚本，也不得在阶段四之外另行调用。
+   - `feishu_write_doc.py` 仅作为 `tools/daily.py build` 注入 `SECTIONS` 的**数据载体**保留。
+   - `tools/notify.py` 默认 `OCEAN_CHANNELS=off`，运行后输出 `DISABLED` 并留痕即可；
+     恢复须苏老师显式指令 + 显式 `OCEAN_CHANNELS=on` + 配齐凭证 + **先轮换飞书 App Secret**。
+   - 暂停属正常状态，**当日日志不得记为「飞书推送失败」**，应写「飞书发布暂停（DISABLED）」。
+   - 历史教训（陷阱 31、32 及 11-30 三链路留痕）保留作取证，但当前不触发执行。
 7. **前沿周报（每周日随当日流程一起产出）**：
    ```bash
    py -3 weekly_report.py --end YYYY-MM-DD --days 14        # 生成 weekly/YYYY-Www.html + 索引页 + 写作草稿

@@ -6,7 +6,9 @@
 覆盖：AST 抽条目、幂等发布、五审复算、结构化索引、凭证扫描。
 """
 import ast
+import contextlib
 import hashlib
+import io
 import json
 import os
 import subprocess
@@ -82,10 +84,15 @@ class TestReview(unittest.TestCase):
 
 class TestSecurity(unittest.TestCase):
     def test_no_hardcoded_credentials(self):
-        import re
-        pat = re.compile(r'cli_[a-z0-9]{10,}|FEISHU_APP_SECRET\s*=\s*[\'"][^\'"]{8,}', re.I)
-        for p in (ROOT / 'tools').glob('*.py'):
-            self.assertIsNone(pat.search(p.read_text(encoding='utf-8')), str(p))
+        """全仓凭证门禁（12-06 起）：不再只扫 tools/*.py。"""
+        import credential_gate
+        self.assertEqual(credential_gate.scan(), [],
+                         '工作树发现疑似明文凭证，见 credential_gate.py 输出')
+
+    def test_gate_cli_passes(self):
+        r = run(ROOT / 'tools' / 'credential_gate.py')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('CREDENTIAL GATE OK', r.stdout)
 
 
 class TestBuildSite(unittest.TestCase):
@@ -118,15 +125,94 @@ class TestBuildSite(unittest.TestCase):
         self.assertEqual((out2 / 'index.html').read_text(encoding='utf-8').count('href="supplement/"'), 1)
 
 
+class TestFinish(unittest.TestCase):
+    """工程改造提交（--message）不应被日报条数 / 期刊占比闸门误拦。"""
+
+    def test_engineering_commit_skips_report_gates(self):
+        import daily
+        from unittest import mock
+
+        fake = mock.Mock()
+        fake.stdout = ''  # 无暂存改动 → 不触发真实 commit
+        with mock.patch.object(daily, 'summary') as s, \
+             mock.patch.object(daily.subprocess, 'run', return_value=fake), \
+             mock.patch.object(daily, '_delegate'):
+            with contextlib.redirect_stdout(io.StringIO()):
+                daily.cmd_finish('2026-12-06', None, do_push=False, message='chore: engineering')
+            s.assert_not_called()
+
+    def test_report_commit_still_runs_gates(self):
+        import daily
+        from unittest import mock
+
+        fake = mock.Mock()
+        fake.stdout = ''
+        with mock.patch.object(daily, 'summary', return_value=(35, 18)) as s, \
+             mock.patch.object(daily.subprocess, 'run', return_value=fake), \
+             mock.patch.object(daily, '_delegate'):
+            with contextlib.redirect_stdout(io.StringIO()):
+                daily.cmd_finish('2026-11-30', [], do_push=False)
+            s.assert_called_once()
+
+
+class TestPushVerify(unittest.TestCase):
+    """P0 回归（12-06）：远端领先不得误判为「待补推」。"""
+
+    def test_five_states(self):
+        import push_verify
+        from unittest import mock
+
+        head, remote = 'a' * 40, 'b' * 40
+        # (local, remote, _is_ancestor 依次返回值, 期望状态, 期望调用次数)
+        cases = [
+            (head, head, [], 'synced', 0),
+            (head, '', [], 'unknown', 0),
+            (head, remote, [True], 'behind', 1),
+            (head, remote, [False, True], 'ahead', 2),
+            (head, remote, [False, False], 'diverged', 2),
+        ]
+        for h, r, ancestry, expected, calls in cases:
+            with self.subTest(expected=expected):
+                with mock.patch.object(push_verify, '_obj_exists', return_value=True), \
+                     mock.patch.object(push_verify, '_is_ancestor',
+                                       side_effect=ancestry) as anc:
+                    self.assertEqual(push_verify.classify(h, r), expected)
+                    self.assertEqual(anc.call_count, calls)
+
+    def test_token_is_never_in_remote_url(self):
+        """GITHUB_TOKEN 只能走 http.extraheader，不得写入 remote URL。"""
+        src = (ROOT / 'tools' / 'push_verify.py').read_text(encoding='utf-8')
+        self.assertIn('http.extraheader', src)
+        self.assertNotIn('set-url', src)
+        self.assertIn('def scrub(', src)
+
+
 class TestNotify(unittest.TestCase):
+    def _run(self, mode):
+        env = dict(os.environ)
+        if mode is None:
+            env.pop('OCEAN_CHANNELS', None)
+        else:
+            env['OCEAN_CHANNELS'] = mode
+        return subprocess.run([sys.executable, str(ROOT / 'tools' / 'notify.py'),
+                               '--date', DATE, '--dry-run'], cwd=str(ROOT),
+                              capture_output=True, text=True, encoding='utf-8',
+                              errors='replace', env=env)
+
     def test_disabled_is_not_a_failure(self):
-        env = dict(os.environ, OCEAN_CHANNELS='off')
-        r = subprocess.run([sys.executable, str(ROOT / 'tools' / 'notify.py'),
-                            '--date', DATE, '--dry-run'], cwd=str(ROOT),
-                           capture_output=True, text=True, encoding='utf-8',
-                           errors='replace', env=env)
+        r = self._run('off')
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn('DISABLED', r.stdout)
+        self.assertIn('未委派任何外部调用', r.stdout)
+
+    def test_default_and_auto_are_also_paused(self):
+        """全局持久暂停：默认与 auto 都不得因「恰好配了凭证」复活推送。"""
+        for mode in (None, 'auto'):
+            with self.subTest(mode=mode or 'default'):
+                r = self._run(mode)
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                self.assertIn('DISABLED', r.stdout)
+                self.assertIn('未委派任何外部调用', r.stdout)
 
 
 if __name__ == '__main__':
