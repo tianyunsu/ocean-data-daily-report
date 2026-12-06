@@ -754,3 +754,11 @@
 - 处置：保住本地提交、不重复补推、不改写历史；恢复后 `py -3 tools/push_verify.py --date 2026-12-06` 一次补推即可。**其他机器执行前先 git pull**。
 - 三问结论不变：周巡检暂不 ACTIVE、16 页归档完成、Secret 轮换须苏老师后台操作。
 
+## 2026-12-06 · 补推闭环与 CI/Pages 复核（同摘要再追加）
+- 网络恢复后一次补推 `7a8eb8a..23e35ed`，回读 `synced`，`ls-remote` + API `commits/main` 独立确认同 sha。
+- **CI #237 Success**（16 s）：deploy job 8 步骤全 success，含 Credential gate / Build whitelisted _site / Deploy _site to gh-pages (full replace)；concurrency 串行生效。
+- **远端**：根目录 HTML 5 个（全白名单）、`legacy/root-pages/` 16 文件，rename 已上远端。
+- **Pages**：保留页/索引 8/8 = 200；**16 个归档页全 404**（中文文件名需 `urllib.parse.quote` 编码后再测）。
+- `gh-pages` HEAD 仍 `1286d6e`：本次只动根目录归档文件与记忆，`_site` 内容零变化、无新部署提交，属预期。
+- P2-1 第二步彻底闭环；周巡检仍 PAUSED、节奏与 ≤14 天窗口不变；Secret 轮换仍待苏老师后台操作。
+
