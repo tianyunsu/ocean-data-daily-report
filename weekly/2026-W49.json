@@ -1,0 +1,1027 @@
+{
+ "week": "2026-W49",
+ "start": "2026-11-23",
+ "end": "2026-12-06",
+ "pool_total": 85,
+ "tiers": {
+  "?": 36,
+  "D": 5,
+  "B": 25,
+  "C": 7,
+  "A": 10,
+  "P": 2
+ },
+ "directions": {
+  "六、数据管理与共享": 8,
+  "一、海洋人工智能": 33,
+  "五、海洋数据处理": 10,
+  "四、海洋数据质量": 4,
+  "七、开放航次与科考": 16,
+  "二、海洋数字孪生": 4,
+  "三、海洋可视化": 5,
+  "八、海洋数据中心": 1,
+  "九、工具与代码资源": 4
+ },
+ "warned": 5,
+ "preprints": 2,
+ "off_penalized": 7,
+ "top_journals": [
+  [
+   "Applied Ocean Research",
+   4
+  ],
+  [
+   "Regional Studies in Marine Science",
+   4
+  ],
+  [
+   "Journal of Sea Research",
+   3
+  ],
+  [
+   "Marine Pollution Bulletin",
+   3
+  ],
+  [
+   "Computers and Artificial Intelligence",
+   3
+  ],
+  [
+   "Ocean Engineering",
+   2
+  ],
+  [
+   "Journal of Applied Data Sciences",
+   2
+  ],
+  [
+   "Coastal Engineering",
+   2
+  ],
+  [
+   "Earth System Science Data",
+   2
+  ],
+  [
+   "Annals of Oncology",
+   1
+  ],
+  [
+   "PLOS One",
+   1
+  ],
+  [
+   "International Journal of Intelligent Systems and Data Science",
+   1
+  ],
+  [
+   "All Earth",
+   1
+  ],
+  [
+   "International Journal of Digital Earth",
+   1
+  ],
+  [
+   "Results in Engineering",
+   1
+  ],
+  [
+   "Case Studies in Construction Materials",
+   1
+  ],
+  [
+   "Journal of Ocean University of China",
+   1
+  ],
+  [
+   "Marine Environmental Research",
+   1
+  ],
+  [
+   "Ecological Informatics",
+   1
+  ],
+  [
+   "Ocean Modelling",
+   1
+  ]
+ ],
+ "top_words": [
+  [
+   "machine",
+   11
+  ],
+  [
+   "framework",
+   8
+  ],
+  [
+   "quality",
+   7
+  ],
+  [
+   "underwater",
+   6
+  ],
+  [
+   "prediction",
+   6
+  ],
+  [
+   "surface",
+   5
+  ],
+  [
+   "observations",
+   5
+  ],
+  [
+   "automated",
+   5
+  ],
+  [
+   "detection",
+   5
+  ],
+  [
+   "china",
+   5
+  ],
+  [
+   "south",
+   5
+  ],
+  [
+   "fusion",
+   4
+  ],
+  [
+   "images",
+   4
+  ],
+  [
+   "disease",
+   4
+  ],
+  [
+   "digital",
+   4
+  ],
+  [
+   "artificial",
+   4
+  ],
+  [
+   "sharing",
+   4
+  ],
+  [
+   "fair",
+   3
+  ]
+ ],
+ "high_tier_count": 10,
+ "synthesis_source": "深度综述来源：2026-W49.md",
+ "dir_digest": {
+  "一、海洋人工智能": {
+   "n": 33,
+   "sample": 26,
+   "sa": 2,
+   "preprint": 0,
+   "journals": [
+    {
+     "j": "Marine Pollution Bulletin",
+     "n": 3
+    },
+    {
+     "j": "Ocean Engineering",
+     "n": 2
+    },
+    {
+     "j": "Computers and Artificial Intelligence",
+     "n": 2
+    },
+    {
+     "j": "Applied Ocean Research",
+     "n": 2
+    }
+   ],
+   "clusters": [
+    {
+     "name": "机器学习建模",
+     "n": 12,
+     "rep": [
+      {
+       "title": "Coupling Artificial Neural Networks and high-resolution hydrodynamic models for an Early-Warning System for coastal flooding",
+       "url": "https://doi.org/10.1016/j.oceaneng.2026.128821",
+       "journal": "Ocean Engineering",
+       "tier": "A"
+      },
+      {
+       "title": "Application of machine learning techniques for predicting seawater intrusion vulnerability in a coastal alluvial aquifer of eastern India",
+       "url": "https://doi.org/10.1016/j.marpolbul.2026.120101",
+       "journal": "Marine Pollution Bulletin",
+       "tier": "B"
+      },
+      {
+       "title": "Decoupling physical transport from redox coupling in coastal nutrient enrichment using explainable machine learning",
+       "url": "https://doi.org/10.1016/j.marpolbul.2026.120399",
+       "journal": "Marine Pollution Bulletin",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "预测建模",
+     "n": 3,
+     "rep": [
+      {
+       "title": "Direct prediction of wave transmission by coastal vegetation using artificial neural networks",
+       "url": "https://doi.org/10.1016/j.apor.2026.105321",
+       "journal": "Applied Ocean Research",
+       "tier": "B"
+      },
+      {
+       "title": "Multi-scale sea level prediction in dynamic coastal environments by harmonizing spectral analysis with deep learning",
+       "url": "https://doi.org/10.1016/j.apor.2026.105325",
+       "journal": "Applied Ocean Research",
+       "tier": "B"
+      },
+      {
+       "title": "Deep-learning prediction of high-frequency sea-level oscillations in the Adriatic Sea",
+       "url": "https://doi.org/10.5194/nhess-26-6177-2026",
+       "journal": "Natural Hazards and Earth System Sciences",
+       "tier": "?"
+      }
+     ]
+    },
+    {
+     "name": "surface",
+     "n": 3,
+     "rep": [
+      {
+       "title": "Computer Vision-Based Quality Control on Garment Sewing Lines: Automated Detection of Seam and Surface Defects Using High-Speed Cameras and Deep Learning - A Structured Review and Proposed System Framework",
+       "url": "https://doi.org/10.65150/ep-gjetr/v2e11/2026-09",
+       "journal": "Global Journal of Engineering and Technology Research",
+       "tier": "?"
+      },
+      {
+       "title": "WindFormer: Spatio-temporal deep learning for refined sea surface wind field bias correction",
+       "url": "https://doi.org/10.1016/j.atmosres.2026.109211",
+       "journal": "Atmospheric Research",
+       "tier": "?"
+      },
+      {
+       "title": "A multi-modal deep learning approach for sea surface wind speed retrieval from Tianmu-1 GNSS-R data using two-dimensional delay-doppler images",
+       "url": "https://doi.org/10.1080/27669645.2026.2769431",
+       "journal": "All Earth",
+       "tier": "?"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "Coupling Artificial Neural Networks and high-resolution hydrodynamic models for an Early-Warning System for coastal flooding",
+     "url": "https://doi.org/10.1016/j.oceaneng.2026.128821",
+     "journal": "Ocean Engineering",
+     "tier": "A",
+     "date": "2026-12-01",
+     "score": 548.0
+    },
+    {
+     "title": "Deep learning for characteristic elevation angle estimation using a single hydrophone in the deep–ocean shadow zone",
+     "url": "https://doi.org/10.1016/j.oceaneng.2026.129087",
+     "journal": "Ocean Engineering",
+     "tier": "A",
+     "date": "2026-12-01",
+     "score": 548.0
+    },
+    {
+     "title": "Application of machine learning techniques for predicting seawater intrusion vulnerability in a coastal alluvial aquifer of eastern India",
+     "url": "https://doi.org/10.1016/j.marpolbul.2026.120101",
+     "journal": "Marine Pollution Bulletin",
+     "tier": "B",
+     "date": "2026-12-01",
+     "score": 448.0
+    },
+    {
+     "title": "Automated High-Frequency Monitoring of Coastal Marine Debris Using Artificial Intelligence: A Case Study on Dongshan Island",
+     "url": "https://doi.org/10.1016/j.marenvres.2026.108596",
+     "journal": "Marine Environmental Research",
+     "tier": "B",
+     "date": "2026-12-01",
+     "score": 448.0
+    },
+    {
+     "title": "Decoupling physical transport from redox coupling in coastal nutrient enrichment using explainable machine learning",
+     "url": "https://doi.org/10.1016/j.marpolbul.2026.120399",
+     "journal": "Marine Pollution Bulletin",
+     "tier": "B",
+     "date": "2026-12-01",
+     "score": 448.0
+    }
+   ]
+  },
+  "二、海洋数字孪生": {
+   "n": 4,
+   "sample": 4,
+   "sa": 0,
+   "preprint": 1,
+   "journals": [
+    {
+     "j": "Journal of Applied Data Sciences",
+     "n": 2
+    },
+    {
+     "j": "Water Resources Research",
+     "n": 1
+    }
+   ],
+   "clusters": [
+    {
+     "name": "框架方法",
+     "n": 3,
+     "rep": [
+      {
+       "title": "A Simulation Framework for Evaluating Deep-Sea Nodule Collection Using Digital Asset Decoupling and Robot-Centric Streaming",
+       "url": "https://arxiv.org/abs/2612.05073v1",
+       "journal": "",
+       "tier": "P"
+      },
+      {
+       "title": "Digital Twin–Driven AI Framework for Predictive Maintenance of Marine Diesel Engines Using Multi-Sensor IoT Data",
+       "url": "https://doi.org/10.47738/jads.v7i4.1470",
+       "journal": "Journal of Applied Data Sciences",
+       "tier": "?"
+      },
+      {
+       "title": "Hybrid Digital Twin Framework for Predictive Maintenance and Operational Optimization of Marine Propulsion Systems",
+       "url": "https://doi.org/10.47738/jads.v7i4.1469",
+       "journal": "Journal of Applied Data Sciences",
+       "tier": "?"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "A Simulation Framework for Evaluating Deep-Sea Nodule Collection Using Digital Asset Decoupling and Robot-Centric Streaming",
+     "url": "https://arxiv.org/abs/2612.05073v1",
+     "journal": "",
+     "tier": "P",
+     "date": "2026-12-03",
+     "score": 302.0
+    },
+    {
+     "title": "Digital Twin–Driven AI Framework for Predictive Maintenance of Marine Diesel Engines Using Multi-Sensor IoT Data",
+     "url": "https://doi.org/10.47738/jads.v7i4.1470",
+     "journal": "Journal of Applied Data Sciences",
+     "tier": "?",
+     "date": "2026-12-01",
+     "score": 48.0
+    },
+    {
+     "title": "Hybrid Digital Twin Framework for Predictive Maintenance and Operational Optimization of Marine Propulsion Systems",
+     "url": "https://doi.org/10.47738/jads.v7i4.1469",
+     "journal": "Journal of Applied Data Sciences",
+     "tier": "?",
+     "date": "2026-12-01",
+     "score": 48.0
+    },
+    {
+     "title": "Land–Sea Coupled Modeling of Coastal Algal Blooms Integrating Remote Sensing Observations",
+     "url": "https://doi.org/10.1029/2026wr043609",
+     "journal": "Water Resources Research",
+     "tier": "?",
+     "date": "2026-11-30",
+     "score": 46.0
+    }
+   ]
+  },
+  "三、海洋可视化": {
+   "n": 5,
+   "sample": 4,
+   "sa": 0,
+   "preprint": 0,
+   "journals": [
+    {
+     "j": "Journal of Ocean University of China",
+     "n": 1
+    },
+    {
+     "j": "International Journal of Environment and Climate Change",
+     "n": 1
+    },
+    {
+     "j": "Marine Geoscience and Energy Resources",
+     "n": 1
+    },
+    {
+     "j": "Journal of Data and Information Science",
+     "n": 1
+    }
+   ],
+   "clusters": [
+    {
+     "name": "china",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Internal waves deposits and interactive depositional processes in the Taiwan submarine canyon of the South China Sea",
+       "url": "https://doi.org/10.1016/j.marger.2026.207882",
+       "journal": "Marine Geoscience and Energy Resources",
+       "tier": "C"
+      },
+      {
+       "title": "Automated Detection of the Three-Dimensional Kuroshio Structure in the East China Sea",
+       "url": "https://doi.org/10.1007/s11802-026-6600-5",
+       "journal": "Journal of Ocean University of China",
+       "tier": "?"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "Internal waves deposits and interactive depositional processes in the Taiwan submarine canyon of the South China Sea",
+     "url": "https://doi.org/10.1016/j.marger.2026.207882",
+     "journal": "Marine Geoscience and Energy Resources",
+     "tier": "C",
+     "date": "2026-12-01",
+     "score": 348.0
+    },
+    {
+     "title": "Automated Detection of the Three-Dimensional Kuroshio Structure in the East China Sea",
+     "url": "https://doi.org/10.1007/s11802-026-6600-5",
+     "journal": "Journal of Ocean University of China",
+     "tier": "?",
+     "date": "2026-12-05",
+     "score": 46.0
+    },
+    {
+     "title": "Coastal Inundation Mapping and Exposure Assessment of Southern Mumbai under Projected Sea-Level Rise Scenarios Using GIS",
+     "url": "https://doi.org/10.9734/ijecc/2026/v16i115811",
+     "journal": "International Journal of Environment and Climate Change",
+     "tier": "?",
+     "date": "2026-11-28",
+     "score": 30.0
+    },
+    {
+     "title": "Shell Records and the Limits of Metadata: Measuring Registered Versus Accessible Research Data in Australian Universities",
+     "url": "https://doi.org/10.1515/jdis-2026-0119",
+     "journal": "Journal of Data and Information Science",
+     "tier": "?",
+     "date": "2026-11-25",
+     "score": 14.0
+    }
+   ]
+  },
+  "四、海洋数据质量": {
+   "n": 4,
+   "sample": 4,
+   "sa": 0,
+   "preprint": 0,
+   "journals": [
+    {
+     "j": "International Journal of Intelligent Systems and Data Science",
+     "n": 1
+    },
+    {
+     "j": "Marine Policy",
+     "n": 1
+    },
+    {
+     "j": "Regional Studies in Marine Science",
+     "n": 1
+    },
+    {
+     "j": "Frontiers in Marine Science",
+     "n": 1
+    }
+   ],
+   "clusters": [
+    {
+     "name": "验证评估",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Multibeam-referenced Sentinel-2 bathymetry in Dakhla Atlantique, Morocco: Spatially disjoint validation, machine-learning robustness, and nearshore relevance",
+       "url": "https://doi.org/10.1016/j.rsma.2026.105654",
+       "journal": "Regional Studies in Marine Science",
+       "tier": "B"
+      },
+      {
+       "title": "ORCA ML: an ocean in-situ data validation method, based on random forest and optimized for delayed time mode and near-real time mode quality control of temperature and salinity profiles",
+       "url": "https://doi.org/10.3389/fmars.2026.1987780",
+       "journal": "Frontiers in Marine Science",
+       "tier": "C"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "Multibeam-referenced Sentinel-2 bathymetry in Dakhla Atlantique, Morocco: Spatially disjoint validation, machine-learning robustness, and nearshore relevance",
+     "url": "https://doi.org/10.1016/j.rsma.2026.105654",
+     "journal": "Regional Studies in Marine Science",
+     "tier": "B",
+     "date": "2026-12-01",
+     "score": 448.0
+    },
+    {
+     "title": "Implementing the BBNJ Agreement: From flag States to the home States of individuals and corporations conducting activities at sea",
+     "url": "https://doi.org/10.1016/j.marpol.2026.107245",
+     "journal": "Marine Policy",
+     "tier": "B",
+     "date": "2026-12-01",
+     "score": 438.0
+    },
+    {
+     "title": "ORCA ML: an ocean in-situ data validation method, based on random forest and optimized for delayed time mode and near-real time mode quality control of temperature and salinity profiles",
+     "url": "https://doi.org/10.3389/fmars.2026.1987780",
+     "journal": "Frontiers in Marine Science",
+     "tier": "C",
+     "date": "2026-11-27",
+     "score": 352.0
+    },
+    {
+     "title": "A Learning-Based Approach for Sensor Calibration in SWOT Sea Surface Height Observations",
+     "url": "https://doi.org/10.67231/ck0bmk46",
+     "journal": "International Journal of Intelligent Systems and Data Science",
+     "tier": "?",
+     "date": "2026-11-30",
+     "score": 44.0
+    }
+   ]
+  },
+  "五、海洋数据处理": {
+   "n": 10,
+   "sample": 10,
+   "sa": 2,
+   "preprint": 0,
+   "journals": [
+    {
+     "j": "Journal of Sea Research",
+     "n": 1
+    },
+    {
+     "j": "Ocean Modelling",
+     "n": 1
+    },
+    {
+     "j": "Environmental Advances",
+     "n": 1
+    },
+    {
+     "j": "Coastal Engineering",
+     "n": 1
+    }
+   ],
+   "clusters": [
+    {
+     "name": "fusion",
+     "n": 3,
+     "rep": [
+      {
+       "title": "Advances in shallow water seabed classification: acoustic, optical, and multi-source data fusion",
+       "url": "https://doi.org/10.1016/j.seares.2026.102753",
+       "journal": "Journal of Sea Research",
+       "tier": "B"
+      },
+      {
+       "title": "Research on underwater target strength reconstruction based on fusion of simulated and measured data",
+       "url": "https://doi.org/10.1016/j.apacoust.2026.111451",
+       "journal": "Applied Acoustics",
+       "tier": "B"
+      },
+      {
+       "title": "Inverting geothermal parameters in the Yinggehai Basin, South China Sea using multi-source data fusion in a Bayesian framework",
+       "url": "https://doi.org/10.1016/j.geoen.2026.214770",
+       "journal": "Geoenergy Science and Engineering",
+       "tier": "?"
+      }
+     ]
+    },
+    {
+     "name": "时空重构",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Efficient reconstruction of nearshore sea state and bathymetry from marine radar images",
+       "url": "https://doi.org/10.1016/j.coastaleng.2026.105122",
+       "journal": "Coastal Engineering",
+       "tier": "B"
+      },
+      {
+       "title": "Reconstruction of temperature, annual accumulation rate, and sea-ice concentration changes in coastal Dronning Maud Land, Antarctica (1942–2022) based on the H15 ice core",
+       "url": "https://doi.org/10.1016/j.polar.2026.101442",
+       "journal": "Polar Science",
+       "tier": "?"
+      }
+     ]
+    },
+    {
+     "name": "数据质量",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Nutritional composition and quality attributes of European sea bass (Dicentrarchus labrax) processed using conventional and emerging methods",
+       "url": "https://doi.org/10.3389/fnut.2026.2009277",
+       "journal": "Frontiers in Nutrition",
+       "tier": "C"
+      },
+      {
+       "title": "Dissolved organic matter quality and emerging pollutants in coastal Baltic Sea waters: Insights into photodegradation",
+       "url": "https://doi.org/10.1016/j.envadv.2026.100755",
+       "journal": "Environmental Advances",
+       "tier": "?"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "A year-round pan-Arctic sea ice thickness dataset from supervised bias correction of PIOMAS toward CS2SMOS",
+     "url": "https://doi.org/10.1016/j.ocemod.2026.102874",
+     "journal": "Ocean Modelling",
+     "tier": "A",
+     "date": "2026-12-01",
+     "score": 548.0
+    },
+    {
+     "title": "Nested generative downscaling of passive microwave satellite data for navigation-scale Arctic sea ice forecasting",
+     "url": "https://doi.org/10.1016/j.isprsjprs.2026.09.021",
+     "journal": "ISPRS Journal of Photogrammetry and Remote Sensing",
+     "tier": "A",
+     "date": "2026-12-01",
+     "score": 548.0
+    },
+    {
+     "title": "Advances in shallow water seabed classification: acoustic, optical, and multi-source data fusion",
+     "url": "https://doi.org/10.1016/j.seares.2026.102753",
+     "journal": "Journal of Sea Research",
+     "tier": "B",
+     "date": "2026-12-01",
+     "score": 448.0
+    },
+    {
+     "title": "Efficient reconstruction of nearshore sea state and bathymetry from marine radar images",
+     "url": "https://doi.org/10.1016/j.coastaleng.2026.105122",
+     "journal": "Coastal Engineering",
+     "tier": "B",
+     "date": "2026-12-01",
+     "score": 448.0
+    },
+    {
+     "title": "Research on underwater target strength reconstruction based on fusion of simulated and measured data",
+     "url": "https://doi.org/10.1016/j.apacoust.2026.111451",
+     "journal": "Applied Acoustics",
+     "tier": "B",
+     "date": "2026-12-01",
+     "score": 438.0
+    }
+   ]
+  },
+  "六、数据管理与共享": {
+   "n": 8,
+   "sample": 6,
+   "sa": 0,
+   "preprint": 0,
+   "journals": [
+    {
+     "j": "Annals of Oncology",
+     "n": 1
+    },
+    {
+     "j": "Information Sciences",
+     "n": 1
+    },
+    {
+     "j": "NeuroImage: Reports",
+     "n": 1
+    },
+    {
+     "j": "International Journal of Population Data Science",
+     "n": 1
+    }
+   ],
+   "clusters": [
+    {
+     "name": "数据共享",
+     "n": 3,
+     "rep": [
+      {
+       "title": "Compact-key boolean searchable encryption for multi-category cloud data sharing",
+       "url": "https://doi.org/10.1016/j.ins.2026.123937",
+       "journal": "Information Sciences",
+       "tier": "B"
+      },
+      {
+       "title": "Democratizing data sharing and processing of routine MRI data acquired for neuroimaging research",
+       "url": "https://doi.org/10.1016/j.ynirp.2026.100422",
+       "journal": "NeuroImage: Reports",
+       "tier": "?"
+      },
+      {
+       "title": "Harnessing Administrative Data for Poverty Research in Northern Ireland: A Purposive Mapping Exercise to Showcase Potential and Encourage Data Sharing",
+       "url": "https://doi.org/10.23889/ijpds.v11i1.3396",
+       "journal": "International Journal of Population Data Science",
+       "tier": "?"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "Compact-key boolean searchable encryption for multi-category cloud data sharing",
+     "url": "https://doi.org/10.1016/j.ins.2026.123937",
+     "journal": "Information Sciences",
+     "tier": "B",
+     "date": "2026-12-01",
+     "score": 438.0
+    },
+    {
+     "title": "Ontology-Driven Data Curation and Dynamic Knowledge Graphs for Hydrogen Technology Research",
+     "url": "https://doi.org/10.52825/ocp.v12i.3629",
+     "journal": "Open Conference Proceedings",
+     "tier": "?",
+     "date": "2026-11-30",
+     "score": 60.0
+    },
+    {
+     "title": "Research data management in Social Sciences and Humanities across two open science policy contexts",
+     "url": "https://doi.org/10.30754/vbh.69.3.1837",
+     "journal": "Vjesnik bibliotekara Hrvatske",
+     "tier": "?",
+     "date": "2026-12-01",
+     "score": 54.0
+    },
+    {
+     "title": "163eP BloodPAC portal: An AI-powered repository for publications and associated data to track standardization impact in liquid biopsy research",
+     "url": "https://doi.org/10.1016/j.annonc.2026.08.171",
+     "journal": "Annals of Oncology",
+     "tier": "?",
+     "date": "2026-12-01",
+     "score": 38.0
+    },
+    {
+     "title": "Democratizing data sharing and processing of routine MRI data acquired for neuroimaging research",
+     "url": "https://doi.org/10.1016/j.ynirp.2026.100422",
+     "journal": "NeuroImage: Reports",
+     "tier": "?",
+     "date": "2026-12-01",
+     "score": 38.0
+    }
+   ]
+  },
+  "七、开放航次与科考": {
+   "n": 16,
+   "sample": 15,
+   "sa": 6,
+   "preprint": 1,
+   "journals": [
+    {
+     "j": "Applied Ocean Research",
+     "n": 2
+    },
+    {
+     "j": "Earth System Science Data",
+     "n": 2
+    },
+    {
+     "j": "International Journal of Digital Earth",
+     "n": 1
+    },
+    {
+     "j": "Ecological Informatics",
+     "n": 1
+    }
+   ],
+   "clusters": [
+    {
+     "name": "水下感知与作业",
+     "n": 4,
+     "rep": [
+      {
+       "title": "Underwater video as a capture-free method for investigating benthic communities: Fully annotated Cucumaria frondosa dataset from Saint Pierre and Miquelon",
+       "url": "https://doi.org/10.1038/s41597-026-08650-w",
+       "journal": "Scientific Data",
+       "tier": "A"
+      },
+      {
+       "title": "Upper-ocean thermohaline responses to tropical cyclones in the northern South China sea observed by an underwater glider array",
+       "url": "https://doi.org/10.1016/j.dsr.2026.104770",
+       "journal": "Deep Sea Research Part I: Oceanographic Research Papers",
+       "tier": "A"
+      },
+      {
+       "title": "Provenance-audited resampling of underwater acoustic delay statistics from Korean coastal measurements",
+       "url": "https://doi.org/10.1016/j.apor.2026.105330",
+       "journal": "Applied Ocean Research",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "观测系统",
+     "n": 2,
+     "rep": [
+      {
+       "title": "An improved local spatiotemporal sea surface height (LST-SSH) model for ICESat-2: expanding valid observations for Antarctic sea ice freeboard retrieval",
+       "url": "https://doi.org/10.1080/17538947.2026.2773194",
+       "journal": "International Journal of Digital Earth",
+       "tier": "A"
+      },
+      {
+       "title": "Variability in the Cretan Sea (Eastern Mediterranean) from six years' glider observations (2017–2023)",
+       "url": "https://doi.org/10.5194/os-22-3959-2026",
+       "journal": "Ocean Science",
+       "tier": "A"
+      }
+     ]
+    },
+    {
+     "name": "影像分析",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Automated instance segmentation of key coral groups from ROV and submersible imagery in the Saudi Arabian Red Sea",
+       "url": "https://doi.org/10.1016/j.ecoinf.2026.104160",
+       "journal": "Ecological Informatics",
+       "tier": "B"
+      },
+      {
+       "title": "Neural Implicit Representation for Bathymetry Estimation using Sidescan Sonar Imagery",
+       "url": "https://arxiv.org/abs/2611.33118v1",
+       "journal": "",
+       "tier": "P"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "The Global Ocean Data Analysis Project version 3 (GLODAPv3) – an internally consistent biogeochemical data product for the world ocean",
+     "url": "https://doi.org/10.5194/essd-18-9335-2026",
+     "journal": "Earth System Science Data",
+     "tier": "A",
+     "date": "2026-12-04",
+     "score": 570.0
+    },
+    {
+     "title": "An improved local spatiotemporal sea surface height (LST-SSH) model for ICESat-2: expanding valid observations for Antarctic sea ice freeboard retrieval",
+     "url": "https://doi.org/10.1080/17538947.2026.2773194",
+     "journal": "International Journal of Digital Earth",
+     "tier": "A",
+     "date": "2026-12-02",
+     "score": 550.0
+    },
+    {
+     "title": "Underwater video as a capture-free method for investigating benthic communities: Fully annotated Cucumaria frondosa dataset from Saint Pierre and Miquelon",
+     "url": "https://doi.org/10.1038/s41597-026-08650-w",
+     "journal": "Scientific Data",
+     "tier": "A",
+     "date": "2026-12-03",
+     "score": 550.0
+    },
+    {
+     "title": "Upper-ocean thermohaline responses to tropical cyclones in the northern South China sea observed by an underwater glider array",
+     "url": "https://doi.org/10.1016/j.dsr.2026.104770",
+     "journal": "Deep Sea Research Part I: Oceanographic Research Papers",
+     "tier": "A",
+     "date": "2026-12-01",
+     "score": 548.0
+    },
+    {
+     "title": "Multiparametric subaqueous dataset  for the South Baltic Sea: Lubiatowo case study",
+     "url": "https://doi.org/10.5194/essd-18-9079-2026",
+     "journal": "Earth System Science Data",
+     "tier": "A",
+     "date": "2026-12-01",
+     "score": 546.0
+    }
+   ]
+  },
+  "八、海洋数据中心": {
+   "n": 1,
+   "sample": 1,
+   "sa": 0,
+   "preprint": 0,
+   "journals": [
+    {
+     "j": "Biodiversity Information Science and Standards",
+     "n": 1
+    }
+   ],
+   "clusters": [],
+   "top": [
+    {
+     "title": "Challenges and Opportunities for FAIR Marine eDNA Data Publication Workflows",
+     "url": "https://doi.org/10.3897/biss.10.221856",
+     "journal": "Biodiversity Information Science and Standards",
+     "tier": "?",
+     "date": "2026-11-27",
+     "score": 36.0
+    }
+   ]
+  },
+  "九、工具与代码资源": {
+   "n": 4,
+   "sample": 4,
+   "sa": 0,
+   "preprint": 0,
+   "journals": [
+    {
+     "j": "Journal of Sea Research",
+     "n": 1
+    },
+    {
+     "j": "HardwareX",
+     "n": 1
+    },
+    {
+     "j": "SoftwareX",
+     "n": 1
+    },
+    {
+     "j": "Fertility and Sterility",
+     "n": 1
+    }
+   ],
+   "clusters": [
+    {
+     "name": "快速方法与应急",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Climate-mediated sediment supply and rapid accretion on the coastal Qilihai barrier-dune system (Bohai Sea, China) during the Late Holocene",
+       "url": "https://doi.org/10.1016/j.seares.2026.102745",
+       "journal": "Journal of Sea Research",
+       "tier": "B"
+      },
+      {
+       "title": "RAPID AUTOMATED DETECTION OF ANEUPLOIDY WITH INTEGRATED SINGLE NUCLEOTIDE POLYMORPHISM (SNP)-BASED QUALITY CONTROL USING A COMBINED COPY NUMBER VARIANT (CNV) AND POLYPLOIDY WORKFLOW",
+       "url": "https://doi.org/10.1016/j.fertnstert.2026.08.1075",
+       "journal": "Fertility and Sterility",
+       "tier": "?"
+      }
+     ]
+    },
+    {
+     "name": "open-source",
+     "n": 2,
+     "rep": [
+      {
+       "title": "OpenWater Hub: An open-source hardware platform for marine robotics support and water quality data acquisition",
+       "url": "https://doi.org/10.1016/j.ohx.2026.e00845",
+       "journal": "HardwareX",
+       "tier": "?"
+      },
+      {
+       "title": "PyPlants: an open-source python package implementing disease and phenological models for plants",
+       "url": "https://doi.org/10.1016/j.softx.2026.103062",
+       "journal": "SoftwareX",
+       "tier": "?"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "Climate-mediated sediment supply and rapid accretion on the coastal Qilihai barrier-dune system (Bohai Sea, China) during the Late Holocene",
+     "url": "https://doi.org/10.1016/j.seares.2026.102745",
+     "journal": "Journal of Sea Research",
+     "tier": "B",
+     "date": "2026-12-01",
+     "score": 448.0
+    },
+    {
+     "title": "OpenWater Hub: An open-source hardware platform for marine robotics support and water quality data acquisition",
+     "url": "https://doi.org/10.1016/j.ohx.2026.e00845",
+     "journal": "HardwareX",
+     "tier": "?",
+     "date": "2026-12-01",
+     "score": 48.0
+    },
+    {
+     "title": "PyPlants: an open-source python package implementing disease and phenological models for plants",
+     "url": "https://doi.org/10.1016/j.softx.2026.103062",
+     "journal": "SoftwareX",
+     "tier": "?",
+     "date": "2026-12-01",
+     "score": 46.0
+    },
+    {
+     "title": "RAPID AUTOMATED DETECTION OF ANEUPLOIDY WITH INTEGRATED SINGLE NUCLEOTIDE POLYMORPHISM (SNP)-BASED QUALITY CONTROL USING A COMBINED COPY NUMBER VARIANT (CNV) AND POLYPLOIDY WORKFLOW",
+     "url": "https://doi.org/10.1016/j.fertnstert.2026.08.1075",
+     "journal": "Fertility and Sterility",
+     "tier": "?",
+     "date": "2026-12-01",
+     "score": 46.0
+    }
+   ]
+  }
+ }
+}

@@ -982,7 +982,7 @@
       "journal": "Thalassas An International Journal of Marine Sciences",
       "publisher": "Springer Science+Business Media",
       "direction": "一、海洋人工智能",
-      "count": 26,
+      "count": 27,
       "examples": [
         "Machine Learning Framework for Genus - Level Coral Classification in the Lakshadweep Reef Ecosystem",
         "Mercury in Fish from Guanabara Bay, Southeast Brazil: Tissue-Specific Accumulation and Human Health Risks",
@@ -993,7 +993,8 @@
         "Influence of Sea Surface Temperature and Chlorophyll-a on Biomass Availability and Body Size of the Black Skipjack (Euth",
         "Influence of Sea Surface Temperature and Chlorophyll-a on Biomass Availability and Body Size of the Black Skipjack (Euth",
         "3D Coral Models from Repurposed Historical Image Datasets",
-        "Occurrence of the Giraffe Garden Eel, Heteroconger camelopardalis (Lubbock, 1980) (Actinopterygii: Congridae), in the Gr"
+        "Occurrence of the Giraffe Garden Eel, Heteroconger camelopardalis (Lubbock, 1980) (Actinopterygii: Congridae), in the Gr",
+        "Gonadal Histology of Trachurus Mediterraneus (Carangidae) During the Pre-Spawning and Spawning Periods in the Coastal Wa"
       ],
       "first_seen": "2026-09-24",
       "asked": false
@@ -1115,9 +1116,10 @@
       "journal": "Peer Community In Ecology",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 5,
+      "count": 6,
       "examples": [
-        "Recommendation of: PlanktonFlow : hands-on deep-learning classification of plankton images for biologists. Round#2"
+        "Recommendation of: PlanktonFlow : hands-on deep-learning classification of plankton images for biologists. Round#2",
+        "Recommendation of: More reliable inference from open raw data: a Monte Carlo comparison of raw-data and aggregate-data m"
       ],
       "first_seen": "2026-09-24",
       "asked": false
@@ -2141,7 +2143,7 @@
       "journal": "International journal of intelligent engineering and systems",
       "publisher": "Intelligent Networks and Systems Society",
       "direction": "一、海洋人工智能",
-      "count": 68,
+      "count": 69,
       "examples": [
         "RA-UNetX: A Lightweight Residual–Attention U-Net with Segmentation-guided ConvNeXt-Tiny for Multi-class Lung Disease Dia",
         "Univariate CNN-LSTM for One-step-ahead Daily Maximum and Minimum Temperature Forecasting: A Case Study Across Algeria's ",
@@ -2199,7 +2201,8 @@
         "Robust Navigation Corridor Extraction from Water Segmentation for Inland Autonomous Surface Vehicles",
         "Causal-inspired Cross-asset Contrastive Multimodal Maintenance Network: A Proxy-benchmark Study for Renewable-energy Mai",
         "Edge-native Small Language Models for 6G Intent-driven Slicing: A Hardware-grounded Empirical Study",
-        "A Multilayer Audio Encryption Method based on a 6D Chaotic System, Magic Square and SCA Optimization"
+        "A Multilayer Audio Encryption Method based on a 6D Chaotic System, Magic Square and SCA Optimization",
+        "TDD-Net: A Metadata-augmented Transformer Framework for Depression Detection from Primary Social Media Data"
       ],
       "first_seen": "2026-09-24",
       "asked": false
@@ -9728,7 +9731,7 @@
       "journal": "Atmospheric Research",
       "publisher": "Elsevier BV",
       "direction": "二、海洋数字孪生",
-      "count": 50,
+      "count": 51,
       "examples": [
         "Integrating mesoscale forcing and urban canopy modelling: Quantifying thermo-hygrometric variability in a Mediterranean ",
         "Mechanism for initiation and development of small-scale convective cells during KPOP-MS field campaign: A case study on ",
@@ -9767,7 +9770,8 @@
         "State-dependent influence of ENSO and NAO on spring hydroclimatic variability at the watershed scale in the South-centra",
         "Benchmarking AI-based weather predictions in the Antarctic against independent in situ observations",
         "Dynamical controls on and parameterization of cloud vertical overlap during Meiyu over the middle and lower reaches of t",
-        "Atmospheric moisture transport pathways linking Atlantic Niño variability to West African boreal summer rainfall"
+        "Atmospheric moisture transport pathways linking Atlantic Niño variability to West African boreal summer rainfall",
+        "WindFormer: Spatio-temporal deep learning for refined sea surface wind field bias correction"
       ],
       "first_seen": "2026-09-27",
       "asked": false
@@ -9918,7 +9922,7 @@
       "journal": "International Journal of Applied Earth Observation and Geoinformation",
       "publisher": "Elsevier BV",
       "direction": "二、海洋数字孪生",
-      "count": 49,
+      "count": 50,
       "examples": [
         "Estimating supraglacial lake bottom ablation rates by integrating ICESat-2 repeat track data and multi-temporal sentinel",
         "Adaptive background suppression-based plume identification, emission estimation, and ground validation of coal mine meth",
@@ -9960,7 +9964,8 @@
         "High resolution sediment-specific surface soil moisture retrieval using Sentinel-1 time series and auxiliary data",
         "PSGRNet: Multi-scale spectral–frequency representation learning with gated residual fusion for coastal wetland classific",
         "PSGRNet: Multi-scale spectral–frequency representation learning with gated residual fusion for coastal wetland classific",
-        "Detecting levees as continuous features in digital elevation models"
+        "Detecting levees as continuous features in digital elevation models",
+        "Wind fusion: High-resolution sea surface wind product generation from multi-source Chinese satellite data based on adapt"
       ],
       "first_seen": "2026-09-27",
       "asked": false
@@ -11342,10 +11347,11 @@
       "journal": "Journal of Experimental Marine Biology and Ecology",
       "publisher": "Elsevier BV",
       "direction": "三、海洋可视化",
-      "count": 4,
+      "count": 5,
       "examples": [
         "Sex-dependent behavioural responses of Palaemon varians to submarine power cable electromagnetic fields",
-        "A factorial field manipulation reveals direct and indirect effects of ocean acidification and warming on community compo"
+        "A factorial field manipulation reveals direct and indirect effects of ocean acidification and warming on community compo",
+        "Phytoplankton as an indicator of coastal water quality: Spatiotemporal patterns in protected and disturbed areas"
       ],
       "first_seen": "2026-09-27",
       "asked": false
@@ -12123,14 +12129,15 @@
       "journal": "Anthropocene",
       "publisher": "Elsevier BV",
       "direction": "三、海洋可视化",
-      "count": 13,
+      "count": 14,
       "examples": [
         "Mechanisms of rapid lithification of anthropogenically reworked legacy slag deposits",
         "Former field relics across Europe: a review",
         "Modern pollen, fungal non-pollen palynomorphs, and vegetation associations in southern California: insights into past an",
         "Modern pollen, fungal non-pollen palynomorphs and vegetation associations in southern California: Insights into past and",
         "Colonial legacies shape natural hazards in the Atlantic forests of Brazil",
-        "Microplastic variation across freshwater systems in Rhode Island, USA: Preliminary explorations of complex associations "
+        "Microplastic variation across freshwater systems in Rhode Island, USA: Preliminary explorations of complex associations ",
+        "Chronologically constrained marine Spheroidal Carbonaceous Particle (SCP) record for Svalbard (Greenland Sea, Arctic Oce"
       ],
       "first_seen": "2026-09-27",
       "asked": false
@@ -12713,7 +12720,7 @@
       "journal": "International Journal of Environment and Climate Change",
       "publisher": "Sciencedomain International",
       "direction": "四、海洋数据质量",
-      "count": 7,
+      "count": 8,
       "examples": [
         "Plant Biostimulants and Crop Yield and Quality under Climate Change: A Critical Review of Mechanisms, Field Evidence and",
         "Climate-driven Harmful Algal Blooms and Marine Aquaculture: A Critical Appraisal of Early Warning, Fish Mortality, Expos",
@@ -12789,7 +12796,7 @@
       "journal": "Neurocomputing",
       "publisher": "Elsevier BV",
       "direction": "四、海洋数据质量",
-      "count": 22,
+      "count": 23,
       "examples": [
         "CurvRender: Curvature-aware 3D mesh refinement from 3D Gaussian Splatting via differentiable rendering",
         "Temporal consistency–enhanced neural operators for data-efficient emulator of ice-sheet evolution",
@@ -12804,7 +12811,8 @@
         "MAFIG: Multi-agent driven formal instruction generation framework",
         "When augmentation backfires: Synthetic-data volume, generator quality, and classifier-side reweighting for minority-clas",
         "MAFIG: Multi-agent driven formal instruction generation framework",
-        "MAFIG: Multi-agent driven formal instruction generation framework"
+        "MAFIG: Multi-agent driven formal instruction generation framework",
+        "scikit-fair: A Python package for fairness-aware data preparation"
       ],
       "first_seen": "2026-09-27",
       "asked": false
@@ -14330,7 +14338,7 @@
       "journal": "Marine Development",
       "publisher": "Springer Science+Business Media",
       "direction": "六、数据管理与共享",
-      "count": 20,
+      "count": 21,
       "examples": [
         "On the implementation of the provisions concerning area-based management tools under the BBNJ Agreement",
         "Mapping disappearance: spatial analysis of vulnerable coastal destinations",
@@ -14405,12 +14413,17 @@
       "journal": "Machine Learning with Applications",
       "publisher": "Elsevier BV",
       "direction": "六、数据管理与共享",
-      "count": 9,
+      "count": 15,
       "examples": [
         "A hybrid quantitative–qualitative RAG approach for territorial well-being decision support",
         "Graph-constrained generative adversarial network for automated urban green space layout generation",
         "Multi-dataset cross-domain knowledge distillation for unified medical image segmentation, classification, and detection",
-        "A temporal sequence-oriented associative memory using echo state network"
+        "A temporal sequence-oriented associative memory using echo state network",
+        "LiteFA-Net: A lightweight frequency adaptive convolutional neural network",
+        "Temperature-aware learning of current–voltage behavior in Schottky diodes: From classical machine learning to neural bas",
+        "ML-HSICN: Hierarchical reinforcement learning for adaptive swarm intelligence in Vehicle Routing Problems with Time Wind",
+        "The normalized difference layer: A differentiable spectral index formulation for deep learning",
+        "Uncertainty-aware deep feature classification using class-conditioned neutrosophic representation"
       ],
       "first_seen": "2026-09-27",
       "asked": false
@@ -15237,10 +15250,11 @@
       "journal": "International Journal of Data Science and Analytics",
       "publisher": "Springer International Publishing",
       "direction": "三、海洋可视化",
-      "count": 10,
+      "count": 11,
       "examples": [
         "Event-based early warning of vineyard disease risk from environmental time series",
-        "A multivariate causal chain detection methodology assessed on the ENSO modulation of the Northeastern Brazil precipitati"
+        "A multivariate causal chain detection methodology assessed on the ENSO modulation of the Northeastern Brazil precipitati",
+        "Differential privacy in healthcare: a survey of methods, applications, and open challenges"
       ],
       "first_seen": "2026-09-30",
       "asked": false
@@ -18413,11 +18427,13 @@
       "journal": "Food and Humanity",
       "publisher": "Elsevier BV",
       "direction": "六、数据管理与共享",
-      "count": 8,
+      "count": 10,
       "examples": [
         "Food safety behaviors across four urban and rural communities of Pichincha, Ecuador: A mixed-methods study",
         "Enhancing growth and important compounds of Cannabis sativa L. cv. KKU05 plus using filter cake compost-based organic am",
-        "Multivariate characterisation of chestnut honeys based on volatile and pollen profiles: The case study of four natural p"
+        "Multivariate characterisation of chestnut honeys based on volatile and pollen profiles: The case study of four natural p",
+        "Artificial intelligence and machine learning for automated drying of fruits and vegetables",
+        "Ensuring authenticity in coffee: A systematic review of coffee adulteration and mislabeling practices, advanced detectio"
       ],
       "first_seen": "2026-09-30",
       "asked": false
@@ -18895,7 +18911,7 @@
       "journal": "Water Resources Research",
       "publisher": "Wiley",
       "direction": "一、海洋人工智能",
-      "count": 96,
+      "count": 97,
       "examples": [
         "In the Age of AI—Are National Models and Data Sets Still Important for Stream Flow Prediction?",
         "Effects of Reduced Precipitation and Water Level Variability on Phytoplankton Dynamics and Thermal Structure in a Large ",
@@ -18982,7 +18998,8 @@
         "A Depth‐Averaged Discontinuous Galerkin Morphodynamic Model With Orthogonal Bubble Function‐Based Boundary Treatment",
         "Opportunities to Reduce Fish Mortality During Early Life Stages in Reservoir Areas",
         "Ice Growth and Decay in a Tibetan Plateau Reservoir: The Coupled Controls From Local Meteorology and Under‐Ice Processes",
-        "Bubble Remobilization and Flow Regime Transitions in Non‐Darcy Gas–Liquid Flow Through Heterogeneous Porous Media"
+        "Bubble Remobilization and Flow Regime Transitions in Non‐Darcy Gas–Liquid Flow Through Heterogeneous Porous Media",
+        "Land–Sea Coupled Modeling of Coastal Algal Blooms Integrating Remote Sensing Observations"
       ],
       "first_seen": "2026-10-05",
       "asked": false
@@ -19751,10 +19768,11 @@
       "journal": "Journal of Logistics Informatics and Service Science",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 7,
+      "count": 8,
       "examples": [
         "AI-Driven Risk Management and Energy Supply Chain Resilience: The Moderating Role of Supply Chain Complexity",
-        "How Ai-Generated and User-Generated Content Shape Travel Intention: The Mediating Role of Tourist Attitude in Soft Adven"
+        "How Ai-Generated and User-Generated Content Shape Travel Intention: The Mediating Role of Tourist Attitude in Soft Adven",
+        "Deep Learning-Based Sentiment Analysis of Personal Data  Protection Discussions on Social Media: A Comparative  Evaluati"
       ],
       "first_seen": "2026-10-05",
       "asked": false
@@ -20057,10 +20075,11 @@
       "journal": "Global Journal of Engineering and Technology Research",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 3,
+      "count": 4,
       "examples": [
         "Climate-Resilient Foundation Design for Coastal Infrastructure Under Rising Groundwater Conditions: A Review",
-        "Development and Evaluation of Mobile Phone-Enabled and Solar PV-Powered Lighting Control System with GSM-Based Automatic"
+        "Development and Evaluation of Mobile Phone-Enabled and Solar PV-Powered Lighting Control System with GSM-Based Automatic",
+        "Computer Vision-Based Quality Control on Garment Sewing Lines: Automated Detection of Seam and Surface Defects Using Hig"
       ],
       "first_seen": "2026-10-05",
       "asked": false
@@ -20602,9 +20621,10 @@
       "journal": "Journal of Artificial Intelligence and Technological Development",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 3,
+      "count": 4,
       "examples": [
-        "SVM and KNN Algorithms' Performance Comparison for Network Intrusion Detection system “IDS”"
+        "SVM and KNN Algorithms' Performance Comparison for Network Intrusion Detection system “IDS”",
+        "Artificial Intelligence–Driven Detection of Earnings Management and Financial Statement Fraud: A Federated Deep-Learning"
       ],
       "first_seen": "2026-10-05",
       "asked": false
@@ -21468,7 +21488,7 @@
       "journal": "Environmental Advances",
       "publisher": "Elsevier BV",
       "direction": "二、海洋数字孪生",
-      "count": 30,
+      "count": 31,
       "examples": [
         "Environmental heterogeneity and hydrocarbon-associated patterns in deep-sea meiofaunal communities following the Deepwat",
         "MACHINE LEARNING-AIDED GROUNDWATER LEVEL AND CO2 EMISSION ESTIMATIONS IN INDONESIAN TROPICAL PEATLAND",
@@ -21489,7 +21509,8 @@
         "Regional-scale impacts of the IMO 2020 sulfur cap on ship-related PM2.5 across coastal and inland areas of Kyushu, Japan",
         "Regional-scale impacts of the IMO 2020 sulfur cap on ship-related PM2.5 across coastal and inland areas of Kyushu, Japan",
         "Regional-scale impacts of the IMO 2020 sulfur cap on ship-related PM2.5 across coastal and inland areas of Kyushu, Japan",
-        "Modelling the fate and ranking toxic pressure of pesticides in freshwater in India"
+        "Modelling the fate and ranking toxic pressure of pesticides in freshwater in India",
+        "Dissolved organic matter quality and emerging pollutants in coastal Baltic Sea waters: Insights into photodegradation"
       ],
       "first_seen": "2026-10-05",
       "asked": false
@@ -22150,13 +22171,14 @@
       "journal": "Polar Science",
       "publisher": "Elsevier BV",
       "direction": "二、海洋数字孪生",
-      "count": 19,
+      "count": 21,
       "examples": [
         "Quantification of dust-induced bare ice albedo reduction on Parlung No. 4 Glacier, southeast Tibetan Plateau",
         "Reconstruction of temperature, annual accumulation rate, and sea-ice concentration changes in coastal Dronning Maud Land",
         "Interference of carbonates and inorganic nitrogen in bulk organic geochemistry of Svalbard fjord sediments",
         "Temporal variability of mineral dust composition on an alpine snowpack in the Tateyama Mountains, Japan",
         "Filling a geographic gap in the Antarctic distributions of Philodina gregaria and Adineta grandis record from the Syowa ",
+        "Seasonal evolution of sea ice thickness in western Beaufort Sea, Arctic Ocean, 2018/2019",
         "Seasonal evolution of sea ice thickness in western Beaufort Sea, Arctic Ocean, 2018/2019"
       ],
       "first_seen": "2026-10-05",
@@ -22818,7 +22840,7 @@
       "journal": "Marine and Freshwater Research",
       "publisher": "CSIRO Publishing",
       "direction": "三、海洋可视化",
-      "count": 39,
+      "count": 41,
       "examples": [
         "Spatial variability in seawater chemistry across an intertidal mangrove–coral reef boundary",
         "Transplanted bivalves record subseasonal shifts in isotopic and elemental proxies for salinity in subtropical estuaries",
@@ -22839,6 +22861,8 @@
         "Structure and dynamics of Norfolk Island’s lagoonal sea urchin and sea cucumber communities",
         "The IMOS Australian Ocean Data Network: evolving towards a digital marine commons",
         "AusTemp: new thermal stress and marine heatwave monitoring tools for Australia",
+        "Structure and dynamics of Norfolk Island’s lagoonal sea urchin and sea cucumber communities",
+        "Sea turtle dive depths can inform the bathymetric mapping of the Timor and Arafura Seas",
         "Structure and dynamics of Norfolk Island’s lagoonal sea urchin and sea cucumber communities"
       ],
       "first_seen": "2026-10-05",
@@ -22947,14 +22971,15 @@
       "journal": "Microchemical Journal",
       "publisher": "Elsevier BV",
       "direction": "三、海洋可视化",
-      "count": 18,
+      "count": 19,
       "examples": [
         "A validated methodology for the accurate determination of anthropogenic microparticles in sea salt: Application to Medit",
         "Characterization of microplastics in human seminal fluid by absorption-reflection infrared spectrometry",
         "Tracing nanoplastics at environmentally realistic levels: SP-ICP-MS reveals mobility of gold-labelled polystyrene in tro",
         "Tungsten oxide-like species embedded nitrogen-doped carbon nanotubes electrode developed to measure extracellular oxidat",
         "Multivariate analysis of large electrochemical impedance (EIS) datasets for corroded metal surface characterization",
-        "Trace-level determination of multiclass pharmaceuticals in coastal seawater by SPE-UHPLC-MS/MS: Method validation and ap"
+        "Trace-level determination of multiclass pharmaceuticals in coastal seawater by SPE-UHPLC-MS/MS: Method validation and ap",
+        "Hierarchically structured fiber microelectrode for dopamine detection towards food quality control and neurotransmitter "
       ],
       "first_seen": "2026-10-05",
       "asked": false
@@ -26993,11 +27018,12 @@
       "journal": "Geoenergy Science and Engineering",
       "publisher": "Elsevier BV",
       "direction": "五、海洋数据处理",
-      "count": 12,
+      "count": 13,
       "examples": [
         "Quantitative study on heat accumulation effect of large-scale water-conducting faults in faulted basins: A case study of",
         "Digital twins for energy wells through multiscale physics-data fusion: Review, challenges, and a conceptual framework",
-        "Revealing Mechanisms That May Cause Well-Associated Gas Seeps in Abandoned Exploration Wells in the Norwegian Sector of "
+        "Revealing Mechanisms That May Cause Well-Associated Gas Seeps in Abandoned Exploration Wells in the Norwegian Sector of ",
+        "Inverting geothermal parameters in the Yinggehai Basin, South China Sea using multi-source data fusion in a Bayesian fra"
       ],
       "first_seen": "2026-10-05",
       "asked": false
@@ -29848,7 +29874,7 @@
       "journal": "HardwareX",
       "publisher": "Elsevier BV",
       "direction": "九、工具与代码资源",
-      "count": 8,
+      "count": 9,
       "examples": [
         "OpenWater Hub: An open-source hardware platform for marine robotics support and water quality data acquisition",
         "A floating electronic tag and LoRa-based infrastructure for jellyfish tracking and recapture",
@@ -31837,7 +31863,7 @@
       "journal": "Journal of Ocean Engineering and Science",
       "publisher": "Elsevier BV",
       "direction": "一、海洋人工智能",
-      "count": 38,
+      "count": 39,
       "examples": [
         "3D thermohaline reconstruction of mesoscale eddies using physics-regularized deep learning and multi-source sea surface ",
         "Image-based deep learning prediction of water entry flow pattern evolution for cross-domain vehicles",
@@ -31872,7 +31898,8 @@
         "Ultra-low-frequency acoustic dual-resonance system for marine geology and subsea energy detection",
         "Mooring safety of floating offshore photovoltaic systems with anchor installation deviations",
         "Experimental and numerical investigation on the damage characteristics of gravity block wharf structures under explosion",
-        "Flow-induced vibration suppression for distributed fiber optic sensing cables in turbulent marine environments"
+        "Flow-induced vibration suppression for distributed fiber optic sensing cables in turbulent marine environments",
+        "Direct identification of microplastics in marine sediments by hyperspectral imaging and machine learning"
       ],
       "first_seen": "2026-10-08",
       "asked": false
@@ -32085,7 +32112,7 @@
       "journal": "Disaster Advances",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 35,
+      "count": 36,
       "examples": [
         "Sandstorm Susceptibility Mapping using Remote Sensing and Machine Learning Techniques in Jaisalmer District of Thar Dese",
         "Tsunami hazard modelling in Sunda strait, West java, Indonesia",
@@ -32111,7 +32138,8 @@
         "Cyclone Shelter Demand and Safe Shelter Site Suitability Mapping along the Arabian Sea Coast of Thiruvananthapuram, Kera",
         "Integrated Drought Vulnerability Assessment and Mapping of Bangalore City, India",
         "From Waste Clusters to Cleaner Landscapes: Mapping Illegal Dumping in Peri-Urban Areas using GIS and Geo-Tagged Surveys",
-        "Impact Assessment of Geotechnical Hazards in the Floodplain Regions of North Bihar: A Risk-Based Analysis"
+        "Impact Assessment of Geotechnical Hazards in the Floodplain Regions of North Bihar: A Risk-Based Analysis",
+        "Impact of Coastal Marine Influence on Urban Heat Island Intensity and Air Quality Dynamics in Chennai: A Geospatial Anal"
       ],
       "first_seen": "2026-10-08",
       "asked": false
@@ -34234,12 +34262,13 @@
       "journal": "Advances in Water Resources",
       "publisher": "Elsevier BV",
       "direction": "五、海洋数据处理",
-      "count": 7,
+      "count": 8,
       "examples": [
         "Three-Dimensional Geostatistical Inverse Modeling of Coupled Heat and Salt Tracer Tests Based on Mildly and Highly Heter",
         "Three-dimensional geostatistical inverse modeling of coupled heat and salt tracer tests based on mildly and highly heter",
         "Influence of inland groundwater level rise on flow and salinity dynamics in coastal aquifers with frozen ground",
-        "Enhancing compound flood forecast mapping through multi-model atmospheric forcing and machine learning-derived boundary "
+        "Enhancing compound flood forecast mapping through multi-model atmospheric forcing and machine learning-derived boundary ",
+        "Impact of sea-level rise on seawater intrusion in fractured coastal aquifers: Experimental and numerical investigations"
       ],
       "first_seen": "2026-10-08",
       "asked": false
@@ -36432,9 +36461,13 @@
       "journal": "Deep Sea Research Part II Topical Studies in Oceanography",
       "publisher": "Elsevier BV",
       "direction": "一、海洋人工智能",
-      "count": 2,
+      "count": 7,
       "examples": [
-        "Interpretable machine learning characterises hydrographic and trophic associations of jack mackerel and euphausiid aggre"
+        "Interpretable machine learning characterises hydrographic and trophic associations of jack mackerel and euphausiid aggre",
+        "South Indian Ocean gyre: Organic matter cycling and seasonal variability in particulate matter pools using amino acids a",
+        "Microfocus X-ray computed tomography to evaluate ostracode shell density and other metrics for monitoring ocean acidific",
+        "An assessment of the relationship between jumbo flying squid and mesoscale eddies in the Eastern Equatorial Pacific Ocea",
+        "Temporal patterns in the landings of highly migratory species and their environmental associations in Northern Chile: A "
       ],
       "first_seen": "2026-10-11",
       "asked": false
@@ -37335,12 +37368,13 @@
       "journal": "Tectonophysics",
       "publisher": "Elsevier BV",
       "direction": "二、海洋数字孪生",
-      "count": 13,
+      "count": 14,
       "examples": [
         "Beyond the slip paradigm: Distributed inelastic deformation as a missing tsunami source class",
         "Seismogenic fault geometry of the Taiwan suture zone from arc-continent collision to the collision-subduction transition",
         "Imaging of a dual-depocenter pull-apart Basin in the Central Salton Trough, Baja California, Mexico",
-        "Imaging of a dual-depocenter pull-apart basin in the Central Salton Trough, Baja California, Mexico"
+        "Imaging of a dual-depocenter pull-apart basin in the Central Salton Trough, Baja California, Mexico",
+        "A smooth ocean-to-continent transition without transform faults: Evidence from new bathymetric and seismic data at the E"
       ],
       "first_seen": "2026-10-11",
       "asked": false
@@ -39569,11 +39603,13 @@
       "journal": "Wellcome Open Research",
       "publisher": "Wellcome",
       "direction": "六、数据管理与共享",
-      "count": 4,
+      "count": 6,
       "examples": [
         "Public knowledge, perceptions and support for climate and health action in Nairobi: a cross-sectional survey with an emb",
         "Behind the Shirt: Examining Trends in the Commercial Relationships Between English Premier League Football Clubs and Gam",
-        "The impact of extreme weather events on the mental health of vulnerable populations in Africa (The WEMA project): a stud"
+        "The impact of extreme weather events on the mental health of vulnerable populations in Africa (The WEMA project): a stud",
+        "Equitable data sharing: challenges and suggestions for ways forward",
+        "ALSPAC-EMIS Primary Care Data Note 2026"
       ],
       "first_seen": "2026-10-11",
       "asked": false
@@ -40196,7 +40232,7 @@
       "journal": "CATENA",
       "publisher": "Elsevier BV",
       "direction": "八、海洋数据中心",
-      "count": 49,
+      "count": 50,
       "examples": [
         "Enhanced pedogenic weathering of hard clay in the Changjiang (Yangtze River) Delta during the last-glacial sea-level low",
         "Integrated assessment of soil salinity dynamics on the dried Aral Seabed based on field observations, geochemical analys",
@@ -40226,7 +40262,8 @@
         "Paleo-climatic evolution of the southeastern Tibetan Plateau during 36.9-17.4 ka and the potential dammed-lake-effect",
         "Rainfall erosivity in two different historical periods in the Mediterranean Island of Sicily",
         "Catchment-wide soil erosion rates using Pu-isotopes: explorative tests and calibration in the Erlenbach (Alptal) watersh",
-        "Rainfall erosivity in two different historical periods in the Mediterranean Island of Sicily"
+        "Rainfall erosivity in two different historical periods in the Mediterranean Island of Sicily",
+        "Marine-continental influences on soil organic matter and antioxidant activity in an Arctic Coastal Catena (Barents Sea)"
       ],
       "first_seen": "2026-10-11",
       "asked": false
@@ -41574,10 +41611,18 @@
       "journal": "SoftwareX",
       "publisher": "Elsevier BV",
       "direction": "一、海洋人工智能",
-      "count": 7,
+      "count": 15,
       "examples": [
         "Burn-in-free simulation of VARMA time series",
-        "CodeJeNN: A simple C++ neural network generator for physics applications"
+        "CodeJeNN: A simple C++ neural network generator for physics applications",
+        "DatavizAmz: Operational pipeline and interactive web dashboard for high-definition meteorological visualization in the B",
+        "MulDataFrame: A python DataFrame-based framework for multi-indexing and metadata-aware data analysis",
+        "PyPlants: an open-source python package implementing disease and phenological models for plants",
+        "DSRA-PMLO: An open-source Python package for adaptive sampling in industrial condition monitoring",
+        "RWFS: An open-source Python package for bound-state solutions of the radial Dirac equation in arbitrary central-field po",
+        "xslope: An open, validated Python package and desktop application for integrated seepage and slope stability analysis",
+        "diffcohesive: an open-source differentiable cohesive-zone finite element package for fracture simulation and interface-l",
+        "RBG-Maxwell: A GPU-accelerated software package for simulation of collisional plasmas with open boundaries"
       ],
       "first_seen": "2026-10-14",
       "asked": false
@@ -43369,13 +43414,14 @@
       "journal": "Ocean",
       "publisher": "Tsinghua University Press",
       "direction": "七、开放航次与科考",
-      "count": 25,
+      "count": 26,
       "examples": [
         "Sampling-based integrated design optimization of floating wind turbine substructures with Pywind",
         "Artificial intelligence in offshore wind geotechnical engineering: A lifecycle-oriented review",
         "A state-of-the-art review on the numerical simulation of dynamics of floating offshore wind turbines: Coupling, fidelity",
         "Prompt engineering for synthetic deep-sea mining video: A controlled evaluation of four text-to-video systems",
         "Non-monotonic effects of surface slip on hydrofoil noise at zero angle of attack: Trade-off between drag reduction and n",
+        "Omics insights: In situ tools shed light on deep-sea microbial activities",
         "Omics insights: In situ tools shed light on deep-sea microbial activities"
       ],
       "first_seen": "2026-10-14",
@@ -44796,9 +44842,10 @@
       "journal": "Water Quality Research Journal",
       "publisher": "",
       "direction": "二、海洋数字孪生",
-      "count": 4,
+      "count": 5,
       "examples": [
-        "Water quality monitoring challenges during the war in Ukraine: new contaminants and approaches to their detection"
+        "Water quality monitoring challenges during the war in Ukraine: new contaminants and approaches to their detection",
+        "Hydrographic and biogeochemical associations in a coastal marine ecosystem: spatiotemporal patterns in La libertad, Peru"
       ],
       "first_seen": "2026-10-16",
       "asked": false
@@ -45003,7 +45050,7 @@
       "journal": "Energy Policy",
       "publisher": "Elsevier BV",
       "direction": "二、海洋数字孪生",
-      "count": 29,
+      "count": 30,
       "examples": [
         "Green hydrogen promotion in Cameroon: Implications for sustainable development",
         "Morocco's nuclear option readiness (2026–2050): A governance-first approach aligned with the IAEA milestones framework",
@@ -45025,7 +45072,8 @@
         "Quantitative analysis of public perception regarding nuclear waste in Türkiye: Knowledge level, risk perception, and tru",
         "Quantitative analysis of public perception regarding nuclear waste in Türkiye: Knowledge level, risk perception, and tru",
         "The missing dimension of European energy sovereignty: The geopolitics of market infrastructure",
-        "Enumerating predictors of electric vehicle prices"
+        "Enumerating predictors of electric vehicle prices",
+        "How can the national green data center pilots improve enterprise energy efficiency?"
       ],
       "first_seen": "2026-10-16",
       "asked": false
@@ -45547,11 +45595,12 @@
       "journal": "Anuário do Instituto de Geociências",
       "publisher": "Federal University of Rio de Janeiro",
       "direction": "三、海洋可视化",
-      "count": 7,
+      "count": 8,
       "examples": [
         "Evaluation of Atmospheric Correction Methods with Sentinel-2 Imagery",
         "Seismic Inversion of VSP Data from the Govsany Field in Azerbaijan and Depth Estimation of Key Seismic Horizons Below th",
-        "Gemological Characterization and Raman Spectroscopy of Spessartine from Ceará, Brazil"
+        "Gemological Characterization and Raman Spectroscopy of Spessartine from Ceará, Brazil",
+        "Combined Effects of ENSO, SAM, and Antarctic Sea Ice, on Cold Front Frequencies in South America and the Adjacent Atlant"
       ],
       "first_seen": "2026-10-16",
       "asked": false
@@ -46103,11 +46152,12 @@
       "journal": "BMC Health Services Research",
       "publisher": "BioMed Central",
       "direction": "四、海洋数据质量",
-      "count": 7,
+      "count": 8,
       "examples": [
         "Measuring readiness-adjusted coverage for facility delivery using health facility and household surveys in Bangladesh, 2",
         "Barriers to and facilitators of gestational diabetes mellitus service utilization in Kenya: a qualitative analysis of wo",
-        "Dependent autonomy: developing and refining a theoretical construct of managerial autonomy in healthcare"
+        "Dependent autonomy: developing and refining a theoretical construct of managerial autonomy in healthcare",
+        "Evaluating surgeon-volume regulation with hospital-level data: a synthetic-control study and public-data policy audit in"
       ],
       "first_seen": "2026-10-16",
       "asked": false
@@ -50825,7 +50875,7 @@
       "journal": "Prisma ODS Revista Multidisciplinaria sobre Desarrollo Sostenible",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 28,
+      "count": 29,
       "examples": [
         "La Inteligencia Artificial (IA) y las Repercusiones en la Educación: Un Acercamiento desde la Universidad Pedagógica Nac",
         "De las tensiones evaluativas al diseño didáctico: Hacia una secuencia de evaluación integrada al proceso de aprendizaje",
@@ -50840,7 +50890,8 @@
         "Las TIC y la IA: Herramientas para Apoyar el Acceso Universal al Derecho a la Educación)",
         "Las TIC y la IA: Herramientas para Apoyar el Acceso Universal al Derecho a la Educación)",
         "Implementar Chatbots Educativos con Inteligencia Artificial como Herramienta de Apoyo Académico en Estudiantes de Progra",
-        "Prompts, Skills y Loops: Diseño de Instrucciones Reutilizables y Ciclos de Refinamiento con Inteligencia Artificial Gene"
+        "Prompts, Skills y Loops: Diseño de Instrucciones Reutilizables y Ciclos de Refinamiento con Inteligencia Artificial Gene",
+        "Inteligencia Artificial contra Inteligencia Artificial en la Detección de Deepfakes mediante una Arquitectura Híbrida de"
       ],
       "first_seen": "2026-10-18",
       "asked": false
@@ -51449,9 +51500,10 @@
       "journal": "Sustainable Environment Research",
       "publisher": "BioMed Central",
       "direction": "一、海洋人工智能",
-      "count": 2,
+      "count": 3,
       "examples": [
-        "A systematic assessment of environmental impacts and techno-economic benefits of solid digestate conversion to biochar: "
+        "A systematic assessment of environmental impacts and techno-economic benefits of solid digestate conversion to biochar: ",
+        "Balancing freshwater security and ecological integrity: an integrated ecosystem service assessment of coastal reservoir "
       ],
       "first_seen": "2026-10-18",
       "asked": false
@@ -53152,11 +53204,12 @@
       "journal": "Scientometrics",
       "publisher": "Springer Nature (Netherlands)",
       "direction": "三、海洋可视化",
-      "count": 11,
+      "count": 12,
       "examples": [
         "When Acknowledgements Don’t Match: Evidence from Horizon 2020",
         "The representation of SDG-related research in bibliometric databases: persisting imbalances and varying perspectives",
-        "Team diversity and radical green innovation: a patent-based analysis of gender, geographic, and institutional effects"
+        "Team diversity and radical green innovation: a patent-based analysis of gender, geographic, and institutional effects",
+        "Does open data enable open science? a semantic structural diagnosis of public science and technology metadata"
       ],
       "first_seen": "2026-10-18",
       "asked": false
@@ -53356,10 +53409,11 @@
       "journal": "Journal of Open Innovation Technology Market and Complexity",
       "publisher": "Springer Science+Business Media",
       "direction": "三、海洋可视化",
-      "count": 7,
+      "count": 8,
       "examples": [
         "Systemic drivers of declining coconut productivity on peatlands in Indragiri Hilir, Indonesia: A systems thinking approa",
-        "Governance Complexity Index (GCI) Pakistan: Quantifying Organizational Structure Capacity"
+        "Governance Complexity Index (GCI) Pakistan: Quantifying Organizational Structure Capacity",
+        "Cross-country policy learning for electric vehicle adoption: A data-driven open innovation perspective integrating cultu"
       ],
       "first_seen": "2026-10-18",
       "asked": false
@@ -57392,9 +57446,10 @@
       "journal": "Forest Policy and Economics",
       "publisher": "Elsevier BV",
       "direction": "八、海洋数据中心",
-      "count": 2,
+      "count": 3,
       "examples": [
-        "High conservation values forests: Insights from FSC National Risk Assessments on global protection efforts"
+        "High conservation values forests: Insights from FSC National Risk Assessments on global protection efforts",
+        "Designing risk-based forest oversight with open administrative data: An anticipatory prioritization framework"
       ],
       "first_seen": "2026-10-18",
       "asked": false
@@ -59344,11 +59399,12 @@
       "journal": "Journal of University Teaching and Learning Practice",
       "publisher": "University of Wollongong",
       "direction": "一、海洋人工智能",
-      "count": 6,
+      "count": 7,
       "examples": [
         "Weaving a collective future: Insights from Hawaiʻi and Aotearoa on decolonising and indigenising mainstream teacher educ",
         "Enhancing AI Feedback Systems: Lessons Learned from a RAG Implementation Study",
-        "Teaching for Belonging: A Scoping Review of Strategies Used by University Educators to Support Student Belonging"
+        "Teaching for Belonging: A Scoping Review of Strategies Used by University Educators to Support Student Belonging",
+        "Student Insights of Limiting Artificial Intelligence in Graduate Computer Science Courses: Phenomenology Machine Learnin"
       ],
       "first_seen": "2026-10-21",
       "asked": false
@@ -68505,9 +68561,10 @@
       "journal": "Canadian Journal of Statistics",
       "publisher": "Wiley",
       "direction": "六、数据管理与共享",
-      "count": 5,
+      "count": 6,
       "examples": [
-        "The life and work of Ernest Sydney Keeping"
+        "The life and work of Ernest Sydney Keeping",
+        "On the use of artificial intelligence and machine learning for official statistics"
       ],
       "first_seen": "2026-10-25",
       "asked": false
@@ -70664,10 +70721,11 @@
       "journal": "APL Machine Learning",
       "publisher": "American Institute of Physics",
       "direction": "一、海洋人工智能",
-      "count": 10,
+      "count": 11,
       "examples": [
         "Turning time series into algebraic equations: Symbolic machine learning for interpretable modeling of chaotic time serie",
-        "Stochastic engrams for efficient continual learning"
+        "Stochastic engrams for efficient continual learning",
+        "Automated dislocation detection in electron channeling contrast imaging: A comparative study of rule-based, neural netwo"
       ],
       "first_seen": "2026-11-02",
       "asked": false
@@ -71710,12 +71768,15 @@
       "journal": "Computers and artificial intelligence.",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 22,
+      "count": 25,
       "examples": [
         "A Review of Out-of-Distribution Generalization in Text Classification Models",
         "A Review of Retrieval-Augmented Generation: Architectural Evolution, Key Breakthroughs, and Vertical-Domain Practices",
         "A Review of Clustering Algorithms: Evolution, Comparison, and Challenges from Traditional Clustering to Deep Clustering",
-        "Terahertz Integrated Sensing and Communication for Ground-to-UAV Channels: A Survey of Channel Modeling, Waveforms, and "
+        "Terahertz Integrated Sensing and Communication for Ground-to-UAV Channels: A Survey of Channel Modeling, Waveforms, and ",
+        "Research Progress in Deep Learning-Based Pore Defect Detection for Laser Powder Bed Fusion",
+        "Deep Learning for De Novo Peptide Sequencing: Decoding Paradigms, Evidence Utilization, and PTM-Aware Inference",
+        "A Review of Farmland Weed Identification and Crop Disease Monitoring Based on Unmanned Aerial Vehicles and Deep Learning"
       ],
       "first_seen": "2026-11-02",
       "asked": false
@@ -71835,12 +71896,13 @@
       "journal": "APS Open Science",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 14,
+      "count": 15,
       "examples": [
         "Analysis of LIGO glitches using t-SNE during the first part of the fourth LIGO-Virgo-KAGRA observing run",
         "Applications of quantum annealing to magnetic dipole hyperfine structure constants: First results beyond energies for at",
         "Analysis of LIGO glitches during the first part of the fourth LIGO-Virgo-KAGRA observing run",
-        "Dual-porosity impedance-modulated metasilencer"
+        "Dual-porosity impedance-modulated metasilencer",
+        "Data-driven reconstruction of band dispersion and quantum geometry via Koopman dynamic mode decomposition"
       ],
       "first_seen": "2026-11-02",
       "asked": false
@@ -72272,11 +72334,13 @@
       "journal": "Journal of Applied Data Sciences",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 21,
+      "count": 25,
       "examples": [
         "Development of a Spatial-Temporal YOLO-NAS Framework for Real-Time Drowning-Risk Detection in Open-Water Recreational Ar",
         "Digital Transformation and Management Capability in National Defense Posture: The Moderating Role of Defense Industry Se",
-        "Hybrid Digital Twin Framework for Predictive Maintenance and Operational Optimization of Marine Propulsion Systems"
+        "Hybrid Digital Twin Framework for Predictive Maintenance and Operational Optimization of Marine Propulsion Systems",
+        "Digital Twin–Driven AI Framework for Predictive Maintenance of Marine Diesel Engines Using Multi-Sensor IoT Data",
+        "Environmental Knowledge Sharing: Scale Development and Validation in the Context of Organizational Green Transformation"
       ],
       "first_seen": "2026-11-02",
       "asked": false
@@ -73281,9 +73345,10 @@
       "journal": "International Journal of Intelligent Systems and Data Science",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 8,
+      "count": 9,
       "examples": [
-        "Temporal Layering and Rule-Based Matching in Distributed Settlement Ledgers: A Multi-Horizon Reconciliation Architecture"
+        "Temporal Layering and Rule-Based Matching in Distributed Settlement Ledgers: A Multi-Horizon Reconciliation Architecture",
+        "A Learning-Based Approach for Sensor Calibration in SWOT Sea Surface Height Observations"
       ],
       "first_seen": "2026-11-02",
       "asked": false
@@ -75836,7 +75901,7 @@
       "journal": "Journal of Fluids and Structures",
       "publisher": "Elsevier BV",
       "direction": "二、海洋数字孪生",
-      "count": 9,
+      "count": 10,
       "examples": [
         "Numerical investigation of the interaction between underwater shock waves and layered elastic seabeds based on the IPDG ",
         "Inflow turbulence data obtained from computation on appropriate region of urban area under typhoon conditions",
@@ -77091,10 +77156,11 @@
       "journal": "Food Bioscience",
       "publisher": "Elsevier BV",
       "direction": "三、海洋可视化",
-      "count": 6,
+      "count": 7,
       "examples": [
         "Preferential curcumin sequestration by liquid complex coacervation and enhanced intestinal protection",
-        "Antibacterial mechanism of static electric field coupled with pulsed magnetic field against Shewanella algae and its pre"
+        "Antibacterial mechanism of static electric field coupled with pulsed magnetic field against Shewanella algae and its pre",
+        "Spent Coffee Grounds Extract in Gelatin-Based Coating: Effect on Antioxidant Properties and Microbial Quality of Refrige"
       ],
       "first_seen": "2026-11-02",
       "asked": false
@@ -80231,9 +80297,10 @@
       "journal": "Journal of Chinese Governance",
       "publisher": "Taylor & Francis",
       "direction": "六、数据管理与共享",
-      "count": 7,
+      "count": 8,
       "examples": [
-        "Policy adaptation frequency: central interventions and local policy outcomes in China’s governance system"
+        "Policy adaptation frequency: central interventions and local policy outcomes in China’s governance system",
+        "Power of data openness: can open government data empower urban carbon-unlocking efficiency?"
       ],
       "first_seen": "2026-11-02",
       "asked": false
@@ -83201,10 +83268,11 @@
       "journal": "Neural Computing and Applications",
       "publisher": "Springer Science+Business Media",
       "direction": "一、海洋人工智能",
-      "count": 10,
+      "count": 11,
       "examples": [
         "Towards ethically aligned agents with multi-objective reinforcement learning",
-        "Hooded seal optimization algorithm: a new metaheuristic to optimize engineering problem"
+        "Hooded seal optimization algorithm: a new metaheuristic to optimize engineering problem",
+        "Optimized deep learning neural network for detection of oral cancer using meta-heuristic algorithms"
       ],
       "first_seen": "2026-11-04",
       "asked": false
@@ -84367,9 +84435,10 @@
       "journal": "Journal of Hydrodynamics",
       "publisher": "Elsevier BV",
       "direction": "二、海洋数字孪生",
-      "count": 4,
+      "count": 5,
       "examples": [
-        "Investigation on cavitating flow and energy performance of mixed-flow pump with varied tip clearances"
+        "Investigation on cavitating flow and energy performance of mixed-flow pump with varied tip clearances",
+        "Data-driven forecasting of time series in marine hydrodynamics"
       ],
       "first_seen": "2026-11-04",
       "asked": false
@@ -88722,9 +88791,11 @@
       "journal": "Artificial Intelligence in Agriculture",
       "publisher": "Elsevier BV",
       "direction": "一、海洋人工智能",
-      "count": 4,
+      "count": 6,
       "examples": [
-        "A multi-source artificial intelligence framework for understanding climate effects on quality of agricultural products a"
+        "A multi-source artificial intelligence framework for understanding climate effects on quality of agricultural products a",
+        "Evaluating deep and machine learning models for irrigation prescription: Insights from aggregated and non-aggregated dat",
+        "An explainable deep learning approach based on a feature attention mechanism for maintaining SSC model performance in ap"
       ],
       "first_seen": "2026-11-06",
       "asked": false
@@ -92779,9 +92850,10 @@
       "journal": "Behavior Research Methods",
       "publisher": "Springer Science+Business Media",
       "direction": "一、海洋人工智能",
-      "count": 3,
+      "count": 4,
       "examples": [
-        "The developmental English Lexicon Project (d-ELP): Continuous word reading difficulty estimates of the 9,961 most freque"
+        "The developmental English Lexicon Project (d-ELP): Continuous word reading difficulty estimates of the 9,961 most freque",
+        "iTemplate2: An open-source python toolbox for automatic eye-movement analysis of dynamic facial stimuli"
       ],
       "first_seen": "2026-11-09",
       "asked": false
@@ -96467,9 +96539,10 @@
       "journal": "Franklin Open",
       "publisher": "Elsevier BV",
       "direction": "一、海洋人工智能",
-      "count": 2,
+      "count": 3,
       "examples": [
-        "Voiceprint Recognition Algorithm Utilizing Sound Identification Model and Time-Frequency Joint Attention Mechanism"
+        "Voiceprint Recognition Algorithm Utilizing Sound Identification Model and Time-Frequency Joint Attention Mechanism",
+        "User-privacy and data-integrity-aware consensus model for IoT-based pharmaceutical supply chain management"
       ],
       "first_seen": "2026-11-11",
       "asked": false
@@ -98704,10 +98777,11 @@
       "journal": "Machine Learning Engineering",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 3,
+      "count": 4,
       "examples": [
         "Towards Generalisable Virtual Sensing: A Physics-Informed Graph Neural Network Approach On Cantilever Beams",
-        "Towards generalisable virtual sensing: a physics-informed graph neural network approach on cantilever beams"
+        "Towards generalisable virtual sensing: a physics-informed graph neural network approach on cantilever beams",
+        "Policy learning for real-time control of digital twins in additive manufacturing via differentiable predictive control u"
       ],
       "first_seen": "2026-11-14",
       "asked": false
@@ -99460,10 +99534,11 @@
       "journal": "Journal of Cancer Policy",
       "publisher": "Elsevier BV",
       "direction": "一、海洋人工智能",
-      "count": 2,
+      "count": 3,
       "examples": [
         "Common targets, unfunded therapies: regulatory mapping and cost-utility of precision oncology for metastatic colorectal ",
-        "Common targets, unfunded therapies: Regulatory mapping and cost-utility of precision oncology for metastatic colorectal "
+        "Common targets, unfunded therapies: Regulatory mapping and cost-utility of precision oncology for metastatic colorectal ",
+        "Public-data territorial prioritization of oncology access inequity in Colombia"
       ],
       "first_seen": "2026-11-14",
       "asked": false
@@ -101608,9 +101683,10 @@
       "journal": "Advances in Colloid and Interface Science",
       "publisher": "Elsevier BV",
       "direction": "三、海洋可视化",
-      "count": 1,
+      "count": 2,
       "examples": [
-        "Nanobubbles, pristine emulsions, high ionic strength electrokinetics – Paradoxes of Colloid and Interface Science"
+        "Nanobubbles, pristine emulsions, high ionic strength electrokinetics – Paradoxes of Colloid and Interface Science",
+        "The Interface Science Data Repository: A (meta)data framework and platform for FAIR data reporting in experimental fluid"
       ],
       "first_seen": "2026-11-14",
       "asked": false
@@ -103722,9 +103798,10 @@
       "journal": "Future Generation Computer Systems",
       "publisher": "Elsevier BV",
       "direction": "一、海洋人工智能",
-      "count": 2,
+      "count": 3,
       "examples": [
-        "A comparative analysis of hyperdimensional computing and deep learning for network intrusion detection in IoT environmen"
+        "A comparative analysis of hyperdimensional computing and deep learning for network intrusion detection in IoT environmen",
+        "Dynamic attribute-based encryption for secure data sharing in cloud applications"
       ],
       "first_seen": "2026-11-24",
       "asked": false
@@ -110467,9 +110544,10 @@
       "journal": "Talanta Open",
       "publisher": "Elsevier BV",
       "direction": "三、海洋可视化",
-      "count": 1,
+      "count": 2,
       "examples": [
-        "Magnetic bentonite–keratin and bentonite–wool bio-composites as sorbents for magnetic dispersive micro-solid phase extra"
+        "Magnetic bentonite–keratin and bentonite–wool bio-composites as sorbents for magnetic dispersive micro-solid phase extra",
+        "Advances in detection and quality control strategies for mycotoxins in traditional Chinese medicines: Current trends and"
       ],
       "first_seen": "2026-11-24",
       "asked": false
@@ -115290,9 +115368,10 @@
       "journal": "Journal of Cheminformatics",
       "publisher": "BioMed Central",
       "direction": "一、海洋人工智能",
-      "count": 1,
+      "count": 2,
       "examples": [
-        "HS-ChemEco: environmental price prediction via interpretable machine learning models of chemical emissions"
+        "HS-ChemEco: environmental price prediction via interpretable machine learning models of chemical emissions",
+        "SmartReact: an open-source Python package for scalable forward synthesis enumeration built on interpretable SMARTS templ"
       ],
       "first_seen": "2026-11-30",
       "asked": false
@@ -115613,7 +115692,7 @@
       "journal": "Karaelmas Science and Engineering Journal",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 4,
+      "count": 5,
       "examples": [
         "Modelling Forest Aboveground Biomass through Remotely Sensed Data Using the Random Forest Algorithm in the Black Sea Reg",
         "Rutin Tam Kan Sayımı Verilerinde GWO Tabanlı Öznitelik Azaltımının Kararlılığı Ve Sınıflandırma Performansına Etkisi",
@@ -115738,9 +115817,10 @@
       "journal": "All Earth",
       "publisher": "Taylor & Francis",
       "direction": "一、海洋人工智能",
-      "count": 1,
+      "count": 2,
       "examples": [
-        "Impact of time-varying sea surface temperature on high-resolution WRF simulations of Bay of Bengal tropical cyclones"
+        "Impact of time-varying sea surface temperature on high-resolution WRF simulations of Bay of Bengal tropical cyclones",
+        "A multi-modal deep learning approach for sea surface wind speed retrieval from Tianmu-1 GNSS-R data using two-dimensiona"
       ],
       "first_seen": "2026-11-30",
       "asked": false
@@ -115785,10 +115865,11 @@
       "journal": "Molecular Diversity",
       "publisher": "Springer Science+Business Media",
       "direction": "一、海洋人工智能",
-      "count": 2,
+      "count": 3,
       "examples": [
         "An integrative network toxicology and single-cell analysis implicates a potential myeloid-centered plaque remodeling axi",
-        "Design, synthesis and biological evaluation of propionamide‑containing selective EGFR(L858R/T790M/C797S) kinase inhibito"
+        "Design, synthesis and biological evaluation of propionamide‑containing selective EGFR(L858R/T790M/C797S) kinase inhibito",
+        "Integrated machine learning and multiscale simulations identify trends in the antibacterial structure–activity relations"
       ],
       "first_seen": "2026-11-30",
       "asked": false
@@ -116279,10 +116360,11 @@
       "journal": "Journal of Computer Science and Artificial Intelligence",
       "publisher": "",
       "direction": "一、海洋人工智能",
-      "count": 2,
+      "count": 3,
       "examples": [
         "Digital Twin for Industrial Control: High-Fidelity Mapping, Closed-Loop Optimization, and Embodied Intelligence Evolutio",
-        "Study of Hot-Air Drying of Chinese Medicinal Materials Using a Coupled Heat and Moisture Transfer Model"
+        "Study of Hot-Air Drying of Chinese Medicinal Materials Using a Coupled Heat and Moisture Transfer Model",
+        "Time Series Forecasting in Data Science: From Classical Models to Deep Learning"
       ],
       "first_seen": "2026-11-30",
       "asked": false
@@ -116866,9 +116948,10 @@
       "journal": "Journal of Water Resources and Ocean Science",
       "publisher": "Science Publishing Group",
       "direction": "一、海洋人工智能",
-      "count": 1,
+      "count": 2,
       "examples": [
-        "Hydrological Streamflow Modelling Using the SWAT+ Model in the Chari-Logone Catchment, Lake Chad Basin"
+        "Hydrological Streamflow Modelling Using the SWAT+ Model in the Chari-Logone Catchment, Lake Chad Basin",
+        "Fusion of Landsat 5 TM Spectral Data and ALOS PALSAR Topographic Data for Lithological Mapping"
       ],
       "first_seen": "2026-11-30",
       "asked": false
@@ -118774,7 +118857,7 @@
       "journal": "Current The Journal of Marine Education",
       "publisher": "Ubiquity Press",
       "direction": "三、海洋可视化",
-      "count": 4,
+      "count": 5,
       "examples": [
         "Microscopy Is Worth a Thousand Words: A Curriculum on Phytoplankton",
         "Generación SEA: Binational Youth Engagement to Cultivate Sense of Place, Respect Multiple Ways of Knowing, and Develop F",
@@ -120420,10 +120503,12 @@
       "journal": "Biodiversity Information Science and Standards",
       "publisher": "Pensoft Publishers",
       "direction": "四、海洋数据质量",
-      "count": 2,
+      "count": 5,
       "examples": [
         "Challenges and Opportunities for FAIR Marine eDNA Data Publication Workflows",
-        "Assessing Record Quality and Completeness in Geoscience Collections"
+        "Assessing Record Quality and Completeness in Geoscience Collections",
+        "Drawers in the Dark Harbor Data That Could Spark: Finding the Sweet Spot in Collection Digitization and Mobilizing Metad",
+        "FAIR Workflows for an European Biodiversity Data Space"
       ],
       "first_seen": "2026-11-30",
       "asked": false
@@ -120476,7 +120561,7 @@
       "journal": "International Journal of Biology and Life Sciences",
       "publisher": "Darcy & Roy Press Co. Ltd.",
       "direction": "四、海洋数据质量",
-      "count": 1,
+      "count": 2,
       "examples": [
         "Comprehensive Detection of Quality and Safety in Common Commercial Marine Products: Authenticity, Veterinary Drug Residu"
       ],
@@ -122026,11 +122111,12 @@
       "journal": "Plankton and Benthos Research",
       "publisher": "The Plankton Society of Japan/The Japanese Association of Benthology",
       "direction": "七、开放航次与科考",
-      "count": 3,
+      "count": 4,
       "examples": [
         "Genetic population structure and population formation history of the moon jelly Aurelia coerulea in Japanese coastal wat",
         "First record of Paragrubia latipoda Ren, 2001 (Crustacea: Amphipoda: Ampithoidae) from Japan, with a nomenclatural note ",
-        "A new species of Tegano Barnard & Karaman, 1982 (Crustacea: Amphipoda: Melitidae) from Ishigaki Island, Japan, with a re"
+        "A new species of Tegano Barnard & Karaman, 1982 (Crustacea: Amphipoda: Melitidae) from Ishigaki Island, Japan, with a re",
+        "Reproduction and early development of the sea snail &lt;i&gt;Nassarius hypolius&lt;/i&gt;"
       ],
       "first_seen": "2026-11-30",
       "asked": false
@@ -123933,6 +124019,829 @@
         "Aprendizaje colaborativo internacional en línea (coil) entre México y España para enseñanza de neurociencias: Collaborat"
       ],
       "first_seen": "2026-11-30",
+      "asked": false
+    },
+    {
+      "journal": "Active Learning in Higher Education",
+      "publisher": "SAGE Publications",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Generative Artificial Intelligence in Active Learning: An Elaboration Based on Actor-Network Theory"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Artificial Intelligence in Medicine",
+      "publisher": "Elsevier BV",
+      "direction": "一、海洋人工智能",
+      "count": 4,
+      "examples": [
+        "From convolutional neural networks to large foundation models: A systematic review of deep learning for intelligent tong",
+        "Imitation learning-embedded deep reinforcement learning controller designed for MRI-guided transurethral ultrasound abla",
+        "BenSParX: A robust explainable machine learning framework for Parkinson’s disease detection from Bengali conversational ",
+        "Retinal image analysis for clinical translation: From deep learning to foundation models, generalization, and trustworth"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Artificial Intelligence Chemistry",
+      "publisher": "Elsevier BV",
+      "direction": "一、海洋人工智能",
+      "count": 3,
+      "examples": [
+        "Machine learning applied to the prediction of the quality of thermoplastic starch",
+        "Stokes shift prediction for solvated organic chromophores: A machine learning study of generalization and reliability",
+        "Data-driven discovery of water-splitting electrocatalysts: From predictive machine learning to autonomous optimization"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "IAES International Journal of Artificial Intelligence (IJ-AI)",
+      "publisher": "Institute of Advanced Engineering and Science",
+      "direction": "一、海洋人工智能",
+      "count": 3,
+      "examples": [
+        "Average fused machine learning detects software-defined network attacks",
+        "Deep reinforcement learning for task semantic adaptive fault tolerance in fog network",
+        "Generating market performance predictions employing machine and deep learning methods"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Artificial Intelligence in Plant Systems",
+      "publisher": "Elsevier BV",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Toward real-world cost-aware deep learning for cassava disease diagnosis"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Brain Horizons",
+      "publisher": "Elsevier BV",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Artificial intelligence in dizziness and vertigo: A review of machine learning and deep learning applications for multim"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Natural Hazards and Earth System Sciences",
+      "publisher": "Copernicus GmbH",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Deep-learning prediction of high-frequency sea-level oscillations in the Adriatic Sea"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Computers and Education: Artificial Intelligence",
+      "publisher": "Elsevier BV",
+      "direction": "一、海洋人工智能",
+      "count": 3,
+      "examples": [
+        "Fostering machine learning literacy in senior primary education: Evaluating a structured pedagogical course design",
+        "Agentivism: a learning theory for the age of artificial intelligence",
+        "Conversational AI as a catalyst for informal learning: An empirical large-scale study on LLM use in everyday learning"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Journal of Progress in Artificial Intelligence",
+      "publisher": "Ritam Ish Publications",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Machine learning-based inverse design framework for mechanical springs"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Journal of Artificial Intelligence Research",
+      "publisher": "AI Access Foundation",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Navigating the Optimization Gap: Challenges and Improvements in Deep Learning Model Deployment"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "International Journal of Cognitive Informatics and Natural Intelligence",
+      "publisher": "IGI Global Scientific Publishing",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Dynamic Cognitive Trajectory Modeling and Quantitative Evaluation of English Learning Based on Multimodal Deep Learning "
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "International Journal on Artificial Intelligence Tools",
+      "publisher": "World Scientific Pub Co Pte Ltd",
+      "direction": "一、海洋人工智能",
+      "count": 2,
+      "examples": [
+        "Enhancing Deep Neural Network Resilience Through Integrated Reliability-Aware Design and Fault-Aware Training",
+        "Toward Green AI: The Auto-Datavise Framework for Energy-Aware and Interpretable Machine Learning"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "IEEE Transactions on Neural Networks and Learning Systems",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "direction": "一、海洋人工智能",
+      "count": 2,
+      "examples": [
+        "IEEE Computational Intelligence Society Information",
+        "Temporal Mask-Embedding Learning and Query-Refined Head Network for Visual Tracking"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "INTERNATIONAL JOURNAL OF ARTIFICIAL INTELLIGENCE &amp; MACHINE LEARNING",
+      "publisher": "IAEME Publication",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Designing Scalable Inventory Replenishment Architectures Through Distributed Event Processing and Constraint-Aware Prior"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Hospital Pharmacy",
+      "publisher": "SAGE Publications",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Machine-Learning Integrated Explainable Artificial Intelligence and Bayesian Multivariable Prediction Model for Warfarin"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "European Journal of Radiology Artificial Intelligence",
+      "publisher": "Elsevier BV",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Automating the acquisition of CT pulmonary angiograms using deep learning"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "International Journal of Mechatronics, Robotics, and Artificial Intelligence",
+      "publisher": "University of Basrah - College of Engineering",
+      "direction": "一、海洋人工智能",
+      "count": 2,
+      "examples": [
+        "Collaborative Lightweight Deep Learning Optimization for Intrusion Detection in SDN-IoT Networks",
+        "Energy-Aware Load Balancing in Mobile Edge Computing Using Deep Reinforcement Learning for IoT Applications"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Marine Georesources &amp; Geotechnology",
+      "publisher": "Informa UK Limited",
+      "direction": "一、海洋人工智能",
+      "count": 2,
+      "examples": [
+        "Polynomial-based preprocessing of deep-sea optical images for polymetallic nodule characterization in Central Indian Oce",
+        "Submarine pipeline-trench infilling in the Bohai Sea: Physical experiments and numerical modelling"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Asian Journal of Psychiatry",
+      "publisher": "Elsevier BV",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Reconceptualizing psychiatric functional near-infrared spectroscopy: From surface hemodynamics to machine learning-deriv"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Middle Black Sea Journal of Health Science",
+      "publisher": "Ordu University",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Ethical Challenges of Artificial Intelligence in Healthcare: An Interdisciplinary Approach and Future Directions"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "EPH - International Journal of Science and Engineering",
+      "publisher": "EPUB Solutions Private Limited",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "AN EXPLAINABLE ARTIFICIAL INTELLIGENCE FRAMEWORK FOR ENHANCING DECISION MAKING USING MACHINE LEARNING TECHNIQUES"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Black Sea Economic Studies",
+      "publisher": "Publishing House Helvetica (Publications)",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "ІНСТРУМЕНТИ ШТУЧНОГО ІНТЕЛЕКТУ ТА АВТОМАТИЗОВАНІ СУП У ПРОГНОЗУВАННІ ВИТРАТ І ТЕРМІНІВ ІНВЕСТИЦІЙНИХ ПРОЄКТІВ"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Neurourology and Urodynamics",
+      "publisher": "Wiley",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "Letter to the Editor on “Artificial Intelligence‐Based Analysis of Uroflowmetry Patterns in Children: A Machine Learning"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Artificial Intelligence &amp; Robotics Development Journal",
+      "publisher": "The International Applied Computing & Applications Publisher",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "A Hybrid Fuzzy Deep Learning Framework for Arabic Part-of-Speech Tagging Using BiLSTM and AraBERT"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Black Sea Journal of Engineering and Science, 9(2), 692-701, Mar 2026",
+      "publisher": "",
+      "direction": "一、海洋人工智能",
+      "count": 1,
+      "examples": [
+        "A Multi-Criteria Decision Support Framework for Agricultural Fuel Demand Forecasting: Comparative Analysis of Machine Le"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Russian Meteorology and Hydrology",
+      "publisher": "Allerton Press",
+      "direction": "二、海洋数字孪生",
+      "count": 1,
+      "examples": [
+        "Verification of Numerical Forecasts of Sea Ice Thickness for the Caspian Sea and the Sea of Okhotsk in the 2023/2024 Win"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Journal of the Korean Society for Marine Environment &amp; Energy",
+      "publisher": "The Korean Society for Marine Environment and Energy",
+      "direction": "二、海洋数字孪生",
+      "count": 4,
+      "examples": [
+        "Thermal Associations of Bottom Dissolved Oxygen and Vertical Nutrient Structure Across Korean Coastal Waters: A Zone-spe",
+        "Historical Developments in Research on the Nakdong River Estuarine Environment and Water Quality Characteristics in Long",
+        "Evaluation of Environmental Information for Screening Bottom Low-Oxygen Warning Conditions in Korean Coastal Waters: A C",
+        "Prediction of Changes in Fishing Ground Maps for Major Fishery Species in the Coastal Waters of the East and South Seas "
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Journal of Ocean University of China",
+      "publisher": "Springer Science and Business Media LLC",
+      "direction": "四、海洋数据质量",
+      "count": 1,
+      "examples": [
+        "Automated Detection of the Three-Dimensional Kuroshio Structure in the East China Sea"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Academic Radiology",
+      "publisher": "Elsevier BV",
+      "direction": "四、海洋数据质量",
+      "count": 1,
+      "examples": [
+        "Quality Assurance of Automated Hip Migration Percentage Measurements in Children with Cerebral Palsy: A Systematic Compa"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Trends in Food Science &amp; Technology",
+      "publisher": "Elsevier BV",
+      "direction": "四、海洋数据质量",
+      "count": 1,
+      "examples": [
+        "Autolysis and quality deterioration of sea cucumber body wall: Mechanisms, control strategies, and future perspectives"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Annals of Oncology",
+      "publisher": "Elsevier BV",
+      "direction": "四、海洋数据质量",
+      "count": 2,
+      "examples": [
+        "159eP Automated RECIST 1.1 quality assessment in oncology trials: A proof-of-concept framework for discrepancy detection",
+        "163eP BloodPAC portal: An AI-powered repository for publications and associated data to track standardization impact in "
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Korean Journal of Nuclear Medicine Technology",
+      "publisher": "Docuhut Publishing",
+      "direction": "四、海洋数据质量",
+      "count": 1,
+      "examples": [
+        "Quality Assurance Evaluation of Integrated Quality Control Radiation Source Usage in PET-CT with Different Axial Field o"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Fertility and Sterility",
+      "publisher": "Elsevier BV",
+      "direction": "四、海洋数据质量",
+      "count": 1,
+      "examples": [
+        "RAPID AUTOMATED DETECTION OF ANEUPLOIDY WITH INTEGRATED SINGLE NUCLEOTIDE POLYMORPHISM (SNP)-BASED QUALITY CONTROL USING"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "International Journal of Medical Informatics",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "FAIR data sharing, but what about the RREST? Towards the FAIRRREST Principles in health data sharing"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Journal of Data and Information Science",
+      "publisher": "Walter de Gruyter GmbH",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Shell Records and the Limits of Metadata: Measuring Registered Versus Accessible Research Data in Australian Universitie"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Government Information Quarterly",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 2,
+      "examples": [
+        "Mandating business-to-government data sharing for public interest: Coalitions and their policy beliefs in the shaping of",
+        "Do data-driven decision-making factors enhance policy capacity? Examining the moderating role of data utilization capabi"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Health Policy",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 3,
+      "examples": [
+        "Ethical and legal challenges of cross-border health data sharing in Europe: A normative policy analysis of ICUData4EU",
+        "Facing the European Health Data Space challenge: A virtual data-based access model launched in 2025 in the Czech Republi",
+        "The 2025 European health data space regulation: implementation challenges in harmonising opt-out rules for reusing healt"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "International Journal of Population Data Science",
+      "publisher": "Swansea University",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Harnessing Administrative Data for Poverty Research in Northern Ireland: A Purposive Mapping Exercise to Showcase Potent"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Accountability in Research",
+      "publisher": "Informa UK Limited",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Availability of clinical trial individual patient data in the BMJ before and after adoption of a stringent data-sharing "
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Statistical Learning and Data Science",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Distribution-free fair federated learning with small samples"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Open Science and Innovation",
+      "publisher": "The State Scientific and Technical Library of Ukraine (SSTL of Ukraine)",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "ПРИНЦИПИ FAIR ТА УПРАВЛІННЯ ДОСЛІДНИЦЬКИМИ ДАНИМИ У БІОМЕДИЧНИХ ДОСЛІДЖЕННЯХ: КОНЦЕПТУАЛЬНА МОДЕЛЬ РОЗВИТКУ ВІДКРИТОЇ НА"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Journal of Environmental Policy &amp; Planning",
+      "publisher": "Informa UK Limited",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "The ecosystem-based approach in Finnish marine planning in the territorial sea"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "NeuroImage: Reports",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Democratizing data sharing and processing of routine MRI data acquired for neuroimaging research"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Computers and Education Open",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Rethinking data privacy for AI Adoption in African Higher Education: A meta-synthesis of stakeholder perceptions and pol"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Cureus Journal of Business and Economics",
+      "publisher": "Springer Science and Business Media LLC",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "&lt;p&gt;From Screen Scraping Towards Consumer-Driven Banking: Policy Reframing and the Institutionalisation of Financia"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "European Journal of General Practice",
+      "publisher": "Informa UK Limited",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "The European Health Data Space: From data sharing to better primary care"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Economic Analysis and Policy",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 5,
+      "examples": [
+        "The micro-level practice of digital socialism: Does open government data empower corporate tertiary distribution?",
+        "Towards sustainability: The green effects of data elements—evidence from a quasi-natural experiment on public data acces",
+        "Market-based allocation of data elements and urban economic resilience: Evidence from data trading platforms",
+        "Place-based big data policies and firm productivity: A design-sensitivity reassessment of China’s National Big Data Comp",
+        "Data assetization, resource allocation optimization, and enterprise total factor productivity"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Big Data Mining and Analytics",
+      "publisher": "Tsinghua University Press",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "LogoML: An Open Machine Learning Library for Distributed Big Data Analytics"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Journal of Information Security and Applications",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "A TEE-based multi-data-owner collaborative attribute revocation scheme for secure medical data sharing"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Open Conference Proceedings",
+      "publisher": "TIB Open Publishing",
+      "direction": "六、数据管理与共享",
+      "count": 4,
+      "examples": [
+        "Best Practices for Publishing Tabular Open Government Data: A Systematic Review Protocol",
+        "Publication Practices Across Open Government Data Formats: A Review Protocol for Research Reuse",
+        "From CSV to Knowledge Graph: The SODPUB Architecture for Reproducible Semantic Open Data Publishing",
+        "Ontology-Driven Data Curation and Dynamic Knowledge Graphs for Hydrogen Technology Research"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Journal of Global Research in Multidisciplinary Studies(JGRMS)",
+      "publisher": "Novaris Press",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "A Review of Metadata-Driven Data Engineering for Enterprise Mergers and Acquisitions"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Animal - Open Space",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 4,
+      "examples": [
+        "Data paper: Experimental data from a controlled feeding trial evaluating methane reduction and performance enhancement i",
+        "Data paper: Early and late immunocastrated and entire male pigs’ data from production, carcass and meat quality, includi",
+        "Data paper: Milk production, body weight and body condition score during lactation in dairy goats: time-series data and ",
+        "Data paper: Variability of milk fatty acid profiles across controlled dairy cow trials"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Data in Brief",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Dietary identity and the neural categorization of food images: an open EEG dataset with Food-pics stimuli"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "INFORMS Journal on Computing",
+      "publisher": "Institute for Operations Research and the Management Sciences (INFORMS)",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Code and Data Repository for Enhancing Understanding of Doctor-Patient Relationships through Knowledge Sharing in Online"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "BJA Open",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Anaesthetic vapour consumption analytics: data to drive improved environmental sustainability"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Data and Information Management",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Leveraging fine-tuned large language models to identify corporate policy-attention themes"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Research Papers in Education",
+      "publisher": "Informa UK Limited",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Pulling the right lever: school attainment, open data analytics and local education policy in England"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "IEEE Transactions on Big Data",
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Progressive Optimization Network for Open Vocabulary Point-Supervised Temporal Action Localization"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "European Journal of Forest Engineering",
+      "publisher": "European Journal of Forest Engineering",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Data Quality Comparison of Road Datasets (Open Data on Turkey vs OSM) with QGIS Plug-in Compare_roads"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Dialogue – Science, Scientists, and Society",
+      "publisher": "Indian Academy of Sciences",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "From Citizen Data to Policy: Exploring the Pathways Through Which Citizen Science Can Inform Policy"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Information Economics and Policy",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Consumer choice, platform access, and data protection"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Maritime Law Review",
+      "publisher": "Korean Institute of Maritime Law",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Marine Insurance for Northern Sea Route Vessels: Challenges and Policy Improvements amid Physical and Geopolitical Sanct"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Healthcare Analytics",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "An analytical approach to privacy and performance trade-offs in healthcare data sharing"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Vjesnik bibliotekara Hrvatske",
+      "publisher": "Croatian Library Association",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "Research data management in Social Sciences and Humanities across two open science policy contexts"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Journal of Open Psychology Data",
+      "publisher": "Ubiquity Press, Ltd.",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "IQB Trends in Student Achievement 2021: Large-Scale Primary School Data for Educational and Psychological Research Colle"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Journal of Biomedical Informatics",
+      "publisher": "Elsevier BV",
+      "direction": "六、数据管理与共享",
+      "count": 1,
+      "examples": [
+        "De-identification of health data for open sharing: A scoping review"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Journal of Geophysical Research: Atmospheres",
+      "publisher": "American Geophysical Union (AGU)",
+      "direction": "七、开放航次与科考",
+      "count": 1,
+      "examples": [
+        "Regional September Sea Ice Growth Associated With the Post‐2007 Slowdown in Arctic Sea Ice Decline"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "JFMR-Journal of Fisheries and Marine Research",
+      "publisher": "Brawijaya University",
+      "direction": "七、开放航次与科考",
+      "count": 2,
+      "examples": [
+        "ASSESSMENT OF SEAGRASS MEADOW CONDITION IN THE BANDA SEA  MARINE PROTECTED AREA",
+        "THERMOCLINE CHARACTERISTICS AND TEMPERATURE–SALINITY  STRUCTURE IN THE BANDA SEA DURING THE SECOND TRANSITIONAL  SEASON "
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Biological Trace Element Research",
+      "publisher": "Springer Science and Business Media LLC",
+      "direction": "七、开放航次与科考",
+      "count": 1,
+      "examples": [
+        "Comparative Content of Various Elements in Seawater, Sea Cucumbers Paracaudina Chilensis and Eupentacta Fraudatrix, and "
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Journal of the Korean Society of Manufacturing Process Engineers",
+      "publisher": "The Korean Society of Manufacturing Process Engineers",
+      "direction": "七、开放航次与科考",
+      "count": 1,
+      "examples": [
+        "Analysis and Verification of Sealing Behavior of FKM O-Rings for Marine Exhaust Valve Proximity Sensors under Harsh Envi"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "Crustacean Research",
+      "publisher": "Carcinological Society of Japan",
+      "direction": "七、开放航次与科考",
+      "count": 1,
+      "examples": [
+        "A new antennal organ in &lt;i&gt;Ischiomysis diademaphila&lt;/i&gt; sp. nov. (Crustacea, Mysida) associated with &lt;i&g"
+      ],
+      "first_seen": "2026-12-06",
+      "asked": false
+    },
+    {
+      "journal": "31st International Maritime Lecturers Association Conference (IMLA31), Oct 2026, Le Havre, France",
+      "publisher": "",
+      "direction": "九、工具与代码资源",
+      "count": 1,
+      "examples": [
+        "Challenges in Maritime Education with Emerging Technologies: An Overview Through Maritime Firefighting"
+      ],
+      "first_seen": "2026-12-06",
       "asked": false
     }
   ]
