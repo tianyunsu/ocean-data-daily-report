@@ -167,3 +167,10 @@
 - **P2-1 第二步**：16 个抓取页（6.37 MB）已 `git mv` 到 `legacy/root-pages/`，全部 R（rename、内容零改动、可回退）；前置核查全仓 0 处引用；`legacy/README.md` 补归档说明。根目录 HTML 只剩 5 页。验证：18 单测 OK / 门禁 OK / build_site root=9 且 `_site` 未混入 / 五审通过。
 - **飞书 App Secret 轮换 SOP**（须苏老师后台操作）：open.feishu.cn → 开发者后台 → 应用 →「凭证与基础信息」→「重置 App Secret」→ 新值只显示一次立即存密码管理器；旧值即时失效，正是本次目的；查审计日志、排查其他机器残留旧值；若永不恢复发布可直接停用应用更彻底。恢复发布前置＝显式指令 + `OCEAN_CHANNELS=on` + 新凭证 + 已完成轮换。轮换不消除 git 历史中的明文记录。
 
+## 2026-12-06 · P2 收尾提交与推送阻断（同摘要再追加）
+- 提交前全量验证：18 单测 OK / 凭证门禁 OK / 五审通过（35 条、期刊 51.4%、三路去重 0）/ build_site root=9 且 VERIFY OK / skill 双副本一致 / `tmp/move_root_pages.py` 被 `tmp/` 忽略未入库。
+- `daily.py finish` 生成**本地提交 `2743f74`**（21 文件，16 个 100% rename + legacy/README + 记忆/摘要）。
+- **推送阻断**：`push_verify.py` 三次推送 + 三次延迟复核均 `ahead`，远端仍 `7a8eb8a`；github.com 代理 CONNECT 502 / 直连 443 超时 / HTTP2 与 HTTP1.1 均 502，而 api.github.com 与 Pages 均 200 ⇒ 与 11-30 同型真实失败，非回读滞后。
+- 处置：保住本地提交、不重复补推、不改写历史；恢复后 `py -3 tools/push_verify.py --date 2026-12-06` 一次补推即可。**其他机器执行前先 git pull**。
+- 三问结论不变：周巡检暂不 ACTIVE、16 页归档完成、Secret 轮换须苏老师后台操作。
+
