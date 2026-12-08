@@ -7,10 +7,14 @@ screen.py — L1 文献池：去重 + 期刊分级 + 相关度打分（海洋AI�
       data/pool_index.json（前沿看板数据源，体积受控）
       data/pending_journals.txt（待确认期刊清单，问答式校准用）
 
-打分口径：期刊等级权重（S 6 / A 5 / B 4 / C 3 / P 2.5 / D 1 / ? 0）× 100
-          + 相关度（方向关键词命中）× 8
+打分口径：期刊等级权重（S 6 / A 5 / B 4 / C 3 / P 2.5 / D 1 / ? 0）× 工作相关性系数（0.5–1.5）
+          × 100 + 相关度（方向关键词命中）× 8
           + 时效（≤14 天，越新越高，近 7 天加权）
           + 被引（log 缩放，新刊多为 0）
+工作相关性系数（2026-12-08 苏老师拍板）：按标题+摘要命中七个数据中心工作领域
+（数据重建、质量控制、产品制作、汇交审查、共享航次与地质样品、数据服务与分发、
+标准规范制定）的个数打分，0 个→0.5、1 个→1.0、2 个→1.25、≥3 个→1.5；
+定义见 tier_engine.work_relevance_coeff()。系数只作用于期刊等级权重部分。
 预警刊（D）强制置底并保留标注，不删除——供人工取舍。
 
 用法：
@@ -138,9 +142,9 @@ def history_ids():
     return dois, arx
 
 
-def score(rec, tier, rel, days_ago):
+def score(rec, tier, rel, days_ago, coeff=1.0):
     tw = tier_engine.load_registry()["policy"]["weights"].get(tier, 0)
-    s = tw * 100 + rel * 8
+    s = tw * 100 * coeff + rel * 8
     if 0 <= days_ago <= 14:
         s += (14 - days_ago) * 2
         if days_ago <= 7:
@@ -303,7 +307,8 @@ def main():
 
         wd = abs((day - datetime.date.fromisoformat(r["date"])).days) if r.get("date") else 99
         is_new = not (doi in hist_doi or (r.get("arxiv_id") and r["arxiv_id"] in hist_arx))
-        s = score(r, tier, hit_n, wd)
+        wcoeff, wareas, wnote = tier_engine.work_relevance_coeff(title, r.get("abstract") or "")
+        s = score(r, tier, hit_n, wd, wcoeff)
         ocean_fit, fit_delta, fit_note = domain_fit(title_l, abs_l)
         s += fit_delta
         if fit_note:
@@ -313,6 +318,7 @@ def main():
             "direction_id": hit_dir, "direction": DIR_TITLE.get(hit_dir, ""),
             "rel": hit_n, "score": round(s, 2), "days_ago": wd, "ocean_in_title": ocean_in_title,
             "ocean_fit": ocean_fit, "is_new": is_new, "fp": fp,
+            "work_coeff": wcoeff, "work_areas": wareas, "work_note": wnote,
         })
         rows.append(r)
 
@@ -353,6 +359,7 @@ def main():
             "p": r.get("publisher", ""), "tier": r["tier"], "dir": did, "d": r.get("date", ""),
             "doi": r.get("doi", ""), "url": r.get("url", ""), "score": r["score"],
             "rel": r["rel"], "cited": r.get("cited_by") or 0, "oa": r.get("oa", ""),
+            "wc": r.get("work_coeff", 1.0), "wa": r.get("work_areas", []),
             "flags": r["flags"], "new": r["is_new"], "pre": 1 if r.get("preprint_journal") else 0,
             "fit": r.get("ocean_fit", ""),
             "inst": "、".join((r.get("institutions") or [])[:2]),

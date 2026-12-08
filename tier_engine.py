@@ -24,6 +24,21 @@ tier_engine.py — 期刊分级引擎（海洋AI研究日报专用）
   py -3 tier_engine.py "Ocean Engineering" --publisher Elsevier
   py -3 tier_engine.py --pending          # 查看待确认期刊清单（问答式校准用）
   py -3 tier_engine.py --stats            # 查看登记表统计
+
+阈值唯一来源（2026-12-08 统一）：自动评级阈值以本文件 auto_tier() 代码为准，
+data/journal_tiers.json 的 policy.auto_rating_rule 仅作说明；改阈值只改 auto_tier() 一处，
+改完同步改文档。两处写的一旦不一致，以代码为准。
+
+待确认清单策略（2026-12-08 苏老师拍板）：pending 清单是广度扫描撒网带入的候选刊登记处，
+不是人工校准任务清单；人工校准只做两类——(a) 在日报广度扫描选中条目里出现过的刊，
+(b) 苏老师点名要的刊；其余一律用自动评级 +「待校准」标注兜底，不列入人工校准计划。
+pending 清单本身不删除，供审计与复核。
+
+工作相关性系数（2026-12-08 苏老师拍板）：选刊分数 = 期刊等级权重 × 工作相关性系数；
+系数由 work_relevance_coeff() 按论文与苏老师七个数据中心工作领域
+（数据重建、质量控制、产品制作、汇交审查、共享航次与地质样品、数据服务与分发、
+标准规范制定）的贴合度打分：命中 0 个领域 0.5、1 个 1.0、2 个 1.25、≥3 个 1.5。
+系数只放大/缩小期刊等级权重部分，不改变时效与被引加分；D 级仍强制置底（≤60 分）。
 """
 import json
 import re
@@ -105,6 +120,65 @@ def load_registry(path=None):
         p = Path(path) if path else REGISTRY
         _cache = json.loads(p.read_text(encoding="utf-8"))
     return _cache
+
+
+# 七个数据中心工作领域关键词（2026-12-08 苏老师拍板：选刊分数 = 期刊等级权重 × 工作相关性系数）。
+# 命中判定：标题或摘要出现任一关键词即算命中该领域（英文词边界匹配，中文子串匹配）。
+WORK_AREA_TERMS = {
+    "数据重建": ["reconstruction", "data assimilation", "reanalysis", "gap filling",
+               "interpolation", "downscaling", "bias correction", "data fusion",
+               "regridding", "blending", "merging", "hindcast", "数据重建", "数据同化", "再分析"],
+    "质量控制": ["quality control", "quality assurance", "qc", "anomaly detection",
+               "outlier detection", "uncertainty quantification", "validation",
+               "calibration", "intercomparison", "data integrity", "error detection",
+               "质量控制", "异常检测", "不确定性量化"],
+    "产品制作": ["operational product", "data product", "gridded product",
+               "product generation", "forecast product", "ocean forecast",
+               "nowcast", "climatology product", "产品制作", "业务化产品"],
+    "汇交审查": ["data submission", "data review", "data audit", "metadata standard",
+               "data policy", "data sharing", "open data", "fair", "data management",
+               "interoperability", "data governance", "汇交", "提交审查", "数据共享"],
+    "共享航次与地质样品": ["cruise", "expedition", "research vessel", "geological sample",
+               "sediment core", "seafloor sample", "shared cruise", "shipboard",
+               "glider", "mooring", "float", "survey", "共享航次", "地质样品", "科考"],
+    "数据服务与分发": ["data service", "data portal", "data centre", "data center",
+               "archive", "repository", "catalogue", "catalog", "data distribution",
+               "data access", "data infrastructure", "数据服务", "数据分发", "数据中心"],
+    "标准规范制定": ["standard", "specification", "protocol", "best practice",
+               "guideline", "iso", "data standard", "quality standard",
+               "standardisation", "standardization", "标准规范", "规范制定"],
+}
+
+
+def work_relevance_coeff(title="", abstract=""):
+    """
+    工作相关性系数（2026-12-08 苏老师拍板）。
+
+    按标题+摘要命中七个数据中心工作领域的个数打分：
+      命中 0 个领域 → 0.5（与数据中心工作基本无关，期刊等级权重减半）
+      命中 1 个领域 → 1.0（中性，不放大也不缩小）
+      命中 2 个领域 → 1.25
+      命中 ≥3 个领域 → 1.5（与多项工作直接相关，期刊等级权重放大 1.5 倍）
+
+    返回 (coeff, areas, note)：系数、命中领域列表、说明。
+    系数只作用于期刊等级权重部分（screen.py 的 score()），时效与被引加分不受影响。
+    """
+    blob = ((title or "") + " " + (abstract or "")).lower()
+    areas = []
+    for area, terms in WORK_AREA_TERMS.items():
+        for t in terms:
+            tl = t.lower()
+            # 中文词无词边界概念，用子串匹配；英文词用词边界匹配，避免 "qc" 误命中单词内部
+            hit = (tl in blob) if re.search(r"[\u4e00-\u9fff]", tl) else \
+                bool(re.search(r"\b" + re.escape(tl) + r"\b", blob))
+            if hit:
+                areas.append(area)
+                break
+    n = len(areas)
+    coeff = 0.5 if n == 0 else (1.0 if n == 1 else (1.25 if n == 2 else 1.5))
+    note = (f"工作相关性系数 {coeff}（命中 {n} 个领域：{'、'.join(areas) if areas else '无'}；"
+            f"0 个→0.5、1 个→1.0、2 个→1.25、≥3 个→1.5）")
+    return coeff, areas, note
 
 
 def save_registry(reg=None, path=None):

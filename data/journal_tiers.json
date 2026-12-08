@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-09-20",
+  "updated": "2026-12-08",
   "policy": {
     "principle": "以期刊质量作为最高优先级；等级参考学会/高校/科研机构期刊目录 + 影响因子；预警期刊降为最低等级并强制标注，供人工取舍。",
     "user_rules": [
@@ -29,8 +29,10 @@
       "?": 0
     },
     "warning_list_rule": "中科院《国际期刊预警名单》官方说明：不应把多年累积列表合并使用；期刊整改后被移出即不再是预警期刊。本表只按【最新一期】判定，历史名单仅存档。",
-    "auto_rating_rule": "A：h≥90 且 两年均被引≥2.5（或 h≥200）；B：h≥35 且 两年均被引≥1.2（或 h≥90 / 两年均被引≥4.0）；C：h≥8 或 两年均被引≥0.5；低于此线仍归 C 并标注「指标偏低」。巨型刊防误判：年发文 >2500 篇的未登记期刊自动降一级并标注。",
-    "preprint_rule": "预印本升级判定顺序：① 同 DOI 的期刊记录 → ② 同标题（归一化指纹）的期刊记录 → ③ arXiv journal_ref 解析出刊名。命中即按该刊等级排序，并保留「预印本」标注；均未命中则归 P。目的：预印本是最快的时效渠道，不应因其形态而被降级。"
+    "auto_rating_rule": "阈值以 tier_engine.py 的 auto_tier 为准，本文档仅作说明；改阈值只改代码一处。A：h≥120，或 h≥70 且两年均被引≥3.0；B：h≥50，或 h≥30 且两年均被引≥2.0，或两年均被引≥4.0；C：h≥8 或两年均被引≥0.5；低于 C 线仍归 C 并标注「指标偏低，建议复核」。巨型刊防误判：年发文 >2500 篇且篇均被引偏低（两年均被引 <8.0）的未登记期刊自动降一级并标注。（2026-12-08 修正：此前本文档写的 A h≥90 且 c≥2.5 / B h≥35 且 c≥1.2 与代码不一致，以代码为准。）",
+    "preprint_rule": "预印本升级判定顺序：① 同 DOI 的期刊记录 → ② 同标题（归一化指纹）的期刊记录 → ③ arXiv journal_ref 解析出刊名。命中即按该刊等级排序，并保留「预印本」标注；均未命中则归 P。目的：预印本是最快的时效渠道，不应因其形态而被降级。",
+    "threshold_source": "阈值以 tier_engine.py auto_tier() 代码为准，本文档仅作说明；改阈值只改代码一处，改完同步改文档。两处不一致时以代码为准。（2026-12-08 统一）",
+    "pending_policy": "待确认清单（pending）是广度扫描撒网带入的候选刊登记处，不是人工校准任务清单。人工校准只做两类：(a) 在日报广度扫描选中条目里出现过的刊；(b) 苏老师点名要的刊。其余一律用自动评级 +「待校准」标注兜底，不列入人工校准计划。清单本身不删除，供审计与复核。（2026-12-08 苏老师拍板）"
   },
   "tier_labels": {
     "S": "顶刊（Nature/Science/PNAS 正刊及顶级子刊）",
@@ -105,9 +107,9 @@
       "publisher": "Springer Nature"
     },
     "scientific reports": {
-      "tier": "A",
+      "tier": "B",
       "publisher": "Springer Nature",
-      "note": "苏老师 2026-09-20 确认：维持 A"
+      "note": "2026-12-08 由 A 降为 B：巨型综合 OA 刊（年发文数万篇），审稿标准为技术正确性而非重要性，篇均被引明显低于同 h-index 专科刊，触发巨型刊防误判规则；曾为 A 级（苏老师 2026-09-20 确认维持 A）。"
     },
     "scientific data": {
       "tier": "A",
@@ -585,6 +587,118 @@
       "tier": "D",
       "publisher": "Taylor & Francis",
       "note": "EI 2023 停止收录（Final Coverage 2023 Vol.33）"
+    },
+    "water resources research": {
+      "tier": "A",
+      "aliases": [
+        "wrr"
+      ],
+      "publisher": "AGU",
+      "note": "AGU 旗舰（水文）；待确认清单 97 次命中，2026-12-08 补登记"
+    },
+    "journal of geophysical research atmospheres": {
+      "tier": "A",
+      "aliases": [
+        "jgr atmospheres"
+      ],
+      "publisher": "AGU",
+      "note": "AGU 旗舰；2026-12-08 补登记"
+    },
+    "journal of geophysical research solid earth": {
+      "tier": "A",
+      "aliases": [
+        "jgr solid earth"
+      ],
+      "publisher": "AGU",
+      "note": "AGU 旗舰；2026-12-08 补登记"
+    },
+    "reviews of geophysics": {
+      "tier": "A",
+      "aliases": [
+        "rog"
+      ],
+      "publisher": "AGU",
+      "note": "AGU 综述旗舰；待确认清单 6 次命中，2026-12-08 补登记"
+    },
+    "deep sea research part ii topical studies in oceanography": {
+      "tier": "A",
+      "aliases": [
+        "dsr ii",
+        "deep sea research ii"
+      ],
+      "publisher": "Elsevier",
+      "note": "与已登记 A 级 Part I 同级；2026-12-08 补登记"
+    },
+    "journal of the atmospheric sciences": {
+      "tier": "A",
+      "aliases": [
+        "jas"
+      ],
+      "publisher": "AMS",
+      "note": "AMS 旗舰；待确认清单 10 次命中，2026-12-08 补登记"
+    },
+    "monthly weather review": {
+      "tier": "A",
+      "aliases": [
+        "mwr"
+      ],
+      "publisher": "AMS",
+      "note": "AMS 旗舰；2026-12-08 补登记"
+    },
+    "bulletin of the american meteorological society": {
+      "tier": "A",
+      "aliases": [
+        "bams"
+      ],
+      "publisher": "AMS",
+      "note": "AMS 旗舰（综述/会刊）；待确认清单 16 次命中，2026-12-08 补登记"
+    },
+    "atmospheric chemistry and physics": {
+      "tier": "A",
+      "aliases": [
+        "acp"
+      ],
+      "publisher": "EGU/Copernicus",
+      "note": "EGU 旗舰；2026-12-08 补登记"
+    },
+    "hydrology and earth system sciences": {
+      "tier": "A",
+      "aliases": [
+        "hess"
+      ],
+      "publisher": "EGU/Copernicus",
+      "note": "EGU 旗舰；2026-12-08 补登记"
+    },
+    "earth system dynamics": {
+      "tier": "A",
+      "aliases": [
+        "esd"
+      ],
+      "publisher": "EGU/Copernicus",
+      "note": "EGU 旗舰；待确认清单 61 次命中，2026-12-08 补登记"
+    },
+    "geochemistry geophysics geosystems": {
+      "tier": "A",
+      "aliases": [
+        "g-cubed",
+        "g3"
+      ],
+      "publisher": "AGU",
+      "note": "AGU 旗舰；待确认清单 37 次命中，2026-12-08 补登记"
+    },
+    "tectonics": {
+      "tier": "A",
+      "aliases": [],
+      "publisher": "AGU",
+      "note": "AGU 旗舰；待确认清单 18 次命中，2026-12-08 补登记"
+    },
+    "journal of atmospheric and oceanic technology": {
+      "tier": "A",
+      "aliases": [
+        "jtech"
+      ],
+      "publisher": "American Meteorological Society",
+      "note": "AMS 技术方法刊；2026-12-08 补登记"
     }
   },
   "publisher_rules": {
