@@ -189,3 +189,11 @@
 - 阶段一：IEEE Crossref 通道命中 50 条，顶会候选 12 条（NeurIPS 2026 开幕周）。
 - OpenAlex 无 key 共享预算耗尽（429），以 Crossref + arXiv 官方 API 补充采集补齐 L0 池（550 条→L1 85 条）。
 - 推送 SHA 与站点复核见 `.workbuddy/memory/2026-12-06.md` 运行日志末尾追加行。
+
+
+## 2026-12-10 日报运行（Muse 按需运行）
+- 触发：苏老师指令出 2026-12-10 期（窗口 11-26~12-10）；共 37 条（5/4/4/4/4/4/4/4/4），期刊/会议 30 条 81.1%，arXiv 2 条 5.4%，D 级 1 条（JMSE，标题已标注原因）；周四、距上期 4 天，不生成 weekly。
+- 阶段一：IEEE Crossref created 通道命中 48 条，最终收录 IEEE 9 条；会议论文 0 条（NeurIPS 2026 新海洋论文无 14 天内可核验首发者）。
+- 阶段二：OpenAlex 无 key 共享预算耗尽全程 429，harvest 0 行；改用 Crossref（366+107 候选）+ 单 DOI 核验补救；Elsevier 刊须用 created 而非 published 定首发日。
+- 五审初审查出两条真重复（SST-STCM 与放射性碳数据集均为 11-30 期已收）与 CMEMS 常驻 URL 复用，分别替换为 BRU-ConvLSTM、JGR 西北地中海浮游植物群落变化、EDITO 技术更新后五审全部通过；回归测试 23 项全绿；飞书通道 DISABLED（全局暂停，正常）。
+- 推送 SHA 与站点复核见 `.workbuddy/memory/2026-12-10.md` 运行日志末尾追加行。
