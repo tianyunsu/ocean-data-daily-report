@@ -74,11 +74,12 @@ agent_created: true
 
 ⚠️ **跨机器铁律**（多台电脑执行时必须遵守）：记忆随 git 仓库同步，skill 随 `sync_skills.py` 同步。
 
-1. **阶段零（执行前置）**：若当前不是主力机，或距上次执行可能有其他机器提交过，先执行 `git pull origin main`，再执行 `python sync_skills.py install`。**未拉取最新记忆就开始检索 = 去重基准过期 = 必然重复收录**。
+1. **阶段零（执行前置，每次必做）**：① 若 `git config --global core.hooksPath` 的输出包含 `.repo-guard/hooks`，先在仓库根目录运行 `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.repo-guard\repo-guard.ps1" -Mode preflight -Repos (Get-Location).Path -Pipeline`。出现 `[FAIL]` 就停下报告 TY；出现同日 `[WARN]`，按 `%USERPROFILE%\.repo-guard\注意事项.md` 第六节处理。② 再运行 `git pull origin main` 和 `py -3 sync_skills.py install`。③ 没有装守卫的情况（包括云端环境）跳过 ①，直接执行 ②；云端助理提交时，末尾要写 `Machine: cloud-assistant`。**未拉取最新记忆就开始检索 = 去重基准过期 = 必然重复收录**。
 2. **阶段六收尾**：记忆写入后必须 `git push origin main`，否则另一台机器下次执行会漏掉本期条目。
 3. **禁止两台机器同一天并行执行**，会造成 git 冲突与内容重复。
 4. skill 若在非主力机上被修改，需 `python sync_skills.py collect` 回收进仓库后 push，否则改动丢失。
 5. 新机器完整配置步骤见仓库根目录 `SETUP_NEW_MACHINE.md`。
+6. **跨午夜重检**：若流水线运行跨过午夜，在阶段六 `finish` 之前重新跑一次第 ① 步的开工自检（守卫只认当天的自检记录）。
 
 ## 工作流总览
 
@@ -94,7 +95,7 @@ agent_created: true
 
 | 阶段 | 统一入口 | 说明 |
 |---|---|---|
-| 阶段零 | `git pull origin main` + `py -3 sync_skills.py install` | 拉最新记忆与 skill；未拉取即检索 = 去重基准过期 |
+| 阶段零 | 先自检（若 `git config --global core.hooksPath` 含 `.repo-guard/hooks`）：`powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.repo-guard\repo-guard.ps1" -Mode preflight -Repos (Get-Location).Path -Pipeline`，再 `git pull origin main` + `py -3 sync_skills.py install` | 未装守卫（含云端环境）跳过自检直接 pull/install；未拉取即检索 = 去重基准过期 |
 | 阶段一/二 | `py -3 harvest.py --date YYYY-MM-DD --days 14`、`py -3 screen.py`、`py -3 stage1_ieee_crossref.py --start … --end …` | 检索与池采集逻辑不变，IEEE 必走 Crossref created 通道 |
 | 阶段三 | `py -3 tools/daily.py build --date …` → `render --date …` | 数据源统一为 `data/sections/YYYY-MM-DD.json`；`build` 用 AST 定位 `SECTIONS` 赋值区间注入 `feishu_write_doc.py`，禁用跨节正则 |
 | 阶段四 | `py -3 tools/daily.py publish --date …`、`py -3 tools/notify.py --date …`（仅留痕） | `publish` 幂等（重跑不重复插卡，无需 `git checkout` 回滚）；**飞书发布 2026-12-06 起暂停**，`notify.py` 默认 off 输出 `DISABLED`，不得执行飞书/邮件脚本 |
