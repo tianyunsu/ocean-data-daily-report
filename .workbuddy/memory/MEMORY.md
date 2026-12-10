@@ -30,7 +30,7 @@
 - `ocean-daily-report` skill 是**唯一权威源**，prompt 纯委托；流程调整先改 skill（双副本 `sync_skills.py install/status` 对齐）
 - 每期产出：`daily_reports/海洋AI简报_YYYY-MM-DD.html` + `posts/YYYY-MM-DD.html` + `.workbuddy/memory/YYYY-MM-DD.md` + 滚动本文件 + 双路径追加 `automations/ai/memory.md`；**飞书文档自 12-06 起不属必需产出物**
 - 规模：每方向 3–5 条、合计 27–45；确无新内容可为 0，**宁缺不凑数**；≤14 天，近 7 天优先；禁同日并行执行
-- **内容质量规则（完整版见 SKILL）**：①时效 ≤14 天，14–60 天须豁免说明，>60 天删除（arXiv 看 v1）②每条 URL 实测可访问（403/000 用 `verify_paper.py` 复核）、工具版本查官方 release notes、**摘要自原文提取不据标题推断** ③跨期去重三路（URL 集合差 + 中文片段 + DOI/卷期），同 URL 只在一个方向，主页新闻须给具体链接 ④来源矩阵逐组打卡（零覆盖 >6 组须补检），阶段一采纳条目须在阶段三构建时即纳入
+- **内容质量规则（完整版见 SKILL）**：①时效 ≤14 天，14–60 天须豁免说明，>60 天删除（arXiv 看 v1）；2026-12-10 增补 S/A 级期刊论文超期≤7 天（首发 15–21 天）特例，库里未收录方可，机器门见 quality.py::timeliness_ok②每条 URL 实测可访问（403/000 用 `verify_paper.py` 复核）、工具版本查官方 release notes、**摘要自原文提取不据标题推断** ③跨期去重三路（URL 集合差 + 中文片段 + DOI/卷期），同 URL 只在一个方向，主页新闻须给具体链接 ④来源矩阵逐组打卡（零覆盖 >6 组须补检），阶段一采纳条目须在阶段三构建时即纳入
 
 ## 常见故障（高频 8 行；全表 14 行见 ARCHIVE 8.1 / 第十节）
 | 问题 | 解决方案 |

@@ -13,7 +13,8 @@
   metrics.html        跨期趋势看板（含控制限提示）
   tmp/review_DATE.txt 五审复算报告
 
-注意：出刊节奏与 ≤14 天时效窗口按苏老师 2026-12-05 决定保持原样。
+注意：出刊节奏与 ≤14 天时效窗口按苏老师 2026-12-05 决定保持原样；
+2026-12-10 增补 S/A 级期刊论文超期≤7 天特例（首发 15–21 天，见 timeliness_ok）。
 """
 import argparse
 import ast
@@ -225,6 +226,38 @@ def check_brand(base=ROOT):
     return hits
 
 
+def timeliness_ok(items, date):
+    """时效门（2026-12-10 苏老师拍板：S/A 级期刊论文超期≤7 天特例）。
+
+    常规 ≤14 天；15–21 天仅当同时满足以下三条才放行，缺一不可：
+      ① 条目 badge 为 [论文]；
+      ② 条目带 exemption 字段（注明级别与超期原因），且 source 经
+         tier_engine.classify 核定为 S 或 A（不按平台定：ScienceDirect
+         上只有 S/A 级刊适用，平台内低级别刊不在此例）；
+      ③ 未曾收录——由五审三路去重独立核查（本函数不管，调用方另行判定）。
+    >21 天或未来日期一律不通过。返回 (ok, exempt_list, max_age)，
+    exempt_list 为 [(title 前 40 字, age, tier)]。
+    """
+    ref = datetime.date.fromisoformat(date)
+    max_age = 0
+    exempt = []
+    for i in items:
+        age = (ref - datetime.date.fromisoformat(i['date'])).days
+        if age < 0 or age > 21:
+            return False, exempt, age
+        max_age = max(max_age, age)
+        if age > 14:
+            if i.get('badge') != '[论文]' or not i.get('exemption'):
+                return False, exempt, age
+            sys.path.insert(0, str(ROOT))
+            import tier_engine
+            tier = tier_engine.classify(journal=i.get('source')).get('tier')
+            if tier not in ('S', 'A'):
+                return False, exempt, age
+            exempt.append((i.get('title', '')[:40], age, tier))
+    return True, exempt, max_age
+
+
 def cmd_review(date):
     rows = build_items()
     sections, hit_url, hit_doi, hit_cn, similar = check_dup(date, rows)
@@ -242,9 +275,12 @@ def cmd_review(date):
 
     out = []
     out.append('=== %s 五审独立复算（tools/quality.py） ===' % date)
-    out.append('[1] 时效  %d 条 · 最小 %d 天 · 最大 %d 天 · >14天 %d 条 · 负天数 %d 条'
+    time_ok, exempt, max_age = timeliness_ok(items, date)
+    out.append('[1] 时效  %d 条 · 最小 %d 天 · 最大 %d 天 · >14天 %d 条 · 负天数 %d 条 · 超期特例 %d 条'
                % (n, min(ages), max(ages), sum(1 for a in ages if a > 14),
-                  sum(1 for a in ages if a < 0)))
+                  sum(1 for a in ages if a < 0), len(exempt)))
+    for title, age, tier in exempt:
+        out.append('    超期特例：%s 级 %s · %d 天 · %s' % (tier, title, age, 'S/A 级期刊论文，库里未收录'))
     out.append('[2] 归类  %s · 期刊/会议 %d = %.1f%% · arXiv %d = %.1f%%'
                % (dict(dist), papers, 100.0 * papers / n, arxiv, 100.0 * arxiv / n))
     out.append('[3] 三路去重（posts 全量 %d 条历史）  URL %d / DOI %d / 中文片段 %d'
@@ -264,7 +300,7 @@ def cmd_review(date):
     brand_hits = check_brand()
     out.append('[5b] 对外发布面 WorkBuddy 检查：%s'
                % ('0 处' if not brand_hits else '发现 %d 处：%s' % (len(brand_hits), brand_hits[:10])))
-    ok = (max(ages) <= 14 and min(ages) >= 0 and papers / n >= 0.40
+    ok = (time_ok and papers / n >= 0.40
           and arxiv / n <= 0.50 and 3 <= min(dist.values()) and max(dist.values()) <= 5
           and not hit_url and not hit_doi and not hit_cn and not homepage
           and not brand_hits)

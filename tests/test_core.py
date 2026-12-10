@@ -74,6 +74,30 @@ class TestReview(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout[-1500:] + r.stderr[-500:])
         self.assertIn('全部通过', r.stdout)
 
+    def test_timeliness_exemption(self):
+        """2026-12-10 苏老师拍板：S/A 级期刊论文超期≤7 天（首发 15–21 天）、
+        库里未收录的，可凭 exemption 标记收录；缺标记、超 21 天、非 S/A 级一律不放行。"""
+        base = {'title': 'Characterizing ocean flows with the scattering transform',
+                'badge': '[论文]', 'abstract': '', 'source': 'Science Advances',
+                'url': 'https://doi.org/10.1126/sciadv.aef3725', 'date': '2026-11-25'}
+        ok, _, _ = quality.timeliness_ok([dict(base)], '2026-12-10')
+        self.assertFalse(ok, '15 天无 exemption 标记应不通过')
+        marked = dict(base, exemption='S级超期1天，库里未收录')
+        ok, ex, mx = quality.timeliness_ok([marked], '2026-12-10')
+        self.assertTrue(ok, 'S 级带标记 15 天应通过')
+        self.assertEqual(len(ex), 1)
+        self.assertEqual(ex[0][2], 'S')
+        self.assertEqual(mx, 15)
+        too_old = dict(marked, date='2026-11-18')
+        ok, _, _ = quality.timeliness_ok([too_old], '2026-12-10')
+        self.assertFalse(ok, '22 天即使带标记也应不通过')
+        mdpi = dict(marked, source='Journal of Marine Science and Engineering')
+        ok, _, _ = quality.timeliness_ok([mdpi], '2026-12-10')
+        self.assertFalse(ok, 'D 级带标记也应不通过')
+        news = dict(marked, badge='[要闻]')
+        ok, _, _ = quality.timeliness_ok([news], '2026-12-10')
+        self.assertFalse(ok, '非论文 badge 不应享受特例')
+
     def test_index_schema(self):
         rows = quality.build_items()
         self.assertGreater(len(rows), 500)
