@@ -1,0 +1,26 @@
+# repo-guard v0.1.0：每次推送 / PR 自动检查，不通过会标红并邮件通知仓库所有者
+name: repo-guard
+on:
+  push:
+    branches-ignore: [gh-pages]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 强制推送检测
+        if: github.event_name == 'push' && github.event.forced
+        run: |
+          echo "::error::检测到强制推送（分支 ${{ github.ref_name }}）。被覆盖前的提交是 ${{ github.event.before }}，可据此恢复"
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 检查本次新增内容
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          AFTER: ${{ github.event.pull_request.head.sha || github.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 .github/repo_guard_ci.py
