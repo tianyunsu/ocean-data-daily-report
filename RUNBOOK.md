@@ -190,7 +190,8 @@ py -3 -m unittest discover -s tests -v
 ```powershell
 # 阶段零：若已装守卫（git config --global core.hooksPath 含 .repo-guard/hooks）先自检，再 pull + install
 if ((git config --global core.hooksPath) -match '\.repo-guard/hooks') { powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.repo-guard\repo-guard.ps1" -Mode preflight -Repos (Get-Location).Path -Pipeline }
-git pull origin main && py -3 sync_skills.py install
+git pull origin main
+py -3 sync_skills.py install
 
 # 阶段一 / 二：检索、harvest、screen、来源矩阵打卡（规则见 SKILL.md）
 

@@ -41,7 +41,8 @@ py -3 sync_skills.py status           # 应输出两个 [一致]
 ```powershell
 # 执行前：若已装守卫（git config --global core.hooksPath 含 .repo-guard/hooks）先自检，再拉取最新记忆；未装守卫直接 pull + install
 if ((git config --global core.hooksPath) -match '\.repo-guard/hooks') { powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\.repo-guard\repo-guard.ps1" -Mode preflight -Repos (Get-Location).Path -Pipeline }
-git pull origin main && py -3 sync_skills.py install
+git pull origin main
+py -3 sync_skills.py install
 
 # 阶段一/二：检索 + 全量池（规则见 skill），填好 data/sections/YYYY-MM-DD.json 后：
 py -3 tools/daily.py run --date YYYY-MM-DD
