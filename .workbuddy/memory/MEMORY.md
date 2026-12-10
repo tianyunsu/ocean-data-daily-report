@@ -13,7 +13,7 @@
 - **推送/安全（12-06）**：`push_verify.py` 五态 `synced/ahead/behind/diverged/unknown`，`ls-remote` 主通道 + 只读 API 回退，`GITHUB_TOKEN` 走 `http.extraheader`，`confirm_sync()` 容忍回读滞后；`credential_gate.py` 全仓凭证门禁已接 CI 与 `tests/test_core.py`；`build_site.py` 白名单 + CI `keep_files: false`（gh-pages 1588→152 文件）
 - **P2 收紧（12-06，苏老师批准）**：根级 HTML 改显式 `ROOT_HTML_ALLOW`（5 页：index/archive/frontier/metrics/Google 验证）+ 1 MB 护栏 → `_site` 根级 **9 文件 / 285 KB**（原 21 页 / 6.63 MB），16 个历史抓取页 Pages 已 404，并已 `git mv` 到 `legacy/root-pages/`（git rename 内容零改动、可回退；根目录只剩 5 页，说明见 `legacy/README.md`）；CI 加 `concurrency: group=deploy-gh-pages, cancel-in-progress: false`（全量替换须串行、不取消）；出刊节奏与 ≤14 天窗口**不变**
 - **OpenAlex key** 本地 `_openalex_key.txt`（gitignore）；读取序「环境变量 `OPENALEX_API_KEY` > 本地文件」，有 key 走 cursor 翻页，无 key 回退 `page=`
-- **飞书发布 12-06 起全局暂停**（苏老师决定）：Pages 照常发布；禁执行 `feishu_write_doc.py` / `run_daily_report.py` / 邮件脚本，`notify.py` 默认 `off` 判 `DISABLED`（正常状态，不阻断流程）；恢复须显式 `OCEAN_CHANNELS=on` + 配凭证 + **先轮换飞书 App Secret**。凭证统一 `_feishu_auth`（gitignore）；**git 历史中的明文 secret 仍需用户到飞书开放平台轮换**。详见 `RUNBOOK.md`
+- **飞书发布 12-06 起全局暂停**（苏老师决定）：Pages 照常发布；禁执行 `feishu_write_doc.py` / `run_daily_report.py` / 邮件脚本，`notify.py` 默认 `off` 判 `DISABLED`（正常状态，不阻断流程）；恢复须显式 `OCEAN_CHANNELS=on` + 配凭证。2026-12-10 实测：历史中的飞书 App Secret 已失效（code=10014，确认已于 10-18 轮换）；机器人 Webhook 已于 2026-12-10 由 TY 移除。凭证统一 `_feishu_auth`（gitignore）。详见 `RUNBOOK.md`
 
 ## 四层架构与期刊分级
 - **L0** `harvest.py` → `data/pool/YYYY-MM-DD.jsonl`；**L1** `screen.py`+`tier_engine.py` → `data/library.db` + `data/pool_index.json`；**L2** 日报；**L3** `gen_frontier.py` → `frontier.html` + `weekly_report.py` → `weekly/YYYY-Www.html`。池文件入库，`library.db` 不入库；周报触发＝周日或距上期 ≥7 天，`--end` 取运行当日
@@ -73,7 +73,7 @@
 12. **首页 URL 判定**一律 `re.fullmatch(r'https?://[^/]+/?')`，禁用 `/` 计数
 13. **同一波官方发布连续多期报道**须改写聚焦未报子项并注明往期关系，不得换链接复述；**卷期页 `Published` 日 / 第三方报道日 ≠ 首发日**
 14. **工程入口（12-05）**：一律 `tools/daily.py`（禁复制按期脚本；`publish` 幂等、`finish` 完成即提交）；站点 `build_site.py` 白名单 + CI 全量重建（根级新增页面须登记 `ROOT_HTML_ALLOW`，CI 部署串行）；推送认 `push_verify.py` sha 回读 + `confirm_sync()`；通知缺凭证判 `DISABLED`。详见 `RUNBOOK.md`
-15. **12-06 新增**：飞书发布全局暂停（禁执行飞书/邮件脚本，恢复须显式 `=on` + 先轮换 Secret）；命令前缀跨平台，云端一律 `python3`
+15. **12-06 新增**：飞书发布全局暂停（禁执行飞书/邮件脚本，恢复须显式 `=on` + 配凭证；Secret 已于 10-18 轮换，实测失效）；命令前缀跨平台，云端一律 `python3`
 
 ## 归档索引
 | 需要什么 | 去哪里 |

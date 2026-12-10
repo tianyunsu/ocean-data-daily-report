@@ -295,7 +295,7 @@ VesselBench-800K `3749162`、SonarT165 `3747251`、GLHR `3744688`、NeuralPOM `2
 - **数据流（2026-12-05 起）**：`data/sections/YYYY-MM-DD.json`（唯一数据源）→ `tools/daily.py build`（AST 注入 `feishu_write_doc.py`）→ `render` → `publish`（幂等）→ `review`/`index` → `finish`（提交 + API 回读 sha）。**改内容必须重跑 build→render→publish**；详见 `RUNBOOK.md`；103 个历史按期脚本冻结在 `legacy/`（只读，禁止执行）
 - **Python** `py -3`（全流程）；链接实测用系统 `Python313\python.exe`
 - **OpenAlex key** 本地 `_openalex_key.txt`（gitignore）；读取序「环境变量 `OPENALEX_API_KEY` > 本地文件」，有 key 走 cursor 翻页，无 key 回退 `page=`
-- **飞书发布 12-06 起暂停**（苏老师决定）：禁执行飞书/邮件脚本，`notify.py` 默认 off 判 `DISABLED`，恢复须显式 `=on` + 配凭证；凭证仍走 `_feishu_auth`（gitignore），**历史明文 secret 待轮换**。详见 `RUNBOOK.md`
+- **飞书发布 12-06 起暂停**（苏老师决定）：禁执行飞书/邮件脚本，`notify.py` 默认 off 判 `DISABLED`，恢复须显式 `=on` + 配凭证；凭证仍走 `_feishu_auth`（gitignore）。2026-12-10 实测：历史中的飞书 App Secret 已失效（code=10014，确认已于 10-18 轮换）；机器人 Webhook 已于 2026-12-10 由 TY 移除。详见 `RUNBOOK.md`
 
 ## 四层架构（2026-09-20）
 - **L0** `harvest.py` → `data/pool/YYYY-MM-DD.jsonl`；**L1** `screen.py`+`tier_engine.py` → `data/library.db` + `data/pool_index.json`；**L2** 日报；**L3** `gen_frontier.py` → `frontier.html` + `weekly_report.py` → `weekly/YYYY-Www.html`
