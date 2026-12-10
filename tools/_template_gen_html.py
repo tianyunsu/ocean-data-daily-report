@@ -272,7 +272,7 @@ for _s in sections:
 html += '''</div>
 <div class="footer">
   <p>海洋AI技术日报 · 自动生成于 ''' + TODAY_CN + '''</p>
-  <p>Powered by WorkBuddy AI · 本期来源：''' + '、'.join(_srcs) + '''</p>
+  <p>Powered by AI · 本期来源：''' + '、'.join(_srcs) + '''</p>
 </div>
 </body>
 </html>'''

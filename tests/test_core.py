@@ -317,5 +317,34 @@ class TestDTierQuota(unittest.TestCase):
             self.assertEqual(self.tier_engine.classify(name)['tier'], 'B', name)
 
 
+class TestBrandCheck(unittest.TestCase):
+    """R-04：对外发布面不得出现 WorkBuddy（2026-12-10-03）。"""
+
+    def _base(self, td, with_word):
+        base = Path(td)
+        (base / 'posts').mkdir()
+        (base / 'weekly').mkdir()
+        page = '<p>Powered by %sAI</p>' % ('WorkBuddy ' if with_word else '')
+        (base / 'posts' / '2026-12-10.html').write_text(page, encoding='utf-8')
+        (base / 'index.html').write_text('<html>ok</html>', encoding='utf-8')
+        return base
+
+    def test_page_with_word_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            hits = quality.check_brand(self._base(td, True))
+            self.assertEqual(hits, ['posts/2026-12-10.html'])
+
+    def test_clean_page_passes(self):
+        with tempfile.TemporaryDirectory() as td:
+            self.assertEqual(quality.check_brand(self._base(td, False)), [])
+
+    def test_root_allowlist_page_checked(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            (base / 'posts').mkdir()
+            (base / 'index.html').write_text('<p>WorkBuddy</p>', encoding='utf-8')
+            self.assertEqual(quality.check_brand(base), ['index.html'])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

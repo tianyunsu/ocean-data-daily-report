@@ -198,6 +198,33 @@ th{background:#f2f6fb}tr:nth-child(even){background:#fafcfd}</style></head>
 
 
 # ---------------------------------------------------------------- 五审
+BRAND_WORD = 'WorkBuddy'
+
+
+def check_brand(base=ROOT):
+    """对外发布面不得出现 WorkBuddy：扫描 posts/、weekly/ 与根目录白名单页。
+
+    base：待检查的仓库根目录（默认当前仓库）。返回含该字样的相对路径列表。
+    根目录白名单取自 tools/build_site.py 的 ROOT_HTML_ALLOW。
+    """
+    try:
+        from build_site import ROOT_HTML_ALLOW
+    except Exception:
+        ROOT_HTML_ALLOW = {'index.html', 'archive.html', 'frontier.html',
+                           'metrics.html', 'google1b151a8d902ffe73.html'}
+    base = Path(base)
+    hits = []
+    for pat in ('posts/*.html', 'weekly/*.html'):
+        for p in sorted(base.glob(pat)):
+            if BRAND_WORD in p.read_text(encoding='utf-8', errors='ignore'):
+                hits.append(str(p.relative_to(base)))
+    for name in sorted(ROOT_HTML_ALLOW):
+        p = base / name
+        if p.is_file() and BRAND_WORD in p.read_text(encoding='utf-8', errors='ignore'):
+            hits.append(name)
+    return hits
+
+
 def cmd_review(date):
     rows = build_items()
     sections, hit_url, hit_doi, hit_cn, similar = check_dup(date, rows)
@@ -234,9 +261,13 @@ def cmd_review(date):
         out.append('    %.2f  %s  今: %s | 昔: %s' % (r, post, a, b))
     out.append('[4] 首页 URL  %d %s' % (len(homepage), homepage))
     out.append('[5] 源码污染/凭证：由 publish 与 daily.py build 的断言保证')
+    brand_hits = check_brand()
+    out.append('[5b] 对外发布面 WorkBuddy 检查：%s'
+               % ('0 处' if not brand_hits else '发现 %d 处：%s' % (len(brand_hits), brand_hits[:10])))
     ok = (max(ages) <= 14 and min(ages) >= 0 and papers / n >= 0.40
           and arxiv / n <= 0.50 and 3 <= min(dist.values()) and max(dist.values()) <= 5
-          and not hit_url and not hit_doi and not hit_cn and not homepage)
+          and not hit_url and not hit_doi and not hit_cn and not homepage
+          and not brand_hits)
     out.append('=== 结论：%s ===' % ('全部通过' if ok else '存在待处置项，见上文'))
     txt = '\n'.join(out) + '\n'
     p = ROOT / 'tmp' / ('review_%s.txt' % date)
