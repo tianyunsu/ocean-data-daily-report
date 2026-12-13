@@ -14,7 +14,7 @@
   tmp/review_DATE.txt 五审复算报告
 
 注意：出刊节奏与 ≤14 天时效窗口按苏老师 2026-12-05 决定保持原样；
-2026-12-10 增补 S/A 级期刊论文超期≤7 天特例（首发 15–21 天，见 timeliness_ok）。
+2026-12-10 增补 S/A 级期刊论文超期≤7 天特例（首发 15–21 天，见 timeliness_ok）；2026-12-13 苏老师拍板扩至 B/C 级，D 级仍不放行，非期刊仍待拍板。
 """
 import argparse
 import ast
@@ -227,13 +227,13 @@ def check_brand(base=ROOT):
 
 
 def timeliness_ok(items, date):
-    """时效门（2026-12-10 苏老师拍板：S/A 级期刊论文超期≤7 天特例）。
+    """时效门（2026-12-10 苏老师拍板 S/A 级特例；2026-12-13 扩至 B/C 级）。
 
     常规 ≤14 天；15–21 天仅当同时满足以下三条才放行，缺一不可：
       ① 条目 badge 为 [论文]；
       ② 条目带 exemption 字段（注明级别与超期原因），且 source 经
-         tier_engine.classify 核定为 S 或 A（不按平台定：ScienceDirect
-         上只有 S/A 级刊适用，平台内低级别刊不在此例）；
+         tier_engine.classify 核定为 S、A、B 或 C（不按平台定：ScienceDirect
+         上只有 S/A/B/C 级刊适用，平台内 D 级刊不在此例；D 级一律不放行）；
       ③ 未曾收录——由五审三路去重独立核查（本函数不管，调用方另行判定）。
     >21 天或未来日期一律不通过。返回 (ok, exempt_list, max_age)，
     exempt_list 为 [(title 前 40 字, age, tier)]。
@@ -252,7 +252,7 @@ def timeliness_ok(items, date):
             sys.path.insert(0, str(ROOT))
             import tier_engine
             tier = tier_engine.classify(journal=i.get('source')).get('tier')
-            if tier not in ('S', 'A'):
+            if tier not in ('S', 'A', 'B', 'C'):
                 return False, exempt, age
             exempt.append((i.get('title', '')[:40], age, tier))
     return True, exempt, max_age
