@@ -1,0 +1,1436 @@
+{
+ "week": "2026-W51",
+ "start": "2026-12-07",
+ "end": "2026-12-20",
+ "pool_total": 627,
+ "tiers": {
+  "P": 40,
+  "?": 219,
+  "D": 108,
+  "A": 67,
+  "C": 80,
+  "B": 109,
+  "S": 4
+ },
+ "directions": {
+  "一、海洋人工智能": 215,
+  "七、开放航次与科考": 199,
+  "九、工具与代码资源": 33,
+  "八、海洋数据中心": 17,
+  "二、海洋数字孪生": 30,
+  "四、海洋数据质量": 48,
+  "五、海洋数据处理": 32,
+  "三、海洋可视化": 44,
+  "六、数据管理与共享": 9
+ },
+ "warned": 108,
+ "preprints": 41,
+ "off_penalized": 70,
+ "top_journals": [
+  [
+   "arXiv",
+   40
+  ],
+  [
+   "Ocean Engineering",
+   22
+  ],
+  [
+   "Frontiers in Marine Science",
+   16
+  ],
+  [
+   "Scientific Reports",
+   15
+  ],
+  [
+   "Applied Ocean Research",
+   7
+  ],
+  [
+   "Engineering Technology & Applied Science Research",
+   6
+  ],
+  [
+   "Estuarine Coastal and Shelf Science",
+   6
+  ],
+  [
+   "International Journal of Electronics and Communication Engineering",
+   6
+  ],
+  [
+   "The Cryosphere",
+   6
+  ],
+  [
+   "Geophysical Research Letters",
+   5
+  ],
+  [
+   "Frontiers in Environmental Science",
+   5
+  ],
+  [
+   "The international archives of the photogrammetry, remote sensing and spatial information sciences/International archives of the photogrammetry, remote sensing and spatial information sciences",
+   4
+  ],
+  [
+   "ISPRS Journal of Photogrammetry and Remote Sensing",
+   4
+  ],
+  [
+   "Results in Engineering",
+   4
+  ],
+  [
+   "Journal of Glaciology",
+   4
+  ],
+  [
+   "Marine Pollution Bulletin",
+   4
+  ],
+  [
+   "Earth Science Informatics",
+   4
+  ],
+  [
+   "Trudy VNIRO",
+   4
+  ],
+  [
+   "International Journal of Drug Delivery Technology",
+   4
+  ],
+  [
+   "Ocean Modelling",
+   3
+  ]
+ ],
+ "top_words": [
+  [
+   "machine",
+   57
+  ],
+  [
+   "prediction",
+   33
+  ],
+  [
+   "wave",
+   31
+  ],
+  [
+   "underwater",
+   30
+  ],
+  [
+   "network",
+   28
+  ],
+  [
+   "framework",
+   28
+  ],
+  [
+   "seasonal",
+   25
+  ],
+  [
+   "neural",
+   23
+  ],
+  [
+   "china",
+   23
+  ],
+  [
+   "arctic",
+   22
+  ],
+  [
+   "reconstruction",
+   22
+  ],
+  [
+   "mangrove",
+   20
+  ],
+  [
+   "hybrid",
+   20
+  ],
+  [
+   "surface",
+   19
+  ],
+  [
+   "detection",
+   19
+  ],
+  [
+   "spatial",
+   19
+  ],
+  [
+   "monitoring",
+   18
+  ],
+  [
+   "disease",
+   18
+  ]
+ ],
+ "high_tier_count": 71,
+ "synthesis_source": "深度综述来源：2026-W51.md",
+ "dir_digest": {
+  "一、海洋人工智能": {
+   "n": 215,
+   "sample": 147,
+   "sa": 27,
+   "preprint": 13,
+   "journals": [
+    {
+     "j": "arXiv",
+     "n": 13
+    },
+    {
+     "j": "Ocean Engineering",
+     "n": 9
+    },
+    {
+     "j": "Scientific Reports",
+     "n": 7
+    },
+    {
+     "j": "ISPRS Journal of Photogrammetry and Remote Sensing",
+     "n": 4
+    }
+   ],
+   "clusters": [
+    {
+     "name": "机器学习建模",
+     "n": 35,
+     "rep": [
+      {
+       "title": "Wave field reconstruction and forecasting based on sparse buoy data using machine learning techniques",
+       "url": "https://doi.org/10.1016/j.oceaneng.2026.129911",
+       "journal": "Ocean Engineering",
+       "tier": "A"
+      },
+      {
+       "title": "Evaluation of machine learning retrievals of atmospheric profiles from microwave sounders: intercomparison of ATMS, TROPICS, and TMS",
+       "url": "https://doi.org/10.1016/j.rse.2026.115801",
+       "journal": "Remote Sensing of Environment",
+       "tier": "A"
+      },
+      {
+       "title": "Monthly 4 km reconstruction of surface dissolved oxygen in the Baltic Sea using machine learning",
+       "url": "https://doi.org/10.1016/j.marenvres.2026.108606",
+       "journal": "Marine Environmental Research",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "神经网络",
+     "n": 11,
+     "rep": [
+      {
+       "title": "Cascaded heterogeneous graph neural network modeling for water quality emulation in the urbanized watershed-estuary system",
+       "url": "https://doi.org/10.1016/j.watres.2026.127562",
+       "journal": "Water Research",
+       "tier": "A"
+      },
+      {
+       "title": "RT-IceNet: A lightweight neural network for sea ice segmentation in shipborne camera images",
+       "url": "https://doi.org/10.1016/j.oceaneng.2026.130050",
+       "journal": "Ocean Engineering",
+       "tier": "A"
+      },
+      {
+       "title": "Detection of Risso's dolphin whistles in ocean soundscape recordings using STFT-enhanced spectrograms and deep convolutional neural network",
+       "url": "https://doi.org/10.1016/j.rineng.2026.114732",
+       "journal": "Results in Engineering",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "海浪",
+     "n": 8,
+     "rep": [
+      {
+       "title": "Wavelet-enhanced hybrid deep learning for discharge forecasting across climatic and hydrological input scenarios: spatial transferability in a monsoon-driven deltaic basin, Bangladesh",
+       "url": "https://doi.org/10.2166/wcc.2026.272",
+       "journal": "Journal of Water and Climate Change",
+       "tier": "B"
+      },
+      {
+       "title": "Spectral Bias in Diffusion Models for 2-D Turbulence: A Signal-to-Noise Analysis of High-Wavenumber Reconstruction",
+       "url": "https://arxiv.org/abs/2612.16505",
+       "journal": "arXiv",
+       "tier": "P"
+      },
+      {
+       "title": "Geological and Well prior assisted full waveform inversion using conditional diffusion models",
+       "url": "https://doi.org/10.1093/gji/ggag543",
+       "journal": "Geophysical Journal International",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "预测建模",
+     "n": 7,
+     "rep": [
+      {
+       "title": "Dual-distance optimization for geographically and temporally neural network weighted regression in surface-ocean pCO2 prediction",
+       "url": "http://arxiv.org/abs/2612.11400v1",
+       "journal": "arXiv",
+       "tier": "P"
+      },
+      {
+       "title": "Dynamic Prediction of Global ECH Waves in the Magnetosphere Using a Novel Two‐Stage Deep Learning Model",
+       "url": "https://doi.org/10.1029/2026gl126762",
+       "journal": "Geophysical Research Letters",
+       "tier": "A"
+      },
+      {
+       "title": "Prediction of phytoplankton density in the East China Sea based on interpretable deep learning and spatiotemporal scale consistency of the ocean environment",
+       "url": "https://doi.org/10.1016/j.marpolbul.2026.120712",
+       "journal": "Marine Pollution Bulletin",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "框架方法",
+     "n": 7,
+     "rep": [
+      {
+       "title": "A hybrid multi-skip CNN–Transformer framework with CORAL-based domain adaptation for cross-domain and multi-source fault diagnosis with industrial validation",
+       "url": "https://doi.org/10.1038/s41598-026-77132-1",
+       "journal": "Scientific Reports",
+       "tier": "B"
+      },
+      {
+       "title": "Multimodal fusion of SAR imagery and radio frequency kinematics: a Bayesian framework for robust vessel-iceberg discrimination",
+       "url": "https://doi.org/10.1016/j.isprsjprs.2026.12.029",
+       "journal": "ISPRS Journal of Photogrammetry and Remote Sensing",
+       "tier": "A"
+      },
+      {
+       "title": "TFPV-net: An ocean-aware deep learning framework for detecting and mapping coastal photovoltaic installations across China",
+       "url": "https://doi.org/10.1016/j.oceaneng.2026.129754",
+       "journal": "Ocean Engineering",
+       "tier": "A"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "LLM4SR: A Survey on Large Language Models for Scientific Research",
+     "url": "https://doi.org/10.1145/3873141",
+     "journal": "ACM Computing Surveys",
+     "tier": "A",
+     "date": "2026-12-17",
+     "score": 679.0
+    },
+    {
+     "title": "Challenges to assess the pelagic Wadden Sea fish community: lessons learned from a near-shore stow net survey",
+     "url": "https://doi.org/10.1016/j.ecss.2026.110468",
+     "journal": "Estuarine Coastal and Shelf Science",
+     "tier": "B",
+     "date": "2026-12-10",
+     "score": 544.0
+    },
+    {
+     "title": "Challenges to assess the pelagic Wadden Sea fish community: lessons learned from a near-shore stow net survey",
+     "url": "https://doi.org/10.1016/j.ecss.2026.110468",
+     "journal": "Estuarine Coastal and Shelf Science",
+     "tier": "B",
+     "date": "2026-12-10",
+     "score": 524.0
+    },
+    {
+     "title": "Wave field reconstruction and forecasting based on sparse buoy data using machine learning techniques",
+     "url": "https://doi.org/10.1016/j.oceaneng.2026.129911",
+     "journal": "Ocean Engineering",
+     "tier": "A",
+     "date": "2026-12-08",
+     "score": 520.0
+    },
+    {
+     "title": "Evaluation of machine learning retrievals of atmospheric profiles from microwave sounders: intercomparison of ATMS, TROPICS, and TMS",
+     "url": "https://doi.org/10.1016/j.rse.2026.115801",
+     "journal": "Remote Sensing of Environment",
+     "tier": "A",
+     "date": "2026-12-04",
+     "score": 512.0
+    }
+   ]
+  },
+  "二、海洋数字孪生": {
+   "n": 30,
+   "sample": 23,
+   "sa": 5,
+   "preprint": 4,
+   "journals": [
+    {
+     "j": "arXiv",
+     "n": 4
+    },
+    {
+     "j": "Applied Ocean Research",
+     "n": 2
+    },
+    {
+     "j": "Atmospheric chemistry and physics",
+     "n": 2
+    },
+    {
+     "j": "Weather and Climate Dynamics",
+     "n": 2
+    }
+   ],
+   "clusters": [
+    {
+     "name": "再分析资料",
+     "n": 4,
+     "rep": [
+      {
+       "title": "Continuous wintertime water vapor profiling by Raman lidar at Neumayer Station III, Antarctica: characteristics of meridional moisture transport and assessment of ERA5 reanalysis",
+       "url": "https://doi.org/10.5194/acp-26-17655-2026",
+       "journal": "Atmospheric chemistry and physics",
+       "tier": "A"
+      },
+      {
+       "title": "Contrasting the gravity wave forcing between nudged and free-running models and ERA5 reanalysis",
+       "url": "https://doi.org/10.5194/wcd-7-2463-2026",
+       "journal": "Weather and Climate Dynamics",
+       "tier": "A"
+      },
+      {
+       "title": "Regional dissolved oxygen dynamics and phytoplankton biomass events near Turkish Aegean aquaculture areas: a 27-year depth-resolved reanalysis",
+       "url": "https://doi.org/10.1088/2515-7620/aecca6",
+       "journal": "Environmental Research Communications",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "海浪",
+     "n": 3,
+     "rep": [
+      {
+       "title": "Nearshore wave height variability along the County Cork coast, Ireland: a 24-year hindcast and analysis of coastal exposure",
+       "url": "https://doi.org/10.3389/fmars.2026.2039374",
+       "journal": "Frontiers in Marine Science",
+       "tier": "C"
+      },
+      {
+       "title": "Turning a 50-year wave hindcast into marine climate services for the Mediterranean Sea",
+       "url": "https://arxiv.org/abs/2612.08305",
+       "journal": "arXiv",
+       "tier": "P"
+      },
+      {
+       "title": "Wave conditions in European seas and off-shore platform operability: Literature review",
+       "url": "https://ojs.ugal.ro/index.php/fanship/article/view/10501",
+       "journal": "Analele Universităţii Dunărea de Jos din Galaţi Fascicula XI Construcţii navale/ Annals of Dunărea de Jos of Galati Fascicle XI Shipbuilding",
+       "tier": "?"
+      }
+     ]
+    },
+    {
+     "name": "hindcast",
+     "n": 2,
+     "rep": [
+      {
+       "title": "An Indian Ocean‐Sector Pathway for Downward QBO Influence in Boreal Summer Revealed by an Adaptive Signal Isolation Hindcast",
+       "url": "https://doi.org/10.1029/2026jd048266",
+       "journal": "Journal of Geophysical Research Atmospheres",
+       "tier": "A"
+      },
+      {
+       "title": "A storm surge hindcast driven by higher-resolution atmospheric forcing in the Mediterranean Sea",
+       "url": "https://doi.org/10.1016/j.apor.2026.105382",
+       "journal": "Applied Ocean Research",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "forcing",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Summertime midlatitude circulation trends: important mechanisms, their representation in a seasonal prediction system, and the role of external forcing",
+       "url": "https://arxiv.org/abs/2612.07794",
+       "journal": "arXiv",
+       "tier": "P"
+      },
+      {
+       "title": "Sensitivity of ECMWF's seasonal forecast model to carbon dioxide and anthropogenic aerosol forcings: Experimental design and impact on climate trends",
+       "url": "https://doi.org/10.1002/qj.70369",
+       "journal": "Quarterly Journal of the Royal Meteorological Society",
+       "tier": "B"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "Continuous wintertime water vapor profiling by Raman lidar at Neumayer Station III, Antarctica: characteristics of meridional moisture transport and assessment of ERA5 reanalysis",
+     "url": "https://doi.org/10.5194/acp-26-17655-2026",
+     "journal": "Atmospheric chemistry and physics",
+     "tier": "A",
+     "date": "2026-12-09",
+     "score": 546.77
+    },
+    {
+     "title": "Continuous wintertime water vapor profiling by Raman lidar at Neumayer Station III, Antarctica: characteristics of meridional moisture transport and assessment of ERA5 reanalysis",
+     "url": "https://doi.org/10.5194/acp-26-17655-2026",
+     "journal": "Atmospheric chemistry and physics",
+     "tier": "A",
+     "date": "2026-12-09",
+     "score": 526.77
+    },
+    {
+     "title": "An Indian Ocean‐Sector Pathway for Downward QBO Influence in Boreal Summer Revealed by an Adaptive Signal Isolation Hindcast",
+     "url": "https://doi.org/10.1029/2026jd048266",
+     "journal": "Journal of Geophysical Research Atmospheres",
+     "tier": "A",
+     "date": "2026-12-04",
+     "score": 522.0
+    },
+    {
+     "title": "Contrasting the gravity wave forcing between nudged and free-running models and ERA5 reanalysis",
+     "url": "https://doi.org/10.5194/wcd-7-2463-2026",
+     "journal": "Weather and Climate Dynamics",
+     "tier": "A",
+     "date": "2026-12-08",
+     "score": 520.0
+    },
+    {
+     "title": "Contrasting the gravity wave forcing between nudged and free-running models and ERA5 reanalysis",
+     "url": "https://doi.org/10.5194/wcd-7-2463-2026",
+     "journal": "Weather and Climate Dynamics",
+     "tier": "A",
+     "date": "2026-12-08",
+     "score": 512.0
+    }
+   ]
+  },
+  "三、海洋可视化": {
+   "n": 44,
+   "sample": 34,
+   "sa": 4,
+   "preprint": 5,
+   "journals": [
+    {
+     "j": "Frontiers in Marine Science",
+     "n": 6
+    },
+    {
+     "j": "arXiv",
+     "n": 5
+    },
+    {
+     "j": "African Transport Studies",
+     "n": 2
+    },
+    {
+     "j": "GeoJournal",
+     "n": 2
+    }
+   ],
+   "clusters": [
+    {
+     "name": "synergistic",
+     "n": 6,
+     "rep": [
+      {
+       "title": "Synergistic coastal flood protection by coral reefs and mangroves",
+       "url": "https://doi.org/10.1038/s43247-026-04254-9",
+       "journal": "Communications Earth & Environment",
+       "tier": "S"
+      },
+      {
+       "title": "Visual–electrical impedance multi-source synergistic sensing for non-destructive quality assessment of leopard coral grouper (Plectropomus leopardus)",
+       "url": "https://doi.org/10.1016/j.foodchem.2026.152476",
+       "journal": "Food Chemistry",
+       "tier": "A"
+      },
+      {
+       "title": "Synergistic Electronic Modulation and Electrostatic Repulsion in Fluorine-Doped FeNiOOH for Durable Anti-Chlorine Seawater OER",
+       "url": "https://doi.org/10.1016/j.ijhydene.2026.158991",
+       "journal": "International Journal of Hydrogen Energy",
+       "tier": "A"
+      }
+     ]
+    },
+    {
+     "name": "logistics",
+     "n": 4,
+     "rep": [
+      {
+       "title": "Hardware tools and integrated monitoring systems for information support of the Arctic transport and logistics system",
+       "url": "https://doi.org/10.21821/2309-5180-2026-18-6-1037-1054",
+       "journal": "Vestnik Gosudarstvennogo universiteta morskogo i rechnogo flota imeni admirala S O Makarova",
+       "tier": "?"
+      },
+      {
+       "title": "Operations research methods for port logistics. Part I: seaside and quayside operations",
+       "url": "https://doi.org/10.1007/s10288-026-00634-1",
+       "journal": "4OR",
+       "tier": "?"
+      },
+      {
+       "title": "Sustainable Transformation of Polish Seaports: A Comparative Analysis of Environmental and Logistics Dimensions",
+       "url": "https://doi.org/10.54740/ros.2026.075",
+       "journal": "Rocznik Ochrona Środowiska",
+       "tier": "?"
+      }
+     ]
+    },
+    {
+     "name": "three-dimensional",
+     "n": 3,
+     "rep": [
+      {
+       "title": "Three-dimensional numerical simulation of ship-induced secondary wave attenuation and turbulent hydrodynamics within complex mature mangrove root systems",
+       "url": "https://doi.org/10.1016/j.oceaneng.2026.130287",
+       "journal": "Ocean Engineering",
+       "tier": "A"
+      },
+      {
+       "title": "Time quasi-periodic three-dimensional traveling gravity water waves",
+       "url": "https://doi.org/10.1007/s00222-026-01464-y",
+       "journal": "Inventiones mathematicae",
+       "tier": "?"
+      },
+      {
+       "title": "In-situ three-dimensional stress measurements in a riparian soil affected by ship-induced wave loads at the Tidal River Elbe",
+       "url": "https://doi.org/10.1016/j.still.2026.107604",
+       "journal": "Soil and Tillage Research",
+       "tier": "?"
+      }
+     ]
+    },
+    {
+     "name": "china",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Compatibility assessment of three-dimensional sea use under ecological constraints: a case study of representative sea areas in Zhejiang Province, China",
+       "url": "https://doi.org/10.3389/fmars.2026.1993133",
+       "journal": "Frontiers in Marine Science",
+       "tier": "C"
+      },
+      {
+       "title": "Automated Detection of the Three-Dimensional Kuroshio Structure in the East China Sea",
+       "url": "https://doi.org/10.1007/s11802-026-6600-5",
+       "journal": "Journal of Ocean University of China",
+       "tier": "C"
+      }
+     ]
+    },
+    {
+     "name": "数字孪生",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Digital Twins for Chemical Engineering Research, Education, and Outreach",
+       "url": "https://arxiv.org/abs/2612.27644",
+       "journal": "arXiv",
+       "tier": "P"
+      },
+      {
+       "title": "Putting Américan Muslims on the Map: Using Digital Data Visualization to Define and Extend Research on Islam in Latin America and the Caribbean",
+       "url": "https://doi.org/10.1007/s41603-026-00369-1",
+       "journal": "International Journal of Latin American Religions",
+       "tier": "?"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "Synergistic coastal flood protection by coral reefs and mangroves",
+     "url": "https://doi.org/10.1038/s43247-026-04254-9",
+     "journal": "Communications Earth & Environment",
+     "tier": "S",
+     "date": "2026-12-05",
+     "score": 324.0
+    },
+    {
+     "title": "Three-dimensional numerical simulation of ship-induced secondary wave attenuation and turbulent hydrodynamics within complex mature mangrove root systems",
+     "url": "https://doi.org/10.1016/j.oceaneng.2026.130287",
+     "journal": "Ocean Engineering",
+     "tier": "A",
+     "date": "2026-12-18",
+     "score": 304.0
+    },
+    {
+     "title": "Visual–electrical impedance multi-source synergistic sensing for non-destructive quality assessment of leopard coral grouper (Plectropomus leopardus)",
+     "url": "https://doi.org/10.1016/j.foodchem.2026.152476",
+     "journal": "Food Chemistry",
+     "tier": "A",
+     "date": "2026-12-04",
+     "score": 272.0
+    },
+    {
+     "title": "Synergistic Electronic Modulation and Electrostatic Repulsion in Fluorine-Doped FeNiOOH for Durable Anti-Chlorine Seawater OER",
+     "url": "https://doi.org/10.1016/j.ijhydene.2026.158991",
+     "journal": "International Journal of Hydrogen Energy",
+     "tier": "A",
+     "date": "2026-12-04",
+     "score": 262.0
+    },
+    {
+     "title": "Effects of cold-season feeding management strategies on the fatty acid profile of Longissimus dorsi muscle and subcutaneous fat in grazing and indoor-fed yaks",
+     "url": "https://doi.org/10.1016/j.jfca.2026.109746",
+     "journal": "Journal of Food Composition and Analysis",
+     "tier": "B",
+     "date": "2026-12-03",
+     "score": 210.0
+    }
+   ]
+  },
+  "四、海洋数据质量": {
+   "n": 48,
+   "sample": 24,
+   "sa": 0,
+   "preprint": 5,
+   "journals": [
+    {
+     "j": "arXiv",
+     "n": 5
+    },
+    {
+     "j": "Adagium: Jurnal Ilmiah Hukum",
+     "n": 2
+    },
+    {
+     "j": "Environmental Research Letters",
+     "n": 2
+    },
+    {
+     "j": "Ukrainian Historical Review",
+     "n": 2
+    }
+   ],
+   "clusters": [
+    {
+     "name": "验证评估",
+     "n": 6,
+     "rep": [
+      {
+       "title": "Methodological choices and error modeling in triple collocation validation of significant wave height: Application to satellite altimeters, in situ data, and the NORA3 hindcast",
+       "url": "https://arxiv.org/abs/2612.07589",
+       "journal": "arXiv",
+       "tier": "P"
+      },
+      {
+       "title": "Tracking aerosols and clouds across hemispheres through seasonal validation using OMI/Aura MODIS and AERONET observations",
+       "url": "https://doi.org/10.1007/s44274-026-01275-1",
+       "journal": "Discover Environment",
+       "tier": "C"
+      },
+      {
+       "title": "Regional Validation of the Surface Water and Ocean Topography Mission from a Global Community",
+       "url": "https://arxiv.org/abs/2612.21173",
+       "journal": "arXiv",
+       "tier": "P"
+      }
+     ]
+    },
+    {
+     "name": "seasonal",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Improving seasonal prediction of continental East Asian summer precipitation with deep analog error correction",
+       "url": "https://doi.org/10.1088/1748-9326/aec898",
+       "journal": "Environmental Research Letters",
+       "tier": "B"
+      },
+      {
+       "title": "Seasonal variability, gas–particle partitioning, and XAD-resin based passive air sampler calibration of chlorinated paraffins in the Canadian atmosphere",
+       "url": "https://doi.org/10.1039/d6em00795c",
+       "journal": "Environmental Science Processes & Impacts",
+       "tier": "?"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "Calibration of a coupled ice sheet-ocean model using observations of ice dynamics and basal melt in West Antarctica",
+     "url": "https://doi.org/10.5194/tc-20-7639-2026",
+     "journal": "The Cryosphere",
+     "tier": "B",
+     "date": "2026-12-17",
+     "score": 456.39
+    },
+    {
+     "title": "Residual adaptive Huber loss: a novel optimization method for robust seafloor topography inversion",
+     "url": "https://doi.org/10.1080/01490419.2026.2768315",
+     "journal": "Marine Geodesy",
+     "tier": "B",
+     "date": "2026-12-09",
+     "score": 452.0
+    },
+    {
+     "title": "Residual adaptive Huber loss: a novel optimization method for robust seafloor topography inversion",
+     "url": "https://doi.org/10.1080/01490419.2026.2768315",
+     "journal": "Marine Geodesy",
+     "tier": "B",
+     "date": "2026-12-09",
+     "score": 432.0
+    },
+    {
+     "title": "JEPA-SORT: world-model embeddings improve deep-sea multi-object tracking on visually homogeneous fauna",
+     "url": "https://doi.org/10.3389/fmars.2026.1991556",
+     "journal": "Frontiers in Marine Science",
+     "tier": "C",
+     "date": "2026-12-16",
+     "score": 358.0
+    },
+    {
+     "title": "Methodological choices and error modeling in triple collocation validation of significant wave height: Application to satellite altimeters, in situ data, and the NORA3 hindcast",
+     "url": "https://arxiv.org/abs/2612.07589",
+     "journal": "arXiv",
+     "tier": "P",
+     "date": "2026-12-04",
+     "score": 332.5
+    }
+   ]
+  },
+  "五、海洋数据处理": {
+   "n": 32,
+   "sample": 25,
+   "sa": 2,
+   "preprint": 2,
+   "journals": [
+    {
+     "j": "Frontiers in Marine Science",
+     "n": 3
+    },
+    {
+     "j": "Journal of Marine Science and Application",
+     "n": 2
+    },
+    {
+     "j": "Frontiers in Genetics",
+     "n": 2
+    },
+    {
+     "j": "New Materials Compounds and Applications",
+     "n": 2
+    }
+   ],
+   "clusters": [
+    {
+     "name": "时空重构",
+     "n": 8,
+     "rep": [
+      {
+       "title": "Seismic data reconstruction based on multi-scale wavelet convolution generative adversarial network",
+       "url": "https://doi.org/10.1093/gji/ggag539",
+       "journal": "Geophysical Journal International",
+       "tier": "B"
+      },
+      {
+       "title": "Reconstruction of a Miocene (c. 12.3 Ma) glacier transverse profile and evidence for major glacier variations deduced from glaciovolcanic investigations in northern Victoria Land, Antarctica",
+       "url": "https://doi.org/10.1007/s00445-026-02078-1",
+       "journal": "Bulletin of Volcanology",
+       "tier": "B"
+      },
+      {
+       "title": "Underwater-to-air image reconstruction through a dynamic water–air interface: methods and challenges for marine observation",
+       "url": "https://doi.org/10.3389/fmars.2026.2040324",
+       "journal": "Frontiers in Marine Science",
+       "tier": "C"
+      }
+     ]
+    },
+    {
+     "name": "新兴议题",
+     "n": 8,
+     "rep": [
+      {
+       "title": "Mapping Contaminants of Emerging Arctic Concern in the High Arctic Snow: Evaluating Local Emission Impacts in Longyearbyen, Ny-Ålesund, and the Austfonna Ice Cap",
+       "url": "https://doi.org/10.1021/acs.est.6c10749",
+       "journal": "Environmental Science & Technology",
+       "tier": "A"
+      },
+      {
+       "title": "The emerging role of Lena River discharge and atmospheric circulation for accelerated seasonal sea ice retreat in the Laptev Sea",
+       "url": "https://doi.org/10.1016/j.gloplacha.2026.105823",
+       "journal": "Global and Planetary Change",
+       "tier": "B"
+      },
+      {
+       "title": "From phytochemicals to nanotherapeutics: green-synthesized nanoparticles as emerging strategies for neurodegenerative disease management",
+       "url": "https://doi.org/10.3389/fgene.2026.1996992",
+       "journal": "Frontiers in Genetics",
+       "tier": "C"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "A year-round pan-Arctic sea ice thickness dataset from supervised bias correction of PIOMAS toward CS2SMOS",
+     "url": "https://doi.org/10.1016/j.ocemod.2026.102874",
+     "journal": "Ocean Modelling",
+     "tier": "A",
+     "date": "2026-12-02",
+     "score": 518.0
+    },
+    {
+     "title": "Seismic data reconstruction based on multi-scale wavelet convolution generative adversarial network",
+     "url": "https://doi.org/10.1093/gji/ggag539",
+     "journal": "Geophysical Journal International",
+     "tier": "B",
+     "date": "2026-12-12",
+     "score": 440.0
+    },
+    {
+     "title": "A shallow-water bathymetry method for ICESat-2 single-photon LiDAR point clouds based on MAD-DBSCAN and density peak interpolation",
+     "url": "https://doi.org/10.1080/22797254.2026.2762241",
+     "journal": "European Journal of Remote Sensing",
+     "tier": "B",
+     "date": "2026-12-03",
+     "score": 420.0
+    },
+    {
+     "title": "Seismic data reconstruction based on multi-scale wavelet convolution generative adversarial network",
+     "url": "https://doi.org/10.1093/gji/ggag539",
+     "journal": "Geophysical Journal International",
+     "tier": "B",
+     "date": "2026-12-12",
+     "score": 420.0
+    },
+    {
+     "title": "Reconstruction of a Miocene (c. 12.3 Ma) glacier transverse profile and evidence for major glacier variations deduced from glaciovolcanic investigations in northern Victoria Land, Antarctica",
+     "url": "https://doi.org/10.1007/s00445-026-02078-1",
+     "journal": "Bulletin of Volcanology",
+     "tier": "B",
+     "date": "2026-12-02",
+     "score": 418.0
+    }
+   ]
+  },
+  "六、数据管理与共享": {
+   "n": 9,
+   "sample": 8,
+   "sa": 0,
+   "preprint": 0,
+   "journals": [
+    {
+     "j": "The Newsorbit",
+     "n": 2
+    },
+    {
+     "j": "World Journal of Advanced Research and Reviews",
+     "n": 2
+    },
+    {
+     "j": "International Journal of Drug Delivery Technology",
+     "n": 2
+    },
+    {
+     "j": "F1000Research",
+     "n": 2
+    }
+   ],
+   "clusters": [],
+   "top": [
+    {
+     "title": "The Global Dengue Observatory: current estimates of global dengue case counts using open data pipelines, reporting-delay correction and seasonal nowcasting",
+     "url": "https://doi.org/10.12688/f1000research.188274.1",
+     "journal": "F1000Research",
+     "tier": "B",
+     "date": "2026-12-14",
+     "score": 444.0
+    },
+    {
+     "title": "The Global Dengue Observatory: current estimates of global dengue case counts using open data pipelines, reporting-delay correction and seasonal nowcasting",
+     "url": "https://doi.org/10.12688/f1000research.188274.1",
+     "journal": "F1000Research",
+     "tier": "B",
+     "date": "2026-12-14",
+     "score": 436.0
+    },
+    {
+     "title": "FROZEN GROUND: A FEASIBILITY ANALYSIS OF COMMERCIAL DATA INFRASTRUCTURE UNDER THE ANTARCTIC TREATY SYSTEM",
+     "url": "https://doi.org/10.30574/wjarr.2026.32.3.3127",
+     "journal": "World Journal of Advanced Research and Reviews",
+     "tier": "C",
+     "date": "2026-12-15",
+     "score": 356.0
+    },
+    {
+     "title": "FROZEN GROUND: A FEASIBILITY ANALYSIS OF COMMERCIAL DATA INFRASTRUCTURE UNDER THE ANTARCTIC TREATY SYSTEM",
+     "url": "https://doi.org/10.30574/wjarr.2026.32.3.3127",
+     "journal": "World Journal of Advanced Research and Reviews",
+     "tier": "C",
+     "date": "2026-12-15",
+     "score": 348.0
+    },
+    {
+     "title": "PHARMACOGNOSTIC STANDARDIZATION, PHYTOCHEMICAL CHARACTERIZATION AND DEVELOPMENT OF A PHYTOSOME-BASED NANOFORMULATION OF PREMNA TOMENTOSA LEAF EXTRACT FOR NEUROPROTECTIVE EVALUATION IN A ROTENONE-INDUCED RAT MODEL OF PARKINSON'S DISEASE: A COMPREHENSIVE REVIEW",
+     "url": "https://doi.org/10.25258/ijddt.16.83s.65",
+     "journal": "International Journal of Drug Delivery Technology",
+     "tier": "C",
+     "date": "2026-12-14",
+     "score": 344.0
+    }
+   ]
+  },
+  "七、开放航次与科考": {
+   "n": 199,
+   "sample": 160,
+   "sa": 21,
+   "preprint": 5,
+   "journals": [
+    {
+     "j": "Ocean Engineering",
+     "n": 9
+    },
+    {
+     "j": "Scientific Reports",
+     "n": 8
+    },
+    {
+     "j": "arXiv",
+     "n": 5
+    },
+    {
+     "j": "Estuarine Coastal and Shelf Science",
+     "n": 4
+    }
+   ],
+   "clusters": [
+    {
+     "name": "红树林",
+     "n": 13,
+     "rep": [
+      {
+       "title": "Low and high discharge seasons compared: The role of the Amazon and the Pará estuarine waters and mangroves for dissolved titanium input into coastal and shelf waters",
+       "url": "https://doi.org/10.1016/j.marchem.2026.104708",
+       "journal": "Marine Chemistry",
+       "tier": "B"
+      },
+      {
+       "title": "Private value of mangrove coastal protection benefits",
+       "url": "https://doi.org/10.1073/pnas.2611407123",
+       "journal": "Proceedings of the National Academy of Sciences",
+       "tier": "S"
+      },
+      {
+       "title": "UAV-LiDAR reveals overlapping edge and tidal associations with mangrove canopy structure and biomass",
+       "url": "https://doi.org/10.1093/jpe/rtag315",
+       "journal": "Journal of Plant Ecology",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "调查与普查",
+     "n": 13,
+     "rep": [
+      {
+       "title": "Survey of Intertidal Chitons (Mollusca: Polyplacophora) on Utila, Bay Islands, Honduras",
+       "url": "https://doi.org/10.18475/cjos.v56i2.a18",
+       "journal": "Caribbean Journal of Science",
+       "tier": "C"
+      },
+      {
+       "title": "Marine tourism participation and youth employment intensity in Tanzania: Evidence from the labour force survey",
+       "url": "https://doi.org/10.51867/ajernet.7.4.161",
+       "journal": "African Journal of Empirical Research",
+       "tier": "C"
+      },
+      {
+       "title": "Quality-constrained replanning for multi-AUV coastal-front surveys under forecast mismatch",
+       "url": "https://doi.org/10.1016/j.apor.2026.105381",
+       "journal": "Applied Ocean Research",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "floating",
+     "n": 8,
+     "rep": [
+      {
+       "title": "Motion-induced mitigation of rotor-level fluctuations in floating dual-rotor tidal turbines under wave--current conditions",
+       "url": "https://arxiv.org/abs/2612.24018",
+       "journal": "arXiv",
+       "tier": "P"
+      },
+      {
+       "title": "Hydrodynamic and seakeeping analysis of the Ultra Marine spar floating offshore wind turbine: Experiments and modelling",
+       "url": "https://doi.org/10.1016/j.oceaneng.2026.129756",
+       "journal": "Ocean Engineering",
+       "tier": "A"
+      },
+      {
+       "title": "Microplastic entrapment in floating marine mucilage of the northern Adriatic Sea",
+       "url": "https://doi.org/10.1016/j.ecss.2026.110457",
+       "journal": "Estuarine Coastal and Shelf Science",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "北极",
+     "n": 7,
+     "rep": [
+      {
+       "title": "Understanding uncertainties in Arctic aerosol representation in climate models",
+       "url": "https://doi.org/10.5194/acp-26-17295-2026",
+       "journal": "Atmospheric chemistry and physics",
+       "tier": "A"
+      },
+      {
+       "title": "Microwave radiometry improves modelling of surface melt processes of Antarctic firn",
+       "url": "https://doi.org/10.5194/tc-20-7383-2026",
+       "journal": "The Cryosphere",
+       "tier": "B"
+      },
+      {
+       "title": "Population dynamics of Arctic phytoplankton and mycoplankton provide strong evidence for chytrid-mediated diatom bloom termination",
+       "url": "https://doi.org/10.1093/ismeco/ycag349",
+       "journal": "ISME Communications",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "province",
+     "n": 5,
+     "rep": [
+      {
+       "title": "Data-driven assessment of land-sea functional coordination: A macro-micro framework for Lianyungang, Jiangsu Province, China",
+       "url": "https://doi.org/10.1016/j.ocecoaman.2026.108469",
+       "journal": "Ocean & Coastal Management",
+       "tier": "B"
+      },
+      {
+       "title": "DEVELOPMENT OF ALTERNATIVE LIVELIHOODS FOR TERUBUK FISHING HOUSEHOLDS IN THE COASTAL AREA OF LABUHANBATU REGENCY, NORTH SUMATRA PROVINCE",
+       "url": "https://ajoas.ejournal.unri.ac.id/articles/302",
+       "journal": "Asian Journal of Aquatic Sciences",
+       "tier": "?"
+      },
+      {
+       "title": "Biomass and Carbon Storage in Thalassia hemprichii Seagrass on Nirwana Beach, West Sumatra Province",
+       "url": "https://doi.org/10.61761/seamas.4.1.43-50",
+       "journal": "South East Asian Marine Sciences Journal",
+       "tier": "?"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "Systematic departures from Redfield stoichiometry in the Southern Ocean revealed by data-constrained biogeochemical reconstruction",
+     "url": "https://doi.org/10.1038/s41598-026-84337-x",
+     "journal": "Scientific Reports",
+     "tier": "B",
+     "date": "2026-12-12",
+     "score": 558.0
+    },
+    {
+     "title": "The Global Ocean Data Analysis Project version 3 (GLODAPv3) – an internally consistent biogeochemical data product for the world ocean",
+     "url": "https://doi.org/10.5194/essd-18-9335-2026",
+     "journal": "Earth system science data",
+     "tier": "A",
+     "date": "2026-12-04",
+     "score": 544.44
+    },
+    {
+     "title": "Intermediate-layer hydrographic variability and deep particulate organic carbon fluxes in the Western North Pacific Ocean",
+     "url": "https://doi.org/10.1016/j.pocean.2026.103877",
+     "journal": "Progress In Oceanography",
+     "tier": "A",
+     "date": "2026-12-08",
+     "score": 538.0
+    },
+    {
+     "title": "Systematic departures from Redfield stoichiometry in the Southern Ocean revealed by data-constrained biogeochemical reconstruction",
+     "url": "https://doi.org/10.1038/s41598-026-84337-x",
+     "journal": "Scientific Reports",
+     "tier": "B",
+     "date": "2026-12-12",
+     "score": 538.0
+    },
+    {
+     "title": "Risk assessment of cruise ship navigation in coastal waters: An AIS-supported response capability-based methodology",
+     "url": "https://doi.org/10.1016/j.oceaneng.2026.129933",
+     "journal": "Ocean Engineering",
+     "tier": "A",
+     "date": "2026-12-07",
+     "score": 536.0
+    }
+   ]
+  },
+  "八、海洋数据中心": {
+   "n": 17,
+   "sample": 11,
+   "sa": 1,
+   "preprint": 0,
+   "journals": [
+    {
+     "j": "Quaternary Science Reviews",
+     "n": 2
+    },
+    {
+     "j": "International Journal of Research and Innovation in Social Science",
+     "n": 2
+    },
+    {
+     "j": "PLoS ONE",
+     "n": 2
+    },
+    {
+     "j": "Chemical Geology",
+     "n": 1
+    }
+   ],
+   "clusters": [
+    {
+     "name": "archives",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Anchoring the late Quaternary chronostratigraphy of Western Arctic Ocean sedimentary archives",
+       "url": "https://doi.org/10.1016/j.quascirev.2026.110424",
+       "journal": "Quaternary Science Reviews",
+       "tier": "B"
+      },
+      {
+       "title": "Exploring Messinian calcium sulfates as archives for past seawater δ88/86Sr",
+       "url": "https://doi.org/10.1016/j.chemgeo.2026.123848",
+       "journal": "Chemical Geology",
+       "tier": "B"
+      }
+     ]
+    },
+    {
+     "name": "integrating",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Assessing marine eutrophication: a spatially explicit approach integrating in situ monitoring data and Copernicus models",
+       "url": "https://doi.org/10.3389/fmars.2026.1944405",
+       "journal": "Frontiers in Marine Science",
+       "tier": "C"
+      },
+      {
+       "title": "SSTR2 as a potential off-target candidate in tirzepatide-associated gastrointestinal adverse events in Obstructive Sleep Apnea: Integrating FAERS database with network toxicology and molecular docking",
+       "url": "https://doi.org/10.1371/journal.pone.0364055",
+       "journal": "PLoS ONE",
+       "tier": "C"
+      }
+     ]
+    },
+    {
+     "name": "search",
+     "n": 2,
+     "rep": [
+      {
+       "title": "From Search to Recommendation: A Typology of Consumer Agency in Algorithmic B2C E-Commerce",
+       "url": "https://doi.org/10.47772/ijriss.2026.101100853",
+       "journal": "International Journal of Research and Innovation in Social Science",
+       "tier": "?"
+      },
+      {
+       "title": "Searching for What has No Name – Advocating for a New Subject Heading in Medical Databases: A Case Study in Taxonomy Advocacy",
+       "url": "https://doi.org/10.33178/hslj.2.2.13",
+       "journal": "Health Sciences Libraries Journal",
+       "tier": "?"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "Coordinated optimization of an offshore renewable energy-based integrated energy system for coastal data centers",
+     "url": "https://doi.org/10.1016/j.renene.2026.126827",
+     "journal": "Renewable Energy",
+     "tier": "A",
+     "date": "2026-12-08",
+     "score": 272.0
+    },
+    {
+     "title": "Anchoring the late Quaternary chronostratigraphy of Western Arctic Ocean sedimentary archives",
+     "url": "https://doi.org/10.1016/j.quascirev.2026.110424",
+     "journal": "Quaternary Science Reviews",
+     "tier": "B",
+     "date": "2026-12-12",
+     "score": 250.0
+    },
+    {
+     "title": "Anchoring the late Quaternary chronostratigraphy of Western Arctic Ocean sedimentary archives",
+     "url": "https://doi.org/10.1016/j.quascirev.2026.110424",
+     "journal": "Quaternary Science Reviews",
+     "tier": "B",
+     "date": "2026-12-12",
+     "score": 230.0
+    },
+    {
+     "title": "Exploring Messinian calcium sulfates as archives for past seawater δ88/86Sr",
+     "url": "https://doi.org/10.1016/j.chemgeo.2026.123848",
+     "journal": "Chemical Geology",
+     "tier": "B",
+     "date": "2026-12-03",
+     "score": 210.0
+    },
+    {
+     "title": "Assessing marine eutrophication: a spatially explicit approach integrating in situ monitoring data and Copernicus models",
+     "url": "https://doi.org/10.3389/fmars.2026.1944405",
+     "journal": "Frontiers in Marine Science",
+     "tier": "C",
+     "date": "2026-12-18",
+     "score": 204.0
+    }
+   ]
+  },
+  "九、工具与代码资源": {
+   "n": 33,
+   "sample": 27,
+   "sa": 4,
+   "preprint": 5,
+   "journals": [
+    {
+     "j": "arXiv",
+     "n": 5
+    },
+    {
+     "j": "Ocean Dynamics",
+     "n": 2
+    },
+    {
+     "j": "Ocean and Society",
+     "n": 2
+    },
+    {
+     "j": "The Northern Review",
+     "n": 2
+    }
+   ],
+   "clusters": [
+    {
+     "name": "快速方法与应急",
+     "n": 6,
+     "rep": [
+      {
+       "title": "Torque-optimized body morphing enables rapid surface to underwater diving in whirligig beetles",
+       "url": "https://doi.org/10.1126/sciadv.aej2284",
+       "journal": "Science Advances",
+       "tier": "S"
+      },
+      {
+       "title": "Rapid identification of high-quality edible oils based on dual-wavelength laser-induced fluorescence and PCANet",
+       "url": "https://doi.org/10.1016/j.jfca.2026.109782",
+       "journal": "Journal of Food Composition and Analysis",
+       "tier": "B"
+      },
+      {
+       "title": "High survival and rapid expansion of salvaged seagrass sods support relocation as mitigation for coastal development in the Maldives",
+       "url": "https://doi.org/10.3389/fcosc.2026.2005803",
+       "journal": "Frontiers in Conservation Science",
+       "tier": "C"
+      }
+     ]
+    },
+    {
+     "name": "turbulent",
+     "n": 2,
+     "rep": [
+      {
+       "title": "Interactions between turbulent mixing and gravitational settling in shaping oceanic particle dynamics: observations and simulations of particle vertical transport",
+       "url": "https://doi.org/10.1007/s10236-026-01891-8",
+       "journal": "Ocean Dynamics",
+       "tier": "B"
+      },
+      {
+       "title": "Simulation of capillary wave kinetics in a turbulent state",
+       "url": "https://arxiv.org/abs/2612.18493",
+       "journal": "arXiv",
+       "tier": "P"
+      }
+     ]
+    },
+    {
+     "name": "shaping",
+     "n": 2,
+     "rep": [
+      {
+       "title": "From density-driven heating to moisture-regulated cooling: spatial and seasonal reshaping of urban thermal controls across the urban–peri-urban gradient in Dhaka",
+       "url": "https://doi.org/10.1007/s00704-026-06818-3",
+       "journal": "Theoretical and Applied Climatology",
+       "tier": "B"
+      },
+      {
+       "title": "Methodologies to Action: Shaping Inclusive Strategies in Cap de Creus for the Ocean Decade",
+       "url": "https://doi.org/10.17645/oas.12436",
+       "journal": "Ocean and Society",
+       "tier": "C"
+      }
+     ]
+    }
+   ],
+   "top": [
+    {
+     "title": "PyBacktrack 1.5: a community tool for reconstructing paleobathymetry of drill sites, geohistory and global paleobathymetry",
+     "url": "https://doi.org/10.5194/gmd-19-11843-2026",
+     "journal": "Geoscientific model development",
+     "tier": "A",
+     "date": "2026-12-15",
+     "score": 322.0
+    },
+    {
+     "title": "PyBacktrack 1.5: a community tool for reconstructing paleobathymetry of drill sites, geohistory and global paleobathymetry",
+     "url": "https://doi.org/10.5194/gmd-19-11843-2026",
+     "journal": "Geoscientific model development",
+     "tier": "A",
+     "date": "2026-12-15",
+     "score": 314.0
+    },
+    {
+     "title": "Torque-optimized body morphing enables rapid surface to underwater diving in whirligig beetles",
+     "url": "https://doi.org/10.1126/sciadv.aej2284",
+     "journal": "Science Advances",
+     "tier": "S",
+     "date": "2026-12-04",
+     "score": 312.0
+    },
+    {
+     "title": "WaterSoftHack cybertraining: reproducible data science, machine learning, and cloud and edge computing training for collaborative water science research",
+     "url": "https://doi.org/10.5194/hess-30-7963-2026",
+     "journal": "Hydrology and earth system sciences",
+     "tier": "A",
+     "date": "2026-12-18",
+     "score": 304.77
+    },
+    {
+     "title": "Interactions between turbulent mixing and gravitational settling in shaping oceanic particle dynamics: observations and simulations of particle vertical transport",
+     "url": "https://doi.org/10.1007/s10236-026-01891-8",
+     "journal": "Ocean Dynamics",
+     "tier": "B",
+     "date": "2026-12-14",
+     "score": 254.0
+    }
+   ]
+  }
+ }
+}
