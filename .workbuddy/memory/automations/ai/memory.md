@@ -197,3 +197,7 @@
 - 阶段二：OpenAlex 无 key 共享预算耗尽全程 429，harvest 0 行；改用 Crossref（366+107 候选）+ 单 DOI 核验补救；Elsevier 刊须用 created 而非 published 定首发日。
 - 五审初审查出两条真重复（SST-STCM 与放射性碳数据集均为 11-30 期已收）与 CMEMS 常驻 URL 复用，分别替换为 BRU-ConvLSTM、JGR 西北地中海浮游植物群落变化、EDITO 技术更新后五审全部通过；回归测试 23 项全绿；飞书通道 DISABLED（全局暂停，正常）。
 - 推送 SHA 与站点复核见 `.workbuddy/memory/2026-12-10.md` 运行日志末尾追加行。
+
+## 2026-12-30 日报运行（Muse 按需运行）
+- 期号 2026-12-30，共 34 条（5/4/4/4/4/3/4/3/3），期刊/会议 24 条 70.6%，arXiv 1 条，D 级 0；周报 2026-W53（W52 无运行未生成、不补造）含深度综述。
+- 五审全部通过（首轮抓出 2 条 Springer 积压重复已替换）；回归 27 全绿；飞书 DISABLED。推送 SHA 与站点复核见 .workbuddy/memory/2026-12-30.md。
